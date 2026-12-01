@@ -1,0 +1,252 @@
+---
+pagetitle: "Ebook gratuito de autoconhecimento · Saline Astral"
+description: "Guia gratuito de autoconhecimento com base na psicologia de Jung: persona, sombra, padrões e práticas para começar hoje."
+# Imagem de compartilhamento horizontal (1200 x 630), feita por
+# scripts/gerar_compartilhar.py a partir da capa.
+image: img/compartilhar.jpg
+# Landing do ebook gratuito da Saline Astral, em /saline-astral/ebook/ (pasta
+# com index, canônica com barra no final). Só em português, sem tradução e
+# sem entrada no _traducoes.yml; o script do fim da página leva ES e EN às
+# páginas da Saline em espanhol e inglês. Pública: entra no sitemap.
+# Visual da página da Saline (body-classes pagina-saline, em orbita.scss) e
+# estilos próprios em ebook.css. O título da aba fica como está: o
+# scripts/pos_render.py não acrescenta "· Orbita Space" a títulos com
+# "Saline Astral".
+title-block-banner: false
+body-classes: pagina-saline pagina-ebook
+lightbox: true
+css: ebook.css
+filters:
+  - ebook.lua
+resources:
+  - como-comecar-sua-jornada-de-autoconhecimento.pdf
+
+# ---------------------------------------------------------------------------
+# URL do aplicativo da web do Google Apps Script que grava os contatos na
+# planilha (passo a passo em apps-script/README.md). Vazio: a página não
+# mostra o formulário, só o botão de download.
+# ---------------------------------------------------------------------------
+endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec"
+---
+
+::: ebook-topo
+![](img/previa_1_capa.jpg){.ebook-capa .nolightbox fig-alt="Capa do ebook Como Começar Sua Jornada de Autoconhecimento, de Saline Astral, com fundo em aquarela lilás" width="1000" height="1416"}
+
+::: {}
+[Ebook gratuito · Saline Astral]{.saline-rotulo}
+
+# Como Começar Sua Jornada de Autoconhecimento
+
+[Um guia gratuito para entender a sua persona, a sua sombra e os padrões que se repetem na sua vida.]{.ebook-subtitulo}
+
+[Quero o ebook gratuito](#baixar){.btn .ebook-botao}
+:::
+:::
+
+::: saline-secao
+## O que você vai encontrar
+
+::: ebook-lista
+- O que autoconhecimento é, e o que ele definitivamente não é
+- O mapa da psique segundo Jung: consciente, inconsciente pessoal e coletivo
+- Persona e sombra: a face que você construiu e o que aprendeu a não ser
+- Como o corpo e os padrões repetidos revelam o que a mente ainda não viu
+- 6 práticas concretas para começar hoje
+:::
+:::
+
+::: saline-secao
+## Prévia do ebook
+
+::: {.ebook-carrossel tabindex="0" aria-label="Prévia do ebook: 4 páginas"}
+![](img/previa_1_capa.jpg){group="previa" fig-alt="Página 1 do ebook: a capa" width="1000" height="1416"}
+
+![](img/previa_2_sumario.jpg){group="previa" fig-alt="Página do sumário do ebook" width="1000" height="1416"}
+
+![](img/previa_3_capitulo1.jpg){group="previa" fig-alt="Início do capítulo 1: O Que É Autoconhecimento" width="1000" height="1416"}
+
+![](img/previa_4_praticas.jpg){group="previa" fig-alt="Início do capítulo 7: Por Onde Começar, com práticas concretas" width="1000" height="1416"}
+:::
+
+```{=html}
+<div class="ebook-carrossel-rodape">
+<p class="ebook-legenda">Dê uma olhada antes de baixar. Toque numa página para ampliar.</p>
+<div class="ebook-setas">
+<button type="button" class="ebook-seta" data-direcao="-1" aria-label="Página anterior">‹</button>
+<button type="button" class="ebook-seta" data-direcao="1" aria-label="Próxima página">›</button>
+</div>
+</div>
+```
+:::
+
+::: {.saline-secao #baixar}
+## Baixe o ebook gratuito
+
+::: {#com-formulario}
+```{=html}
+<form id="ebook-form" class="ebook-form" novalidate data-endpoint="__ENDPOINT__">
+<p class="ebook-intro">Deixe o seu nome e o seu e-mail para baixar.</p>
+<div class="ebook-campo">
+<label for="ebook-nome">Nome</label>
+<input id="ebook-nome" name="nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="ebook-erro-nome">
+<p class="ebook-erro" id="ebook-erro-nome" hidden>Escreva o seu nome.</p>
+</div>
+<div class="ebook-campo">
+<label for="ebook-email">E-mail</label>
+<input id="ebook-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="ebook-erro-email">
+<p class="ebook-erro" id="ebook-erro-email" hidden>Escreva um e-mail válido, como nome@exemplo.com.</p>
+</div>
+<div class="ebook-campo">
+<label for="ebook-whatsapp">WhatsApp <span class="ebook-opcional">(opcional)</span></label>
+<input id="ebook-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30">
+</div>
+<div class="ebook-hp" aria-hidden="true">
+<label for="ebook-site">Deixe este campo em branco</label>
+<input id="ebook-site" name="site" type="text" tabindex="-1" autocomplete="off">
+</div>
+<div class="ebook-caixa-bloco">
+<label class="ebook-caixa"><input id="ebook-consentimento" name="consentimento" type="checkbox" required aria-describedby="ebook-erro-consentimento"> <span>Aceito receber conteúdos da Saline Astral e li a <a href="/privacidade/">Política de Privacidade</a>.</span></label>
+<p class="ebook-erro" id="ebook-erro-consentimento" hidden>Para baixar, marque esta caixa.</p>
+</div>
+<div class="ebook-caixa-bloco">
+<label class="ebook-caixa"><input id="ebook-lista" name="lista_espera" type="checkbox"> <span>Quero entrar na lista de espera do curso (janeiro de 2027).</span></label>
+</div>
+<button type="submit" class="btn ebook-botao" id="ebook-enviar">Baixar o ebook</button>
+<p class="ebook-aviso">Este material é um convite à reflexão e não substitui acompanhamento psicológico.</p>
+</form>
+<div id="ebook-sucesso" class="ebook-sucesso" hidden tabindex="-1">
+<p class="ebook-sucesso-titulo">Pronto! Seu ebook está aqui.</p>
+<a class="btn ebook-botao" href="como-comecar-sua-jornada-de-autoconhecimento.pdf" target="_blank" rel="noopener">Baixar o ebook</a>
+<p class="ebook-aviso">Este material é um convite à reflexão e não substitui acompanhamento psicológico.</p>
+</div>
+```
+:::
+
+::: {#sem-formulario}
+```{=html}
+<div class="ebook-sucesso">
+<a class="btn ebook-botao" href="como-comecar-sua-jornada-de-autoconhecimento.pdf" target="_blank" rel="noopener">Baixar o ebook</a>
+<p class="ebook-aviso">Este material é um convite à reflexão e não substitui acompanhamento psicológico.</p>
+</div>
+```
+:::
+:::
+
+::: saline-secao
+## Sobre a Saline Astral
+
+Saline Astral é um espaço de autoconhecimento que une psicologia junguiana, espiritualidade e práticas do dia a dia. A proposta é simples: aprender a ler os sinais que já estão na sua vida.
+
+[Instagram](https://www.instagram.com/salineastral) e [TikTok](https://www.tiktok.com/@salineastral) \@salineastral · [saline.astral@orbitaspace.com.br](mailto:saline.astral@orbitaspace.com.br)
+:::
+
+::: saline-fecho
+[✦ Decifre os sinais ✦]{.saline-bordao}
+:::
+
+```{=html}
+<script>
+(function () {
+  // 1. Topo e idiomas. O script do site (assets/html/idiomas.html) faz o
+  //    "Início" da barra apontar para a própria página e leva ES e EN às
+  //    páginas iniciais. Aqui, depois dele: "Início" leva à página da Saline,
+  //    e ES e EN, às páginas da Saline em espanhol e inglês.
+  var SALINE = { PT: "/saline-astral.html", ES: "/es/saline-astral.html", EN: "/en/saline-astral.html" };
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      var inicio = document.querySelector(".navbar .navbar-nav.me-auto .nav-link");
+      if (inicio) {
+        inicio.href = SALINE.PT;
+        inicio.classList.remove("active");
+        inicio.removeAttribute("aria-current");
+      }
+      document.querySelectorAll(".navbar .nav-idioma .nav-link").forEach(function (link) {
+        var rotulo = link.textContent.trim();
+        if (rotulo === "ES" || rotulo === "EN") link.href = SALINE[rotulo];
+      });
+      var faixa = document.querySelector(".faixa-idioma a[hreflang]");
+      if (faixa) faixa.href = faixa.hreflang === "es" ? SALINE.ES : SALINE.EN;
+    }, 0);
+  });
+
+  // 2. Carrossel da prévia: as setas avançam uma página.
+  var trilho = document.querySelector(".ebook-carrossel");
+  document.querySelectorAll(".ebook-seta").forEach(function (seta) {
+    seta.addEventListener("click", function () {
+      var pagina = trilho.querySelector("p, figure, .quarto-figure");
+      var passo = pagina ? pagina.getBoundingClientRect().width + 16 : trilho.clientWidth * 0.8;
+      trilho.scrollBy({ left: passo * Number(seta.getAttribute("data-direcao")), behavior: "smooth" });
+    });
+  });
+
+  // 3. Formulário: confere os campos, envia para o Google Apps Script e
+  //    mostra o download. Com mode "no-cors" e Content-Type text/plain não há
+  //    preflight, mas o navegador não deixa ler a resposta; por isso, e
+  //    também se o envio falhar ou passar de 5 segundos, o download aparece
+  //    do mesmo jeito.
+  var form = document.getElementById("ebook-form");
+  if (!form) return;
+  var sucesso = document.getElementById("ebook-sucesso");
+  var botao = document.getElementById("ebook-enviar");
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function marcar(campo, erro, ok) {
+    var aviso = document.getElementById(erro);
+    aviso.hidden = ok;
+    if (ok) campo.removeAttribute("aria-invalid"); else campo.setAttribute("aria-invalid", "true");
+    return ok;
+  }
+
+  function conferir() {
+    var nome = form.elements.nome, email = form.elements.email, caixa = form.elements.consentimento;
+    var ok = [
+      marcar(nome, "ebook-erro-nome", nome.value.trim() !== ""),
+      marcar(email, "ebook-erro-email", EMAIL.test(email.value.trim())),
+      marcar(caixa, "ebook-erro-consentimento", caixa.checked)
+    ];
+    var primeiro = [nome, email, caixa][ok.indexOf(false)];
+    if (primeiro) primeiro.focus();
+    return ok.indexOf(false) === -1;
+  }
+
+  function mostrarDownload() {
+    form.hidden = true;
+    sucesso.hidden = false;
+    sucesso.focus({ preventScroll: true });
+    sucesso.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  form.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    if (!conferir()) return;
+    // Campo escondido preenchido: é um robô. Nada é enviado.
+    if (form.elements.site.value !== "") { mostrarDownload(); return; }
+    var dados = {
+      nome: form.elements.nome.value.trim(),
+      email: form.elements.email.value.trim(),
+      whatsapp: form.elements.whatsapp.value.trim(),
+      consentimento: form.elements.consentimento.checked,
+      lista_espera: form.elements.lista_espera.checked,
+      site: form.elements.site.value,
+      origem: location.origin + location.pathname,
+      agente: navigator.userAgent
+    };
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+    // Aos 5 segundos o download aparece, mas o envio não é cancelado: segue
+    // até o Google responder (o script pode levar mais que isso na primeira
+    // chamada depois de um tempo parado). Com keepalive, o envio termina
+    // mesmo se a pessoa fechar a aba ou abrir o PDF logo em seguida.
+    var prazo = new Promise(function (resolve) { setTimeout(resolve, 5000); });
+    var envio = fetch(form.getAttribute("data-endpoint"), {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(dados)
+    }).catch(function () {});
+    Promise.race([envio, prazo]).then(mostrarDownload);
+  });
+})();
+</script>
+```

@@ -22,6 +22,8 @@ mostrar-poemas: false
 # Decifre os sinais que vivem em você.
 
 [Música, palavra e psicologia profunda para quem já percorreu algum caminho e ainda encontra os mesmos padrões.]{.saline-frase}
+
+[Baixe o ebook gratuito](saline-astral/ebook/index.qmd){.btn .saline-botao}
 :::
 
 ![](assets/img/saline/planicie.jpg){.saline-imagem fig-alt="Aquarela de uma figura de pé sobre uma planície de sal sob um céu azul e lavanda" width="800" height="800"}

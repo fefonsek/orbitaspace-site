@@ -4,12 +4,14 @@ title: "Política de Privacidade"
 image: ../assets/img/compartilhamento-site.jpg
 # Só em português por enquanto. Endereço: /privacidade/ (pasta com index),
 # com a canônica com barra no final. O texto é o enviado por Felipe, sem
-# mudanças; ao atualizar, troque também a data de "Última atualização".
+# mudanças, mais a seção do formulário do ebook da Saline Astral (aprovada
+# em dezembro de 2026); ao atualizar, troque também a data de "Última
+# atualização".
 # Sem description: o subtítulo que o Quarto mostra abaixo do título ficaria
 # fora do texto da política.
 ---
 
-**Última atualização:** 16 de novembro de 2026
+**Última atualização:** 1 de dezembro de 2026
 
 Esta política explica como Felipe Fonseca coleta, usa e protege os dados pessoais de quem entra em contato pelos formulários, redes sociais e canais de atendimento ligados a este site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).
 
@@ -53,6 +55,23 @@ Informações sobre a sua empresa compartilhadas durante o diagnóstico são tra
 ## Por quanto tempo guardamos
 
 Mantemos os dados pelo tempo necessário para o atendimento e o relacionamento com você. Se não houver continuidade, eles são excluídos em até 12 meses após o último contato, ou antes, se você pedir.
+
+## Formulário do ebook da Saline Astral
+
+Saline Astral é a marca de autoconhecimento de Felipe Fonseca, que também é o responsável pelos dados coletados por esse formulário. Quando você preenche o formulário para baixar o ebook gratuito da Saline Astral, coletamos:
+
+- nome;
+- e-mail;
+- número de WhatsApp, se você quiser informar;
+- se você pediu para entrar na lista de espera do curso.
+
+Junto com esses dados, registramos a data e a hora do envio, a página de origem e o navegador usado.
+
+Usamos esses dados para enviar conteúdos da Saline Astral, por e-mail ou WhatsApp, e, se você marcou essa opção, para avisar sobre o curso. O tratamento se baseia no seu consentimento, dado ao marcar a caixa do formulário.
+
+Os dados ficam numa planilha do Google, com acesso restrito ao responsável. Por isso, podem ser armazenados em servidores fora do Brasil, de acordo com as regras de proteção de dados do Google.
+
+Para pedir a exclusão dos seus dados ou revogar o consentimento, escreva para saline.astral@orbitaspace.com.br.
 
 ## Seus direitos
 
