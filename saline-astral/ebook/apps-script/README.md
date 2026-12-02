@@ -1,60 +1,73 @@
-# Formulário do ebook: planilha no Google
+# Formulários das landings: planilha no Google
 
-O formulário da página https://orbitaspace.com.br/saline-astral/ebook/ grava
-cada contato numa planilha do Google, por meio do script
-`registrar_contato.gs` (nesta pasta), publicado como aplicativo da web.
-Esta pasta não vai para o ar: fica só no repositório.
+Os formulários de duas landings gravam cada contato numa planilha do Google,
+por meio do script `registrar_contato.gs` (nesta pasta), publicado como
+aplicativo da web. As duas usam a mesma URL; cada uma grava na sua aba:
 
-Enquanto o campo `endpoint_formulario` de `saline-astral/ebook/index.qmd`
-estiver vazio, a página não mostra o formulário, só o botão de download.
+| Landing | Campo `landing` | Aba | Colunas |
+|---|---|---|---|
+| https://orbitaspace.com.br/saline-astral/ebook/ | `ebook-saline` (ou nenhum) | Ebook Saline | Data e hora · Nome · E-mail · WhatsApp · Consentimento · Lista de espera do curso · Origem · Agente |
+| https://orbitaspace.com.br/mini-kit/pdf/ | `mini-kit-pdf` | Mini-kit | Data e hora · Nome · E-mail · WhatsApp · Negócio · Consentimento · Origem · Agente |
 
-## 1. Criar a planilha
+Os contatos das duas landings ficam separados, e cada um é usado só para a
+finalidade do próprio formulário (veja a Política de Privacidade).
 
-1. No Google Drive, crie uma planilha nova, por exemplo
-   **Saline Astral · contatos do ebook**.
-2. Não compartilhe a planilha com ninguém: a Política de Privacidade diz que
-   o acesso é restrito a você.
+Esta pasta não vai para o ar: fica só no repositório. A URL do script fica
+no campo `endpoint_formulario` do front matter de cada página
+(`saline-astral/ebook/index.qmd` e `mini-kit/pdf/index.qmd`). Com o campo
+vazio, a página não mostra o formulário, só o botão de download.
 
-## 2. Colar o script
+## Publicar uma nova versão do script (mesma URL)
 
-1. Na planilha, abra **Extensões > Apps Script**.
-2. Apague o que estiver no arquivo `Código.gs` e cole todo o conteúdo de
-   `registrar_contato.gs`.
-3. Clique em **Salvar** (ícone de disquete).
-4. Em **Configurações do projeto** (ícone de engrenagem, à esquerda), em
-   **Fuso horário**, escolha **(GMT-03:00) Horário de Brasília**. Assim a
-   coluna Data e hora sai no horário de Brasília.
+Use este caminho sempre que o `registrar_contato.gs` mudar. A URL continua a
+mesma, e as páginas não precisam de mudança.
 
-## 3. Publicar como aplicativo da web
+1. Abra a planilha e vá em **Extensões > Apps Script**.
+2. Apague todo o conteúdo do arquivo `Código.gs`, cole o novo conteúdo de
+   `registrar_contato.gs` e clique em **Salvar** (ícone de disquete).
+3. Clique em **Implantar > Gerenciar implantações**.
+4. Na implantação ativa (a do "App da Web"), clique no **lápis** (Editar).
+5. Em **Versão**, escolha **Nova versão**. A descrição é opcional, por
+   exemplo "Abas por landing".
+6. Confira se continuam **Executar como: Eu** e **Quem pode acessar:
+   Qualquer pessoa**, e clique em **Implantar**.
+7. Se o Google pedir de novo para autorizar o acesso às planilhas, autorize
+   (veja o passo 4 da seção "Primeira configuração").
+8. Abra a URL no navegador. Deve aparecer a frase "Formulários das landings
+   (ebook da Saline Astral e mini-kit em PDF): no ar." Se aparecer a frase
+   antiga, a nova versão ainda não está ativa: confira o passo 5.
 
-1. Clique em **Implantar > Nova implantação**.
-2. Em **Selecionar tipo** (engrenagem), escolha **App da Web**.
-3. Preencha:
-   - **Descrição:** Formulário do ebook
-   - **Executar como:** Eu (o seu e-mail)
-   - **Quem pode acessar:** Qualquer pessoa
-4. Clique em **Implantar** e em **Autorizar acesso**. Escolha a sua conta.
-   Se aparecer "O Google não verificou este app", clique em **Avançado** e em
-   **Acessar (nome do projeto)**: o app é o seu próprio script. Permita o
-   acesso às planilhas.
-5. Copie a **URL do app da Web** (termina em `/exec`).
+Não use **Nova implantação**: ela cria outra URL, e as páginas continuariam
+enviando para a antiga.
 
-## 4. Ligar a página à planilha
+### Troca da aba "Contatos" por "Ebook Saline"
 
-1. Abra a URL copiada no navegador. Deve aparecer a frase
-   "Formulário do ebook da Saline Astral: no ar."
-2. Cole a URL no campo `endpoint_formulario` do front matter de
-   `saline-astral/ebook/index.qmd`, entre aspas:
-   `endpoint_formulario: "https://script.google.com/macros/s/.../exec"`
-3. Gere a prévia do site e preencha o formulário com os seus dados. Na
-   planilha deve aparecer a aba **Contatos**, com o cabeçalho e uma linha.
-   Apague essa linha de teste depois.
-4. Publique o site.
+Na primeira versão, a aba se chamava **Contatos**. A versão com abas por
+landing renomeia sozinha: no primeiro envio depois de publicada, se existir
+"Contatos" e não existir "Ebook Saline", a aba é renomeada, com todas as
+linhas. Não é preciso fazer nada à mão. Se preferir, renomeie você mesmo
+antes; o resultado é o mesmo. A aba **Mini-kit** é criada, com o cabeçalho,
+no primeiro envio do mini-kit.
 
-## Colunas da aba Contatos
+## Primeira configuração (já feita em dezembro de 2026)
 
-Data e hora · Nome · E-mail · WhatsApp · Consentimento · Lista de espera do
-curso · Origem (a página) · Agente (o navegador).
+1. **Planilha:** no Google Drive, crie uma planilha nova, por exemplo
+   **Saline Astral · contatos do ebook**. Não compartilhe com ninguém: a
+   Política de Privacidade diz que o acesso é restrito a você.
+2. **Script:** na planilha, abra **Extensões > Apps Script**, apague o que
+   estiver em `Código.gs`, cole todo o conteúdo de `registrar_contato.gs` e
+   clique em **Salvar**.
+3. **Fuso horário:** em **Configurações do projeto** (engrenagem), em **Fuso
+   horário**, escolha **(GMT-03:00) Horário de Brasília**.
+4. **Publicar:** clique em **Implantar > Nova implantação**, escolha **App da
+   Web** em **Selecionar tipo** e preencha **Descrição** (Formulários das
+   landings), **Executar como: Eu** e **Quem pode acessar: Qualquer pessoa**.
+   Clique em **Implantar** e em **Autorizar acesso**. Se aparecer "O Google
+   não verificou este app", clique em **Avançado** e em **Acessar (nome do
+   projeto)**: o app é o seu próprio script. Permita o acesso às planilhas.
+5. **URL:** copie a **URL do app da Web** (termina em `/exec`), abra no
+   navegador para conferir a frase de "no ar" e cole no campo
+   `endpoint_formulario` das páginas, entre aspas.
 
 ## Bom saber
 
@@ -65,13 +78,16 @@ curso · Origem (a página) · Agente (o navegador).
   cancelado: segue até o Google responder (a primeira chamada depois de um
   tempo parado costuma passar de 5 segundos) e, com `keepalive`, termina
   mesmo se a pessoa fechar a aba. Para conferir, olhe a planilha.
-- **Robôs:** o formulário tem um campo escondido. Quando ele vem preenchido,
-  o script não grava nada.
+- **Robôs:** os formulários têm um campo escondido. Quando ele vem
+  preenchido, o script não grava nada.
+- **WhatsApp do mini-kit:** obrigatório, com DDD. O script aceita 10 ou 11
+  dígitos, com ou sem máscara (e tira o 55 do começo, se vier com 12 ou 13) e
+  grava como texto no formato "(37) 99999-0000". No ebook, o WhatsApp é
+  opcional e fica como a pessoa digitou.
 - **Valores que começam com =, +, - ou @** (como um WhatsApp escrito
-  "+55 ...") entram com um apóstrofo na frente, que a planilha esconde: assim
-  nada vira fórmula.
-- **Mudou o script?** Use **Implantar > Gerenciar implantações**, clique no
-  lápis, escolha **Nova versão** em "Versão" e clique em **Implantar**. A URL
-  continua a mesma. Uma "Nova implantação" geraria outra URL.
-- **Pedido de exclusão** (pelo e-mail saline.astral@orbitaspace.com.br):
-  apague a linha da pessoa na planilha.
+  "+55 ..." no ebook) entram com um apóstrofo na frente, que a planilha
+  esconde: assim nada vira fórmula.
+- **Envio com `landing` desconhecido** é recusado e não grava nada.
+- **Pedido de exclusão** (saline.astral@orbitaspace.com.br para o ebook,
+  felipe.fonseca@orbitaspace.com.br para o mini-kit): apague a linha da
+  pessoa na aba correspondente.

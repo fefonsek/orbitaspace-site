@@ -88,6 +88,14 @@ body.pagina-mini-kit main.content {
 .prompt > p:has(> .prompt-serve) { margin-bottom: 1rem; }
 
 /* Texto do prompt: quebra linha como o original e nunca rola de lado. */
+/* Âncoras #prompt-texto-N (links "copiar" do PDF): um valor aproximado; o
+   script do fim de index.qmd troca pelo valor exato de cada cartão. */
+.prompt-texto { scroll-margin-top: 12rem; }
+
+/* Botão discreto para a landing do PDF, logo abaixo do título. */
+.mini-kit-pdf-link { margin: -0.5rem 0 1.5rem; }
+.mini-kit-pdf-link .btn { font-size: 16px; padding: 0.45rem 1.1rem; white-space: normal; }
+
 .prompt-texto {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

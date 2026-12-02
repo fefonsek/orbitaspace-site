@@ -1,0 +1,202 @@
+/* Landing do mini-kit em PDF (mini-kit/pdf/index.qmd). Visual do site e da
+   /mini-kit/: fundo creme, texto azul profundo, Montserrat. Fica fora de
+   assets/css/orbita.scss para não trocar a folha de estilo das outras
+   páginas. Paleta: #1a1a2e (azul profundo), #3473C0 (azul médio), #2f6cb6
+   (azul dos links), #7a90c4 (azul suave), #cacfee (lavanda), #f6f4f1 (creme).
+   Celular primeiro: corpo do texto com 18 px. */
+
+/* Com draft: true o Quarto mostra a faixa "Rascunho" no topo. A página é
+   oculta, mas está publicada de propósito: a faixa não aparece. */
+#quarto-draft-alert { display: none !important; }
+
+body.pagina-minikit-pdf main.content { font-size: 18px; line-height: 1.75; }
+body.pagina-minikit-pdf main.content p,
+body.pagina-minikit-pdf main.content li { max-width: 40rem; }
+
+/* Topo: capa e título lado a lado no computador; no celular, a capa vem
+   primeiro, menor, e o título embaixo. */
+.minikit-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 1.5rem 0 3rem;
+}
+.minikit-topo h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.2;
+  margin: 0 0 1.25rem;
+  border-bottom: 0;
+}
+.minikit-topo p:has(> .minikit-capa) { margin: 0; max-width: none; }
+.minikit-capa {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 16px 36px rgba(26, 26, 46, 0.22);
+}
+.minikit-selo {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1a1a2e;
+  background: #cacfee;
+  border-radius: 999px;
+  padding: 0.2rem 0.85rem;
+  margin-bottom: 1rem;
+}
+.minikit-subtitulo { display: block; font-size: 1.15rem; line-height: 1.7; margin-bottom: 0.5rem; }
+
+/* Botões grandes e fáceis de tocar (btn-primary do site, #3473C0). */
+.btn.minikit-botao {
+  font-size: 18px;
+  font-weight: 500;
+  min-height: 52px;
+  padding: 0.75rem 1.75rem;
+  margin-top: 1rem;
+  white-space: normal;
+}
+.btn.minikit-botao:disabled { opacity: 0.7; }
+
+/* Seções separadas por uma linha lavanda. */
+.minikit-secao {
+  padding: 2.75rem 0;
+  border-top: 1px solid #cacfee;
+}
+.minikit-secao > h2:first-child { margin-top: 0; }
+.minikit-secao h2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 1.25rem; }
+
+/* O que vem no PDF: um ícone de "feito" em azul no lugar do marcador. */
+.minikit-lista ul { list-style: none; padding-left: 0; margin: 0; }
+.minikit-lista li { position: relative; padding-left: 2.25rem; margin-bottom: 0.9rem; }
+.minikit-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: #3473C0;
+}
+.minikit-lista li::after {
+  content: "";
+  position: absolute;
+  left: 0.48rem;
+  top: 0.52em;
+  width: 0.4rem;
+  height: 0.7rem;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Prévia: carrossel só com CSS (scroll-snap). No celular, uma página por vez
+   com a próxima aparecendo na borda; no computador, três de cada vez. */
+.minikit-carrossel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.25rem 0 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #7a90c4 transparent;
+}
+.minikit-carrossel:focus-visible { outline: 2px solid #3473C0; outline-offset: 4px; }
+.minikit-carrossel > p,
+.minikit-carrossel > .quarto-figure {
+  flex: 0 0 31%;
+  scroll-snap-align: start;
+  margin: 0;
+  max-width: none;
+}
+.minikit-carrossel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid #cacfee;
+  cursor: zoom-in;
+}
+.minikit-carrossel-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.minikit-legenda { margin: 0; font-style: italic; }
+.minikit-setas { display: flex; gap: 0.5rem; flex-shrink: 0; }
+.minikit-seta {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #3473C0;
+  background: #ffffff;
+  color: #1a1a2e;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0 0 0.2rem;
+}
+.minikit-seta:hover, .minikit-seta:focus-visible { background: #3473C0; color: #ffffff; }
+
+/* Formulário: campos brancos com borda lavanda, letra grande. */
+.minikit-form, .minikit-sucesso { max-width: 32rem; }
+.minikit-intro { margin-bottom: 1.25rem; }
+.minikit-campo { margin-bottom: 1.25rem; }
+.minikit-campo label { display: block; font-weight: 500; margin-bottom: 0.35rem; }
+.minikit-dica { font-weight: 300; }
+.minikit-campo input {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 18px;
+  color: #1a1a2e;
+  background: #ffffff;
+  border: 2px solid #cacfee;
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+}
+.minikit-campo input::placeholder { color: #7a90c4; }
+.minikit-campo input:focus { outline: none; border-color: #3473C0; box-shadow: 0 0 0 3px rgba(52, 115, 192, 0.25); }
+.minikit-campo input[aria-invalid="true"] { border-color: #1a1a2e; }
+.minikit-caixa-bloco { margin-bottom: 1rem; }
+.minikit-caixa { display: flex; gap: 0.75rem; align-items: flex-start; cursor: pointer; line-height: 1.6; }
+.minikit-caixa input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 0.2rem;
+  accent-color: #3473C0;
+  cursor: pointer;
+}
+.minikit-caixa input[aria-invalid="true"] { outline: 2px solid #1a1a2e; outline-offset: 2px; }
+/* Mensagem de erro: azul profundo, em negrito, com um sinal na frente (sem
+   vermelho, que fica fora da paleta). */
+.minikit-erro { color: #1a1a2e; font-weight: 600; font-size: 16px; margin: 0.4rem 0 0; }
+.minikit-erro::before { content: "! "; color: #3473C0; }
+.minikit-form .btn.minikit-botao { width: 100%; margin-top: 0.75rem; }
+
+/* Campo escondido contra robôs: fora da tela para as pessoas, mas presente
+   no formulário. */
+.minikit-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Download (depois do envio, ou direto, sem formulário). */
+.minikit-sucesso { outline: none; }
+.minikit-sucesso-titulo { font-size: 1.35rem; font-weight: 600; margin-bottom: 0.25rem; }
+.minikit-sucesso .btn.minikit-botao { margin-top: 0.5rem; }
+.minikit-planilhas-nota { font-size: 16px; margin: 1.25rem 0 0.35rem; }
+.minikit-planilhas { list-style: none; padding-left: 0; margin: 0; font-size: 16px; }
+.minikit-planilhas li { margin-bottom: 0.35rem; }
+
+@media (max-width: 767.98px) {
+  .minikit-topo { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 0.5rem 0 2.5rem; }
+  .minikit-topo p:has(> .minikit-capa) { width: 62%; margin: 0 auto; }
+  .minikit-topo .btn.minikit-botao { width: 100%; }
+  .minikit-carrossel > p,
+  .minikit-carrossel > .quarto-figure { flex-basis: 80%; }
+  .minikit-sucesso .btn.minikit-botao { width: 100%; }
+}

@@ -4,9 +4,9 @@ title: "Política de Privacidade"
 image: ../assets/img/compartilhamento-site.jpg
 # Só em português por enquanto. Endereço: /privacidade/ (pasta com index),
 # com a canônica com barra no final. O texto é o enviado por Felipe, sem
-# mudanças, mais a seção do formulário do ebook da Saline Astral (aprovada
-# em dezembro de 2026); ao atualizar, troque também a data de "Última
-# atualização".
+# mudanças, mais as seções dos formulários do ebook da Saline Astral e do
+# mini-kit em PDF (aprovadas em dezembro de 2026); ao atualizar, troque
+# também a data de "Última atualização".
 # Sem description: o subtítulo que o Quarto mostra abaixo do título ficaria
 # fora do texto da política.
 ---
@@ -72,6 +72,25 @@ Usamos esses dados para enviar conteúdos da Saline Astral, por e-mail ou WhatsA
 Os dados ficam numa planilha do Google, com acesso restrito ao responsável. Por isso, podem ser armazenados em servidores fora do Brasil, de acordo com as regras de proteção de dados do Google.
 
 Para pedir a exclusão dos seus dados ou revogar o consentimento, escreva para saline.astral@orbitaspace.com.br.
+
+## Formulário do mini-kit de indicadores
+
+Quando você preenche o formulário para baixar o mini-kit de indicadores em PDF, coletamos:
+
+- nome;
+- e-mail;
+- número de WhatsApp;
+- o seu tipo de negócio, se você quiser informar.
+
+Junto com esses dados, registramos a data e a hora do envio, a página de origem e o navegador usado.
+
+Usamos esses dados para enviar conteúdos sobre indicadores e para avisar sobre a abertura da pré-venda do Kit de Indicadores, por WhatsApp e por e-mail. O tratamento se baseia no seu consentimento, dado ao marcar a caixa do formulário.
+
+Os dados ficam numa planilha do Google, com acesso restrito ao responsável. Por isso, podem ser armazenados em servidores fora do Brasil, de acordo com as regras de proteção de dados do Google.
+
+Para pedir a exclusão dos seus dados ou revogar o consentimento, escreva para felipe.fonseca@orbitaspace.com.br.
+
+Os contatos deste formulário e os do formulário do ebook da Saline Astral ficam separados, e cada um é usado só para a finalidade informada no próprio formulário.
 
 ## Seus direitos
 

@@ -1,0 +1,246 @@
+---
+pagetitle: "Mini-kit de indicadores em PDF · Felipe Fonseca"
+description: "Baixe grátis o mini-kit em PDF: 10 prompts para a IA, exemplo completo e planilha padrão de indicadores para MEIs e pequenas e médias empresas."
+# Imagem de compartilhamento horizontal (1200 x 630), feita por
+# saline-astral/ebook/scripts/gerar_compartilhar.py (veja o README).
+image: img/compartilhar.jpg
+# Landing para baixar o mini-kit em PDF, em /mini-kit/pdf/ (pasta com index,
+# canônica com barra no final). Oculta como a /mini-kit/: draft: true com o
+# draft-mode: unlinked do _quarto.yml (fora do sitemap, da busca e das
+# listagens) e noindex, nofollow pelo filtro pdf.lua. Só em português. O
+# título da aba já traz "Felipe Fonseca", então o pos_render.py não
+# acrescenta "· Orbita Space".
+draft: true
+title-block-banner: false
+body-classes: pagina-minikit-pdf
+lightbox: true
+css: pdf.css
+filters:
+  - pdf.lua
+resources:
+  - Mini-kit_10_prompts_indicadores_FeFonsek.pdf
+
+# ---------------------------------------------------------------------------
+# URL do aplicativo da web do Google Apps Script que grava os contatos (o
+# mesmo do ebook da Saline Astral; passo a passo em
+# saline-astral/ebook/apps-script/README.md). Os envios desta página vão com
+# landing "mini-kit-pdf" e caem na aba "Mini-kit". Vazio: a página não mostra
+# o formulário, só o botão de download.
+# ---------------------------------------------------------------------------
+endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec"
+---
+
+::: minikit-topo
+![](img/previa_minikit_1_capa.jpg){.minikit-capa .nolightbox fig-alt="Capa do mini-kit 10 prompts para descobrir os indicadores da sua empresa para 2027, de Felipe Fonseca" width="1000" height="1416"}
+
+::: {}
+[Mini-kit gratuito · PDF]{.minikit-selo}
+
+# 10 prompts para descobrir os indicadores da sua empresa para 2027
+
+[O mini-kit completo em PDF, com a planilha padrão anexada, para guardar, imprimir e consultar quando quiser.]{.minikit-subtitulo}
+
+[Quero o PDF gratuito](#baixar){.btn .btn-primary .minikit-botao}
+:::
+:::
+
+::: minikit-secao
+## O que vem no PDF
+
+::: minikit-lista
+- Os 10 prompts prontos, cada um com link para copiar direto da página
+- Os 5 cuidados para usar a IA sem expor os dados da sua empresa
+- O exemplo completo da Pedra Lisa, com a tabela dos 5 indicadores e o card do indicador
+- A planilha padrão em branco e a versão com exemplo, anexadas ao PDF
+- 11 páginas, para ler no computador, no celular ou impresso
+:::
+:::
+
+::: minikit-secao
+## Prévia do mini-kit
+
+::: {.minikit-carrossel tabindex="0" aria-label="Prévia do mini-kit: 4 páginas"}
+![](img/previa_minikit_1_capa.jpg){group="previa" fig-alt="Página 1 do mini-kit: a capa" width="1000" height="1416"}
+
+![](img/previa_minikit_2_prompts.jpg){group="previa" fig-alt="Página dos prompts 1 e 2, com o link para copiar" width="1000" height="1416"}
+
+![](img/previa_minikit_3_exemplo.jpg){group="previa" fig-alt="Página do exemplo da Pedra Lisa Materiais de Construção" width="1000" height="1416"}
+
+![](img/previa_minikit_4_planilha.jpg){group="previa" fig-alt="Página da planilha padrão, com as duas planilhas anexadas" width="1000" height="1416"}
+:::
+
+```{=html}
+<div class="minikit-carrossel-rodape">
+<p class="minikit-legenda">Dê uma olhada antes de baixar. Toque numa página para ampliar.</p>
+<div class="minikit-setas">
+<button type="button" class="minikit-seta" data-direcao="-1" aria-label="Página anterior">‹</button>
+<button type="button" class="minikit-seta" data-direcao="1" aria-label="Próxima página">›</button>
+</div>
+</div>
+```
+:::
+
+::: {.minikit-secao #baixar}
+## Baixe o mini-kit gratuito
+
+::: {#com-formulario}
+```{=html}
+<form id="minikit-form" class="minikit-form" novalidate data-endpoint="__ENDPOINT__">
+<p class="minikit-intro">Deixe o seu contato para baixar o PDF.</p>
+<div class="minikit-campo">
+<label for="minikit-nome">Nome</label>
+<input id="minikit-nome" name="nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="minikit-erro-nome">
+<p class="minikit-erro" id="minikit-erro-nome" hidden>Escreva o seu nome.</p>
+</div>
+<div class="minikit-campo">
+<label for="minikit-email">E-mail</label>
+<input id="minikit-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="minikit-erro-email">
+<p class="minikit-erro" id="minikit-erro-email" hidden>Escreva um e-mail válido, como nome@exemplo.com.</p>
+</div>
+<div class="minikit-campo">
+<label for="minikit-whatsapp">WhatsApp <span class="minikit-dica">(com DDD)</span></label>
+<input id="minikit-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(37) 99999-0000" required aria-describedby="minikit-erro-whatsapp">
+<p class="minikit-erro" id="minikit-erro-whatsapp" hidden>Escreva o WhatsApp com DDD, como (37) 99999-0000.</p>
+</div>
+<div class="minikit-campo">
+<label for="minikit-negocio">Qual é o seu negócio? <span class="minikit-dica">(opcional)</span></label>
+<input id="minikit-negocio" name="negocio" type="text" maxlength="120" placeholder="Ex.: loja de materiais de construção">
+</div>
+<div class="minikit-hp" aria-hidden="true">
+<label for="minikit-site">Deixe este campo em branco</label>
+<input id="minikit-site" name="site" type="text" tabindex="-1" autocomplete="off">
+</div>
+<div class="minikit-caixa-bloco">
+<label class="minikit-caixa"><input id="minikit-consentimento" name="consentimento" type="checkbox" required aria-describedby="minikit-erro-consentimento"> <span>Aceito receber conteúdos e a abertura da pré-venda do Kit de Indicadores pelo WhatsApp e por e-mail, e li a <a href="/privacidade/">Política de Privacidade</a>.</span></label>
+<p class="minikit-erro" id="minikit-erro-consentimento" hidden>Para baixar, marque esta caixa.</p>
+</div>
+<button type="submit" class="btn btn-primary minikit-botao" id="minikit-enviar">Baixar o PDF</button>
+</form>
+<div id="minikit-sucesso" class="minikit-sucesso" hidden tabindex="-1">
+<p class="minikit-sucesso-titulo">Pronto! Seu mini-kit está aqui.</p>
+<a class="btn btn-primary minikit-botao" href="Mini-kit_10_prompts_indicadores_FeFonsek.pdf" target="_blank" rel="noopener">Baixar o PDF</a>
+<p class="minikit-planilhas-nota">As planilhas também estão anexadas ao PDF. No celular, onde os anexos nem sempre abrem, baixe por aqui:</p>
+<ul class="minikit-planilhas">
+<li><a href="../arquivos/planilha_padrao_indicadores.xlsx" download>Planilha em branco (.xlsx)</a></li>
+<li><a href="../arquivos/planilha_padrao_indicadores_exemplo.xlsx" download>Planilha com exemplo (.xlsx)</a></li>
+</ul>
+</div>
+```
+:::
+
+::: {#sem-formulario}
+```{=html}
+<div class="minikit-sucesso">
+<a class="btn btn-primary minikit-botao" href="Mini-kit_10_prompts_indicadores_FeFonsek.pdf" target="_blank" rel="noopener">Baixar o PDF</a>
+<p class="minikit-planilhas-nota">As planilhas também estão anexadas ao PDF. No celular, onde os anexos nem sempre abrem, baixe por aqui:</p>
+<ul class="minikit-planilhas">
+<li><a href="../arquivos/planilha_padrao_indicadores.xlsx" download>Planilha em branco (.xlsx)</a></li>
+<li><a href="../arquivos/planilha_padrao_indicadores_exemplo.xlsx" download>Planilha com exemplo (.xlsx)</a></li>
+</ul>
+</div>
+```
+:::
+:::
+
+::: minikit-secao
+## Sobre mim
+
+Felipe Fonseca, estatístico, especialista em gestão de indicadores. Ajudo donos de pequenas e médias empresas a decidir com dados, sem complicação.
+
+\@fefonsek no [Instagram](https://www.instagram.com/fefonsek), [TikTok](https://www.tiktok.com/@fefonsek) e [YouTube](https://www.youtube.com/@fefonsek) · [felipe.fonseca@orbitaspace.com.br](mailto:felipe.fonseca@orbitaspace.com.br)
+:::
+
+```{=html}
+<script>
+(function () {
+  // 1. Carrossel da prévia: as setas avançam uma página.
+  var trilho = document.querySelector(".minikit-carrossel");
+  document.querySelectorAll(".minikit-seta").forEach(function (seta) {
+    seta.addEventListener("click", function () {
+      var pagina = trilho.querySelector("p, figure, .quarto-figure");
+      var passo = pagina ? pagina.getBoundingClientRect().width + 16 : trilho.clientWidth * 0.8;
+      trilho.scrollBy({ left: passo * Number(seta.getAttribute("data-direcao")), behavior: "smooth" });
+    });
+  });
+
+  // 2. Formulário (o mesmo modelo da landing do ebook da Saline Astral):
+  //    confere os campos, envia para o Google Apps Script com landing
+  //    "mini-kit-pdf" e mostra o download. Com mode "no-cors" e Content-Type
+  //    text/plain não há preflight, mas a página não lê a resposta. Aos 5
+  //    segundos o download aparece, sem cancelar o envio, que segue até o
+  //    Google responder; com keepalive, termina mesmo se a pessoa fechar a aba.
+  var form = document.getElementById("minikit-form");
+  if (!form) return;
+  var sucesso = document.getElementById("minikit-sucesso");
+  var botao = document.getElementById("minikit-enviar");
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  // WhatsApp com DDD: só os números, 10 ou 11 dígitos (com 12 ou 13
+  // começando com 55, o 55 sai). Devolve "(37) 99999-0000" ou null.
+  function whatsapp(valor) {
+    var d = valor.replace(/\D/g, "");
+    if ((d.length === 12 || d.length === 13) && d.indexOf("55") === 0) d = d.slice(2);
+    if ((d.length !== 10 && d.length !== 11) || d.charAt(0) === "0") return null;
+    var meio = d.length === 11 ? 7 : 6;
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, meio) + "-" + d.slice(meio);
+  }
+
+  function marcar(campo, erro, ok) {
+    document.getElementById(erro).hidden = ok;
+    if (ok) campo.removeAttribute("aria-invalid"); else campo.setAttribute("aria-invalid", "true");
+    return ok;
+  }
+
+  function conferir() {
+    var e = form.elements;
+    var campos = [e.nome, e.email, e.whatsapp, e.consentimento];
+    var ok = [
+      marcar(e.nome, "minikit-erro-nome", e.nome.value.trim() !== ""),
+      marcar(e.email, "minikit-erro-email", EMAIL.test(e.email.value.trim())),
+      marcar(e.whatsapp, "minikit-erro-whatsapp", whatsapp(e.whatsapp.value) !== null),
+      marcar(e.consentimento, "minikit-erro-consentimento", e.consentimento.checked)
+    ];
+    var primeiro = campos[ok.indexOf(false)];
+    if (primeiro) primeiro.focus();
+    return ok.indexOf(false) === -1;
+  }
+
+  function mostrarDownload() {
+    form.hidden = true;
+    sucesso.hidden = false;
+    sucesso.focus({ preventScroll: true });
+    sucesso.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  form.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    if (!conferir()) return;
+    // Campo escondido preenchido: é um robô. Nada é enviado.
+    if (form.elements.site.value !== "") { mostrarDownload(); return; }
+    var e = form.elements;
+    var dados = {
+      landing: "mini-kit-pdf",
+      nome: e.nome.value.trim(),
+      email: e.email.value.trim(),
+      whatsapp: whatsapp(e.whatsapp.value),
+      negocio: e.negocio.value.trim(),
+      consentimento: e.consentimento.checked,
+      site: e.site.value,
+      origem: location.origin + location.pathname,
+      agente: navigator.userAgent
+    };
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+    var prazo = new Promise(function (resolve) { setTimeout(resolve, 5000); });
+    var envio = fetch(form.getAttribute("data-endpoint"), {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(dados)
+    }).catch(function () {});
+    Promise.race([envio, prazo]).then(mostrarDownload);
+  });
+})();
+</script>
+```

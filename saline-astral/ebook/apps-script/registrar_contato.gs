@@ -1,19 +1,48 @@
 /**
- * Ebook da Saline Astral: grava cada contato do formulário numa planilha.
+ * Formulários das landings: grava cada contato numa planilha do Google, numa
+ * aba por landing.
  *
  * Fica vinculado à planilha (Extensões > Apps Script) e publicado como
  * aplicativo da web ("Executar como: eu", "Quem pode acessar: qualquer
- * pessoa"). A página https://orbitaspace.com.br/saline-astral/ebook/ envia um
- * POST com o corpo em JSON (Content-Type text/plain, sem preflight):
- *   { nome, email, whatsapp, consentimento, lista_espera, site, origem, agente }
- * "site" é o campo escondido contra robôs: preenchido, o envio é ignorado.
- * Passo a passo em README.md, nesta mesma pasta.
+ * pessoa"). As páginas enviam um POST com o corpo em JSON (Content-Type
+ * text/plain, sem preflight). O campo "landing" diz de qual página veio:
+ *   "ebook-saline"  https://orbitaspace.com.br/saline-astral/ebook/
+ *                   { nome, email, whatsapp (opcional), consentimento,
+ *                     lista_espera, site, origem, agente }  -> aba "Ebook Saline"
+ *   "mini-kit-pdf"  https://orbitaspace.com.br/mini-kit/pdf/
+ *                   { nome, email, whatsapp, negocio (opcional),
+ *                     consentimento, site, origem, agente }  -> aba "Mini-kit"
+ * Sem o campo "landing", o envio vai para "Ebook Saline" (a landing do ebook
+ * enviava sem ele). "site" é o campo escondido contra robôs: preenchido, o
+ * envio é ignorado. A aba antiga "Contatos" vira "Ebook Saline" sozinha, no
+ * primeiro envio depois desta versão. Passo a passo em README.md.
  */
 
-var ABA = 'Contatos';
-var CABECALHO = ['Data e hora', 'Nome', 'E-mail', 'WhatsApp', 'Consentimento',
-                 'Lista de espera do curso', 'Origem', 'Agente'];
 var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+var ABA_ANTIGA = 'Contatos';
+
+var LANDINGS = {
+  'ebook-saline': {
+    aba: 'Ebook Saline',
+    cabecalho: ['Data e hora', 'Nome', 'E-mail', 'WhatsApp', 'Consentimento',
+                'Lista de espera do curso', 'Origem', 'Agente'],
+    linha: function (d, nome, email) {
+      return [seguro(nome), seguro(email), seguro(limitar(texto(d.whatsapp), 30)), 'Sim',
+              d.lista_espera === true ? 'Sim' : 'Não'];
+    }
+  },
+  'mini-kit-pdf': {
+    aba: 'Mini-kit',
+    cabecalho: ['Data e hora', 'Nome', 'E-mail', 'WhatsApp', 'Negócio', 'Consentimento',
+                'Origem', 'Agente'],
+    linha: function (d, nome, email) {
+      var whatsapp = formatarWhatsApp(texto(d.whatsapp));
+      if (whatsapp === null) return null;   // obrigatório
+      // O apóstrofo faz a planilha guardar o WhatsApp como texto.
+      return [seguro(nome), seguro(email), "'" + whatsapp, seguro(limitar(texto(d.negocio), 120)), 'Sim'];
+    }
+  }
+};
 
 function doPost(e) {
   var dados;
@@ -26,27 +55,26 @@ function doPost(e) {
   // Robô: o campo escondido veio preenchido. Nada é gravado.
   if (texto(dados.site) !== '') return resposta('ok');
 
+  var landing = LANDINGS[texto(dados.landing) || 'ebook-saline'];
+  if (!landing) return resposta('landing desconhecida');
+
   var nome = limitar(texto(dados.nome), 120);
   var email = limitar(texto(dados.email).toLowerCase(), 160);
   if (nome === '' || !EMAIL.test(email)) return resposta('dados inválidos');
   if (dados.consentimento !== true) return resposta('sem consentimento');
 
-  var linha = [
-    new Date(),
-    seguro(nome),
-    seguro(email),
-    seguro(limitar(texto(dados.whatsapp), 30)),
-    'Sim',
-    dados.lista_espera === true ? 'Sim' : 'Não',
+  var meio = landing.linha(dados, nome, email);
+  if (meio === null) return resposta('dados inválidos');
+  var linha = [new Date()].concat(meio, [
     seguro(limitar(texto(dados.origem), 300)),
     seguro(limitar(texto(dados.agente), 300))
-  ];
+  ]);
 
   // Dois envios ao mesmo tempo não se atrapalham.
   var trava = LockService.getScriptLock();
   trava.waitLock(10000);
   try {
-    var aba = obterAba();
+    var aba = obterAba(landing);
     aba.appendRow(linha);
     aba.getRange(aba.getLastRow(), 1).setNumberFormat('dd/mm/yyyy hh:mm:ss');
   } finally {
@@ -57,18 +85,33 @@ function doPost(e) {
 
 // Abrir a URL no navegador mostra esta mensagem: serve para testar.
 function doGet() {
-  return resposta('Formulário do ebook da Saline Astral: no ar.');
+  return resposta('Formulários das landings (ebook da Saline Astral e mini-kit em PDF): no ar.');
 }
 
-function obterAba() {
+function obterAba(landing) {
   var planilha = SpreadsheetApp.getActiveSpreadsheet();
-  var aba = planilha.getSheetByName(ABA) || planilha.insertSheet(ABA);
+  // A aba "Contatos" da primeira versão vira "Ebook Saline", com as linhas.
+  if (!planilha.getSheetByName(LANDINGS['ebook-saline'].aba)) {
+    var antiga = planilha.getSheetByName(ABA_ANTIGA);
+    if (antiga) antiga.setName(LANDINGS['ebook-saline'].aba);
+  }
+  var aba = planilha.getSheetByName(landing.aba) || planilha.insertSheet(landing.aba);
   if (aba.getLastRow() === 0) {
-    aba.appendRow(CABECALHO);
-    aba.getRange(1, 1, 1, CABECALHO.length).setFontWeight('bold');
+    aba.appendRow(landing.cabecalho);
+    aba.getRange(1, 1, 1, landing.cabecalho.length).setFontWeight('bold');
     aba.setFrozenRows(1);
   }
   return aba;
+}
+
+// WhatsApp com DDD: só os números, 10 ou 11 dígitos (com 12 ou 13 começando
+// com 55, o 55 sai). Devolve "(37) 99999-0000" ou null.
+function formatarWhatsApp(valor) {
+  var d = valor.replace(/\D/g, '');
+  if ((d.length === 12 || d.length === 13) && d.indexOf('55') === 0) d = d.slice(2);
+  if ((d.length !== 10 && d.length !== 11) || d.charAt(0) === '0') return null;
+  var meio = d.length === 11 ? 7 : 6;
+  return '(' + d.slice(0, 2) + ') ' + d.slice(2, meio) + '-' + d.slice(meio);
 }
 
 function texto(valor) {

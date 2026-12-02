@@ -49,6 +49,10 @@ preco_pre_venda: ""
 data_fim_pre_venda: ""
 ---
 
+```{=html}
+<p class="mini-kit-pdf-link"><a class="btn btn-outline-primary" href="pdf/">Prefere em PDF? Baixe o mini-kit completo</a></p>
+```
+
 ::: {.mini-kit-sumario}
 [Nesta página:]{.mini-kit-sumario-rotulo}
 [Antes de começar](#antes-de-comecar)
@@ -470,6 +474,32 @@ Orbita Space · CNPJ [67.550.599/0001-08]{style="white-space: nowrap;"} · Os da
       }
     });
   });
+})();
+
+// Links "copiar" do PDF do mini-kit (mini-kit/pdf/): apontam para
+// #prompt-texto-1 a #prompt-texto-10, o texto de cada prompt. O
+// scroll-margin-top de cada texto é a distância até o topo do cartão mais a
+// altura da barra do site: assim, ao abrir o link, o título do cartão
+// aparece logo abaixo da barra. As âncoras seguem a ordem dos prompts: se a
+// ordem mudar, os links do PDF passam a levar ao prompt errado.
+(function () {
+  function ajustar() {
+    var barra = document.getElementById("quarto-header");
+    var altura = barra ? barra.getBoundingClientRect().height : 0;
+    document.querySelectorAll(".prompt-texto").forEach(function (texto) {
+      var cartao = texto.closest(".prompt");
+      if (!cartao) return;
+      var distancia = texto.getBoundingClientRect().top - cartao.getBoundingClientRect().top;
+      texto.style.scrollMarginTop = Math.round(distancia + altura + 16) + "px";
+    });
+  }
+  function irParaAncora() {
+    var alvo = /^#prompt-texto-\d+$/.test(location.hash) && document.querySelector(location.hash);
+    if (alvo) alvo.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("load", function () { ajustar(); irParaAncora(); });
+  window.addEventListener("resize", ajustar);
+  window.addEventListener("hashchange", irParaAncora);
 })();
 </script>
 ```
