@@ -27,6 +27,10 @@ resources:
 # mostra o formulário, só o botão de download.
 # ---------------------------------------------------------------------------
 endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec"
+# Pixel do TikTok desta landing (só ele, sem misturar com a outra marca).
+# Vazio: o pixel não carrega. Mesmo com o código, só carrega depois de a
+# pessoa aceitar os cookies (veja "Medição e aviso de cookies" no README).
+tiktok_pixel_id: "DC8B81RC77UA0LSUTQ5G"
 ---
 
 ::: ebook-topo
@@ -39,7 +43,7 @@ endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__Z
 
 [Um guia gratuito para entender a sua persona, a sua sombra e os padrões que se repetem na sua vida.]{.ebook-subtitulo}
 
-[Quero o ebook gratuito](#baixar){.btn .ebook-botao}
+[Quero o ebook gratuito](#baixar){.btn .ebook-botao data-medicao="cta-topo"}
 :::
 :::
 
@@ -84,7 +88,7 @@ endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__Z
 
 ::: {#com-formulario}
 ```{=html}
-<form id="ebook-form" class="ebook-form" novalidate data-endpoint="__ENDPOINT__">
+<form id="ebook-form" class="ebook-form" novalidate data-endpoint="__ENDPOINT__" data-medicao-landing="ebook-saline">
 <p class="ebook-intro">Deixe o seu nome e o seu e-mail para baixar.</p>
 <div class="ebook-campo">
 <label for="ebook-nome">Nome</label>
@@ -116,7 +120,7 @@ endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__Z
 </form>
 <div id="ebook-sucesso" class="ebook-sucesso" hidden tabindex="-1">
 <p class="ebook-sucesso-titulo">Pronto! Seu ebook está aqui.</p>
-<a class="btn ebook-botao" href="como-comecar-sua-jornada-de-autoconhecimento.pdf" target="_blank" rel="noopener">Baixar o ebook</a>
+<a class="btn ebook-botao" href="como-comecar-sua-jornada-de-autoconhecimento.pdf" data-medicao="download" target="_blank" rel="noopener">Baixar o ebook</a>
 <p class="ebook-aviso">Este material é um convite à reflexão e não substitui acompanhamento psicológico.</p>
 </div>
 ```
@@ -125,7 +129,7 @@ endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__Z
 ::: {#sem-formulario}
 ```{=html}
 <div class="ebook-sucesso">
-<a class="btn ebook-botao" href="como-comecar-sua-jornada-de-autoconhecimento.pdf" target="_blank" rel="noopener">Baixar o ebook</a>
+<a class="btn ebook-botao" href="como-comecar-sua-jornada-de-autoconhecimento.pdf" data-medicao="download" target="_blank" rel="noopener">Baixar o ebook</a>
 <p class="ebook-aviso">Este material é um convite à reflexão e não substitui acompanhamento psicológico.</p>
 </div>
 ```
@@ -245,7 +249,12 @@ Saline Astral é um espaço de autoconhecimento que une psicologia junguiana, es
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(dados)
     }).catch(function () {});
-    Promise.race([envio, prazo]).then(mostrarDownload);
+    Promise.race([envio, prazo]).then(function () {
+      mostrarDownload();
+      // Medição (assets/js/medicao.js): evento formulario_enviado no GA4 e
+      // Lead no TikTok, só se a pessoa aceitou os cookies.
+      document.dispatchEvent(new CustomEvent("orbita:formulario-enviado"));
+    });
   });
 })();
 </script>

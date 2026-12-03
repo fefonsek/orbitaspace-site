@@ -1,24 +1,21 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 <!-- inicio-do-head: scripts/pos_render.py leva este bloco para logo depois de <head>. -->
-<!-- Google Ads, só nas landing pages (analise-estatistica-tcc.qmd e people-analytics-power-bi.qmd). -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18527658136"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18527658136');
-</script>
+<!-- Google Ads, só nas landing pages (analise-estatistica-tcc.qmd e people-analytics-power-bi.qmd).
+     A tag entra no aviso de cookies: o gtag.js só é carregado por
+     assets/js/medicao.js depois de "Aceitar" (com "Recusar", nada carrega). -->
+<script>window.orbitaGoogleAds = "AW-18527658136";</script>
 <script>
   // Conversão: só no clique em um botão de WhatsApp das landing pages
   // (.cta-whatsapp-tcc e .cta-whatsapp-rh), nunca
   // no carregamento da página. O clique não é interrompido nem atrasado: o
   // link abre o WhatsApp normalmente e o aviso vai por "beacon", que o
-  // navegador envia mesmo quando a página é trocada. Se o gtag.js for
-  // bloqueado, a chamada só entra na fila do dataLayer e o botão funciona.
+  // navegador envia mesmo quando a página é trocada. Sem o aceite dos
+  // cookies (window.orbitaMedicaoAtiva), nada é registrado nem guardado na
+  // fila; se o gtag.js for bloqueado, o botão funciona do mesmo jeito.
   document.addEventListener('click', function (evento) {
     var botao = evento.target.closest && evento.target.closest('.cta-whatsapp-tcc, .cta-whatsapp-rh');
-    if (!botao) return;
+    if (!botao || !window.orbitaMedicaoAtiva || typeof window.gtag !== 'function') return;
     try {
       gtag('event', 'conversion', {'send_to': 'AW-18527658136/Ozy2CIKz7aMdEJjB1oJF', 'transport_type': 'beacon'});
     } catch (erro) {}
@@ -102,6 +99,8 @@ ul.task-list li input[type="checkbox"] {
 <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png?v=f2b429e3">
 <meta name="theme-color" content="#1a1a2e">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&amp;display=swap">
+<script>window.orbitaMedicao = {ga4: "G-NFDW0HMPRV", clarity: "zn0bo6ashi", tiktok: ""};</script>
+<script src="./assets/js/medicao.js" defer=""></script>
 
 
 <meta property="og:title" content="Estatística para TCC: orientação e aulas | Orbita Space">
@@ -854,7 +853,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <p><span class="rodape-marca-felipe">Felipe Fonseca · Estatístico · Formiga, MG</span><span class="rodape-marca-saline">© 2026 Orbita Space · Saline Astral · Planeta Terra</span></p>
 </div>   
     <div class="nav-footer-center">
-<p><span class="rodape-cnpj rodape-marca-felipe"><img src="./assets/img/logo-branco.png?v=a2531125" class="rodape-logo" alt="" width="128" height="128"> Orbita Space · CNPJ 67.550.599/0001-08</span><span class="rodape-saline">Também crio artes, poemas e conteúdos de autoconhecimento como <a href="./saline-astral.html"><strong>Saline Astral</strong></a> → <em>Conheça</em></span><span class="rodape-dados">Também trabalho com dados e estatística como <a href="./"><strong>Felipe Fonseca</strong></a> → <em>Conheça</em></span><span class="rodape-privacidade" style="order: 11; flex: 1 1 100%; margin: 0.35rem 0 0; text-align: center; font-size: calc(0.75em / 0.825);"><a href="./privacidade/">Política&nbsp;de&nbsp;Privacidade</a></span></p>
+<p><span class="rodape-cnpj rodape-marca-felipe"><img src="./assets/img/logo-branco.png?v=a2531125" class="rodape-logo" alt="" width="128" height="128"> Orbita Space · CNPJ 67.550.599/0001-08</span><span class="rodape-saline">Também crio artes, poemas e conteúdos de autoconhecimento como <a href="./saline-astral.html"><strong>Saline Astral</strong></a> → <em>Conheça</em></span><span class="rodape-dados">Também trabalho com dados e estatística como <a href="./"><strong>Felipe Fonseca</strong></a> → <em>Conheça</em></span><span class="rodape-privacidade" style="order: 11; flex: 1 1 100%; margin: 0.35rem 0 0; text-align: center; font-size: calc(0.75em / 0.825);"><a href="./privacidade/">Política&nbsp;de&nbsp;Privacidade</a><span class="preferencias-cookies" hidden=""> · <a href="./privacidade/#cookies" class="abrir-preferencias-cookies">Preferências&nbsp;de&nbsp;cookies</a></span></span></p>
 </div>
     <div class="nav-footer-right">
 <p><span class="rodape-marca-felipe"><a href="https://wa.me/5537984129390?text=Ol%C3%A1%2C%20Felipe%21%20Vim%20pelo%20site%20da%20Orbita%20Space.">WhatsApp</a> · <a href="mailto:felipe.fonseca@orbitaspace.com.br">E-mail</a> · <a href="https://www.linkedin.com/in/fpzfonseca">LinkedIn</a> · <a href="https://github.com/fefonsek">GitHub</a> · <a href="https://www.youtube.com/@fefonsek">YouTube</a> · <a href="https://www.tiktok.com/@fefonsek">TikTok</a> · <a href="https://www.instagram.com/fefonsek">Instagram</a></span><span class="rodape-marca-saline"><a href="mailto:saline.astral@orbitaspace.com.br">E-mail</a> · <a href="https://www.youtube.com/@SalineAstral">YouTube</a> · <a href="https://www.tiktok.com/@salineastral">TikTok</a> · <a href="https://www.instagram.com/salineastral">Instagram</a></span></p>

@@ -273,6 +273,90 @@ com o estilo no próprio atributo, no fim do `center` do `page-footer` dos
 `_quarto-*.yml`: assim a mudança fica só no rodapé, sem trocar a folha de
 estilo (e o `<head>`) de todas as páginas.
 
+## Medição e aviso de cookies
+
+Google Analytics 4, Microsoft Clarity, pixel do TikTok e a tag do Google Ads
+só carregam depois de a pessoa clicar em "Aceitar" no aviso de cookies. Com
+"Recusar", nada carrega e nada é enviado. O texto da política fica na seção
+"Cookies e medição" de `privacidade/index.qmd`.
+
+**Onde ficam os códigos** (todos vazios por padrão; campo vazio = a ferramenta
+não carrega; tudo vazio = sem aviso):
+
+| Campo | Onde | Páginas |
+|---|---|---|
+| `ga4_id` (ex.: `G-ABC123DEF4`) | `_quarto.yml` | todas |
+| `clarity_id` | `_quarto.yml` | todas |
+| `tiktok_pixel_id` | front matter de `mini-kit/pdf/index.qmd` e de `saline-astral/ebook/index.qmd` | só a própria landing (um pixel por marca) |
+| Google Ads `AW-18527658136` | `assets/html/google-ads.html` | só as duas landings do Google Ads |
+
+Depois de preencher um campo, rode o `publicar.ps1` como sempre.
+
+**Como funciona:**
+
+- `assets/lua/medicao.lua` (filtro do projeto) escreve os códigos no `<head>`
+  de cada página e chama `assets/js/medicao.js`, que mostra o aviso, guarda a
+  escolha e carrega as ferramentas.
+- A escolha fica no `localStorage` do navegador (chave
+  `orbita-consentimento`), com a lista das ferramentas aceitas. O aviso só
+  volta se a página usar uma ferramenta ainda não aceita (por exemplo, o
+  pixel do TikTok numa landing, para quem aceitou na página inicial) ou se a
+  constante `VERSAO` do `medicao.js` mudar.
+- O link "Preferências de cookies" fica ao lado de "Política de Privacidade"
+  no rodapé (`_quarto-*.yml`) e só aparece quando a página tem alguma
+  ferramenta. Recusar depois de ter aceitado apaga os cookies das ferramentas
+  e recarrega a página.
+- A conversão do Google Ads (clique em `.cta-whatsapp-rh` e
+  `.cta-whatsapp-tcc`) continua com o mesmo rótulo, mas só é registrada
+  depois do aceite.
+
+**Eventos do GA4 nas duas landings** (todos com o parâmetro `landing`:
+`mini-kit-pdf` ou `ebook-saline`; só depois do aceite):
+
+| Evento | Quando |
+|---|---|
+| `clique_cta_topo` | clique no botão do topo (atributo `data-medicao="cta-topo"`) |
+| `abriu_previa` | clique numa página da prévia; parâmetro `pagina` (1 a 4) |
+| `rolou_50`, `rolou_75` | profundidade de rolagem, uma vez cada por visita |
+| `formulario_iniciado` | primeiro campo do formulário recebe foco |
+| `campo_whatsapp_focado` | o campo de WhatsApp recebe foco |
+| `formulario_enviado` | o download aparece depois de um envio válido (a landing dispara `orbita:formulario-enviado`) |
+| `download_arquivo` | clique num link com `data-medicao="download"` (PDF e planilhas); parâmetro `arquivo` |
+
+No TikTok, além do pageview automático, o envio do formulário manda o evento
+padrão `Lead` (o antigo `SubmitForm`, renomeado pelo TikTok).
+
+**Passos nos painéis (uma vez):**
+
+1. **GA4, retenção de dados:** Administrador > Coleta e modificação de dados
+   > Retenção de dados > "Retenção de dados de eventos": **14 meses** >
+   Salvar. O padrão é 2 meses, o que impede comparar um ano com o outro. A
+   política diz 14 meses.
+2. **GA4, evento-chave:** Administrador > Exibição de dados > Eventos-chave >
+   Novo evento-chave > `formulario_enviado`.
+3. **GA4, dimensões:** Administrador > Exibição de dados > Definições
+   personalizadas > Criar dimensões personalizadas, escopo "Evento":
+   `landing`, `arquivo` e `pagina`. Sem isso, os parâmetros não aparecem nos
+   relatórios.
+4. **GA4, funil:** Explorar > Exploração de funil, com as etapas
+   `page_view` (filtrada pela página), `rolou_50`, `formulario_iniciado`,
+   `campo_whatsapp_focado` (só no mini-kit; no ebook o WhatsApp é opcional),
+   `formulario_enviado` e `download_arquivo`.
+5. **Clarity, mascaramento:** no projeto, Configurações > Mascaramento:
+   confirme que está em **Equilibrado** ou **Estrito** (nunca "Relaxado"),
+   para que o que é digitado nos formulários fique oculto nas gravações. A
+   política afirma isso.
+6. **TikTok, correspondência avançada:** no Gerenciador de Eventos, abra o
+   pixel de cada landing > Configurações e **desligue a correspondência
+   avançada automática** (que tenta ler e-mail e telefone dos formulários).
+   Os dois pixels são separados: um para a Saline Astral, outro para o
+   mini-kit.
+
+**Conferir depois de publicar:** abra a página numa janela anônima, aceite
+os cookies e veja o GA4 em Administrador > DebugView (com a extensão Tag
+Assistant), o Clarity em "Ao vivo" e o TikTok com a extensão Pixel Helper.
+Recuse numa outra janela anônima: nada deve aparecer.
+
 ## Mini-kit (página oculta)
 
 `mini-kit/index.qmd`, no endereço `/mini-kit/` (canônica com barra no final):

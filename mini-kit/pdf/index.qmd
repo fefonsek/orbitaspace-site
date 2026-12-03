@@ -28,6 +28,10 @@ resources:
 # o formulário, só o botão de download.
 # ---------------------------------------------------------------------------
 endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec"
+# Pixel do TikTok desta landing (só ele, sem misturar com a outra marca).
+# Vazio: o pixel não carrega. Mesmo com o código, só carrega depois de a
+# pessoa aceitar os cookies (veja "Medição e aviso de cookies" no README).
+tiktok_pixel_id: "DC8AS6JC77U6HNGSUL70"
 ---
 
 ::: minikit-topo
@@ -40,7 +44,7 @@ endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__Z
 
 [O mini-kit completo em PDF, com a planilha padrão anexada, para guardar, imprimir e consultar quando quiser.]{.minikit-subtitulo}
 
-[Quero o PDF gratuito](#baixar){.btn .btn-primary .minikit-botao}
+[Quero o PDF gratuito](#baixar){.btn .btn-primary .minikit-botao data-medicao="cta-topo"}
 :::
 :::
 
@@ -85,7 +89,7 @@ endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__Z
 
 ::: {#com-formulario}
 ```{=html}
-<form id="minikit-form" class="minikit-form" novalidate data-endpoint="__ENDPOINT__">
+<form id="minikit-form" class="minikit-form" novalidate data-endpoint="__ENDPOINT__" data-medicao-landing="mini-kit-pdf">
 <p class="minikit-intro">Deixe o seu contato para baixar o PDF.</p>
 <div class="minikit-campo">
 <label for="minikit-nome">Nome</label>
@@ -118,11 +122,11 @@ endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__Z
 </form>
 <div id="minikit-sucesso" class="minikit-sucesso" hidden tabindex="-1">
 <p class="minikit-sucesso-titulo">Pronto! Seu mini-kit está aqui.</p>
-<a class="btn btn-primary minikit-botao" href="Mini-kit_10_prompts_indicadores_FeFonsek.pdf" target="_blank" rel="noopener">Baixar o PDF</a>
+<a class="btn btn-primary minikit-botao" href="Mini-kit_10_prompts_indicadores_FeFonsek.pdf" data-medicao="download" target="_blank" rel="noopener">Baixar o PDF</a>
 <p class="minikit-planilhas-nota">As planilhas também estão anexadas ao PDF. No celular, onde os anexos nem sempre abrem, baixe por aqui:</p>
 <ul class="minikit-planilhas">
-<li><a href="../arquivos/planilha_padrao_indicadores.xlsx" download>Planilha em branco (.xlsx)</a></li>
-<li><a href="../arquivos/planilha_padrao_indicadores_exemplo.xlsx" download>Planilha com exemplo (.xlsx)</a></li>
+<li><a href="../arquivos/planilha_padrao_indicadores.xlsx" data-medicao="download" download>Planilha em branco (.xlsx)</a></li>
+<li><a href="../arquivos/planilha_padrao_indicadores_exemplo.xlsx" data-medicao="download" download>Planilha com exemplo (.xlsx)</a></li>
 </ul>
 </div>
 ```
@@ -131,11 +135,11 @@ endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__Z
 ::: {#sem-formulario}
 ```{=html}
 <div class="minikit-sucesso">
-<a class="btn btn-primary minikit-botao" href="Mini-kit_10_prompts_indicadores_FeFonsek.pdf" target="_blank" rel="noopener">Baixar o PDF</a>
+<a class="btn btn-primary minikit-botao" href="Mini-kit_10_prompts_indicadores_FeFonsek.pdf" data-medicao="download" target="_blank" rel="noopener">Baixar o PDF</a>
 <p class="minikit-planilhas-nota">As planilhas também estão anexadas ao PDF. No celular, onde os anexos nem sempre abrem, baixe por aqui:</p>
 <ul class="minikit-planilhas">
-<li><a href="../arquivos/planilha_padrao_indicadores.xlsx" download>Planilha em branco (.xlsx)</a></li>
-<li><a href="../arquivos/planilha_padrao_indicadores_exemplo.xlsx" download>Planilha com exemplo (.xlsx)</a></li>
+<li><a href="../arquivos/planilha_padrao_indicadores.xlsx" data-medicao="download" download>Planilha em branco (.xlsx)</a></li>
+<li><a href="../arquivos/planilha_padrao_indicadores_exemplo.xlsx" data-medicao="download" download>Planilha com exemplo (.xlsx)</a></li>
 </ul>
 </div>
 ```
@@ -239,7 +243,12 @@ Felipe Fonseca, estatístico, especialista em gestão de indicadores. Ajudo dono
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(dados)
     }).catch(function () {});
-    Promise.race([envio, prazo]).then(mostrarDownload);
+    Promise.race([envio, prazo]).then(function () {
+      mostrarDownload();
+      // Medição (assets/js/medicao.js): evento formulario_enviado no GA4 e
+      // Lead no TikTok, só se a pessoa aceitou os cookies.
+      document.dispatchEvent(new CustomEvent("orbita:formulario-enviado"));
+    });
   });
 })();
 </script>

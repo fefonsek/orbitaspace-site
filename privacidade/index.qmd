@@ -5,13 +5,14 @@ image: ../assets/img/compartilhamento-site.jpg
 # Só em português por enquanto. Endereço: /privacidade/ (pasta com index),
 # com a canônica com barra no final. O texto é o enviado por Felipe, sem
 # mudanças, mais as seções dos formulários do ebook da Saline Astral e do
-# mini-kit em PDF (aprovadas em dezembro de 2026); ao atualizar, troque
+# mini-kit em PDF e de cookies e medição (aprovadas em dezembro de 2026);
+# ao atualizar, troque
 # também a data de "Última atualização".
 # Sem description: o subtítulo que o Quarto mostra abaixo do título ficaria
 # fora do texto da política.
 ---
 
-**Última atualização:** 1 de dezembro de 2026
+**Última atualização:** 2 de dezembro de 2026
 
 Esta política explica como Felipe Fonseca coleta, usa e protege os dados pessoais de quem entra em contato pelos formulários, redes sociais e canais de atendimento ligados a este site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).
 
@@ -46,7 +47,7 @@ Os dados são tratados com base no seu consentimento, dado ao preencher o formul
 
 ## Compartilhamento
 
-Os dados podem passar por plataformas usadas no atendimento, como TikTok, Instagram, WhatsApp e serviços de e-mail, que seguem as suas próprias políticas de privacidade. Fora isso, os dados só são compartilhados se houver obrigação legal ou ordem de autoridade competente.
+Os dados podem passar por plataformas usadas no atendimento, como TikTok, Instagram, WhatsApp e serviços de e-mail, que seguem as suas próprias políticas de privacidade. Fora isso, os dados só são compartilhados se houver obrigação legal ou ordem de autoridade competente. As ferramentas de medição do site estão descritas em [Cookies e medição](#cookies).
 
 ## Confidencialidade das informações da sua empresa
 
@@ -91,6 +92,25 @@ Os dados ficam numa planilha do Google, com acesso restrito ao responsável. Por
 Para pedir a exclusão dos seus dados ou revogar o consentimento, escreva para felipe.fonseca@orbitaspace.com.br.
 
 Os contatos deste formulário e os do formulário do ebook da Saline Astral ficam separados, e cada um é usado só para a finalidade informada no próprio formulário.
+
+## Cookies e medição {#cookies}
+
+Este site usa cookies e tecnologias parecidas para medir as visitas, mas só se você aceitar. No primeiro acesso aparece um aviso com os botões "Aceitar" e "Recusar". Enquanto você não escolhe, e se você recusar, nenhuma das ferramentas abaixo é carregada e nada é enviado a elas.
+
+Se você aceitar, usamos:
+
+- **Google Analytics (Google):** em todas as páginas, para contar as visitas, saber de onde as pessoas chegam (busca, redes sociais, anúncios ou links) e quais páginas e botões são usados.
+- **Microsoft Clarity (Microsoft):** em todas as páginas, para ver mapas de cliques e de rolagem e gravações da navegação, que mostram onde uma página confunde ou trava. O que é digitado nos formulários fica oculto nas gravações.
+- **Pixel do TikTok (TikTok):** só nas páginas do mini-kit em PDF e do ebook da Saline Astral, para medir os resultados dos anúncios no TikTok: a visita à página e o envio do formulário.
+- **Google Ads (Google):** só nas páginas de People Analytics e de estatística para TCC, para medir os resultados dos anúncios do Google: o clique nos botões de WhatsApp.
+
+Essas ferramentas registram dados como as páginas visitadas, os cliques, a origem da visita, o tipo de aparelho e de navegador, a região aproximada e um identificador guardado num cookie. Não enviamos a elas o seu nome, o seu e-mail nem o seu WhatsApp.
+
+Os dados são tratados pelas empresas responsáveis por cada ferramenta, em servidores delas, que podem ficar fora do Brasil, de acordo com a política de privacidade de cada uma. O tratamento se baseia no seu consentimento.
+
+A sua escolha fica guardada no seu navegador, e o aviso não volta a aparecer. Para mudar de ideia, use o link "Preferências de cookies" no rodapé de qualquer página. Se você recusar depois de ter aceitado, as ferramentas deixam de ser carregadas e os cookies delas são apagados. Você também pode apagar os cookies nas configurações do navegador.
+
+Cada ferramenta guarda esses dados pelo prazo definido nas próprias configurações e políticas. No Google Analytics, esse prazo está configurado em 14 meses.
 
 ## Seus direitos
 
