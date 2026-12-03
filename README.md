@@ -297,6 +297,10 @@ Depois de preencher um campo, rode o `publicar.ps1` como sempre.
 - `assets/lua/medicao.lua` (filtro do projeto) escreve os códigos no `<head>`
   de cada página e chama `assets/js/medicao.js`, que mostra o aviso, guarda a
   escolha e carrega as ferramentas.
+- O aviso tem um texto único em todas as páginas ("Este site usa cookies.
+  Saiba mais na Política de Privacidade.", em ES e EN também), com link para
+  `/privacidade/#cookies`. A lista das ferramentas fica só na política: ao
+  acrescentar ou tirar uma ferramenta, atualize a seção "Cookies e medição".
 - A escolha fica no `localStorage` do navegador (chave
   `orbita-consentimento`), com a lista das ferramentas aceitas. O aviso só
   volta se a página usar uma ferramenta ainda não aceita (por exemplo, o

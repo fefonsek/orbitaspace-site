@@ -42,25 +42,17 @@
   // ---------------------------------------------------------------- textos
   var lingua = (document.documentElement.lang || "pt").slice(0, 2);
   if (lingua !== "es" && lingua !== "en") lingua = "pt";
-  var NOMES = {
-    pt: { ads: "Google Ads", ga4: "Google Analytics", clarity: "Microsoft Clarity", tiktok: "pixel do TikTok" },
-    es: { ads: "Google Ads", ga4: "Google Analytics", clarity: "Microsoft Clarity", tiktok: "píxel de TikTok" },
-    en: { ads: "Google Ads", ga4: "Google Analytics", clarity: "Microsoft Clarity", tiktok: "TikTok pixel" }
-  };
+  // Texto único em todas as páginas; a lista das ferramentas fica na seção
+  // "Cookies e medição" da Política de Privacidade (o link do aviso).
   var TEXTOS = {
-    pt: { e: " e ", frase: "Este site usa cookies para medir as visitas ({lista}). Se você recusar, nenhuma dessas ferramentas é carregada.",
-          politica: "Política de Privacidade", aceitar: "Aceitar", recusar: "Recusar", rotulo: "Aviso de cookies" },
-    es: { e: " y ", frase: "Este sitio usa cookies para medir las visitas ({lista}). Si las rechazas, no se carga ninguna de estas herramientas.",
-          politica: "Política de privacidad (en portugués)", aceitar: "Aceptar", recusar: "Rechazar", rotulo: "Aviso de cookies" },
-    en: { e: " and ", frase: "This site uses cookies to measure visits ({lista}). If you decline, none of these tools is loaded.",
-          politica: "Privacy policy (in Portuguese)", aceitar: "Accept", recusar: "Decline", rotulo: "Cookie notice" }
+    pt: { antes: "Este site usa cookies. Saiba mais na ", link: "Política de Privacidade", depois: ".",
+          aceitar: "Aceitar", recusar: "Recusar", rotulo: "Aviso de cookies" },
+    es: { antes: "Este sitio usa cookies. Más información en la ", link: "Política de Privacidad", depois: ".",
+          aceitar: "Aceptar", recusar: "Rechazar", rotulo: "Aviso de cookies" },
+    en: { antes: "This site uses cookies. Learn more in the ", link: "Privacy Policy", depois: ".",
+          aceitar: "Accept", recusar: "Decline", rotulo: "Cookie notice" }
   };
   var T = TEXTOS[lingua];
-
-  function lista() {
-    var n = ferramentas.map(function (f) { return NOMES[lingua][f]; });
-    return n.length > 1 ? n.slice(0, -1).join(", ") + T.e + n[n.length - 1] : n[0];
-  }
 
   // --------------------------------------------------------------- escolha
   function lerEscolha() {
@@ -209,8 +201,8 @@
     aviso.setAttribute("role", "region");
     aviso.setAttribute("aria-label", T.rotulo);
     aviso.innerHTML =
-      '<div class="aviso-cookies-dentro"><p>' + escapar(T.frase.replace("{lista}", lista())) +
-      ' <a href="/privacidade/#cookies">' + escapar(T.politica) + '</a></p>' +
+      '<div class="aviso-cookies-dentro"><p>' + escapar(T.antes) +
+      '<a href="/privacidade/#cookies">' + escapar(T.link) + '</a>' + escapar(T.depois) + '</p>' +
       '<div class="aviso-cookies-botoes">' +
       '<button type="button" data-escolha="recusado">' + escapar(T.recusar) + '</button>' +
       '<button type="button" data-escolha="aceito">' + escapar(T.aceitar) + '</button></div></div>';
