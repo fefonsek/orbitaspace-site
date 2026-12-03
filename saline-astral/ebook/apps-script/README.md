@@ -12,6 +12,17 @@ aplicativo da web. As duas usam a mesma URL; cada uma grava na sua aba:
 Os contatos das duas landings ficam separados, e cada um é usado só para a
 finalidade do próprio formulário (veja a Política de Privacidade).
 
+O mesmo script conta as visitas: cada página do site, ao abrir, manda
+`{ tipo: "visita", pagina, origem, campanha, referencia, quando }`
+(`assets/js/medicao.js`), que vira uma linha na aba **Visitas**, com as
+colunas Data/hora · Página · Origem · Campanha · Referência. Origem e
+Campanha vêm de `utm_source` e `utm_campaign`; Referência é o domínio de onde
+a pessoa veio. Não há cookie, identificador nem IP. A contagem acontece com
+ou sem o aceite dos cookies, e só no domínio do site (a prévia local não
+grava nada). A URL fica no campo `visitas_endpoint` do `_quarto.yml`; vazio,
+nada é contado. A aba é criada, com o cabeçalho, na primeira visita depois
+de publicada a nova versão.
+
 Esta pasta não vai para o ar: fica só no repositório. A URL do script fica
 no campo `endpoint_formulario` do front matter de cada página
 (`saline-astral/ebook/index.qmd` e `mini-kit/pdf/index.qmd`). Com o campo
@@ -34,8 +45,15 @@ mesma, e as páginas não precisam de mudança.
 7. Se o Google pedir de novo para autorizar o acesso às planilhas, autorize
    (veja o passo 4 da seção "Primeira configuração").
 8. Abra a URL no navegador. Deve aparecer a frase "Formulários das landings
-   (ebook da Saline Astral e mini-kit em PDF): no ar." Se aparecer a frase
-   antiga, a nova versão ainda não está ativa: confira o passo 5.
+   (ebook da Saline Astral e mini-kit em PDF) e contador de visitas: no ar."
+   Se aparecer a frase antiga, a nova versão ainda não está ativa: confira o
+   passo 5.
+
+**Versão com o contador de visitas:** publique a nova versão antes de pôr no
+ar as páginas com o contador. Se as páginas forem antes, a versão antiga
+recebe as visitas como se fossem um formulário sem nome e não grava nada
+(nenhum erro aparece para quem visita). Depois de publicar, a aba
+**Visitas** aparece na primeira página aberta no site.
 
 Não use **Nova implantação**: ela cria outra URL, e as páginas continuariam
 enviando para a antiga.
@@ -88,6 +106,10 @@ no primeiro envio do mini-kit.
   "+55 ..." no ebook) entram com um apóstrofo na frente, que a planilha
   esconde: assim nada vira fórmula.
 - **Envio com `landing` desconhecido** é recusado e não grava nada.
+- **Visitas e formulários ao mesmo tempo:** a visita espera no máximo 5
+  segundos pela vez de gravar; se houver fila, ela é descartada, para nunca
+  atrasar um formulário. Robôs de busca que executam JavaScript também
+  entram na contagem.
 - **Pedido de exclusão** (saline.astral@orbitaspace.com.br para o ebook,
   felipe.fonseca@orbitaspace.com.br para o mini-kit): apague a linha da
   pessoa na aba correspondente.

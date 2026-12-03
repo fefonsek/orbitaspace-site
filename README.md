@@ -276,7 +276,8 @@ estilo (e o `<head>`) de todas as páginas.
 ## Medição e aviso de cookies
 
 Google Analytics 4, Microsoft Clarity, pixel do TikTok e a tag do Google Ads
-só carregam depois de a pessoa clicar em "Aceitar" no aviso de cookies. Com
+só carregam depois de a pessoa clicar em "Aceitar" no aviso de cookies,
+que fica fixo no topo da tela até a pessoa escolher. Com
 "Recusar", nada carrega e nada é enviado. O texto da política fica na seção
 "Cookies e medição" de `privacidade/index.qmd`.
 
@@ -291,6 +292,18 @@ não carrega; tudo vazio = sem aviso):
 | Google Ads `AW-18527658136` | `assets/html/google-ads.html` | só as duas landings do Google Ads |
 
 Depois de preencher um campo, rode o `publicar.ps1` como sempre.
+
+**Contador de visitas** (independente do aviso): o campo `visitas_endpoint`
+do `_quarto.yml` (a mesma URL do Apps Script dos formulários) faz cada página
+mandar uma linha para a aba **Visitas** da planilha: página, `utm_source`,
+`utm_campaign`, domínio de origem e hora, sem cookie nem identificador. Só
+conta em orbitaspace.com.br. Detalhes e publicação do script em
+`saline-astral/ebook/apps-script/README.md`.
+
+A aba **Visitas** registra todo acesso, inclusive a sua própria navegação e
+os robôs de busca. Para avaliar uma campanha, filtre a coluna **Origem** pelo
+valor do `utm_source` do link do anúncio (por exemplo, `tiktok`) e compare
+com os cliques do Ads Manager.
 
 **Como funciona:**
 

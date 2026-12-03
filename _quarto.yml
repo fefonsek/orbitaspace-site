@@ -105,6 +105,10 @@ filters:
 # O pixel do TikTok fica no front matter de cada landing (tiktok_pixel_id).
 ga4_id: "G-NFDW0HMPRV"
 clarity_id: "zn0bo6ashi"
+# Contador de visitas (sem cookie, independente do aviso): o mesmo Google
+# Apps Script dos formulários, que grava cada página aberta na aba "Visitas".
+# Vazio: nada é contado. Veja saline-astral/ebook/apps-script/README.md.
+visitas_endpoint: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec"
 
 shortcodes:
   - assets/lua/galeria.lua

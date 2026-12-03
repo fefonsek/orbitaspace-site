@@ -7,6 +7,10 @@
 --   clarity_id       _quarto.yml, todas as páginas (ex.: "abcd1234ef")
 --   tiktok_pixel_id  front matter de cada landing com anúncio no TikTok
 --                    (saline-astral/ebook e mini-kit/pdf), um pixel por página
+--   visitas_endpoint _quarto.yml: URL do Google Apps Script que conta as
+--                    visitas (window.orbitaVisitasEndpoint). O valor vem do
+--                    _quarto.yml, e não do assets/html/head.html, porque um
+--                    arquivo incluído não lê campos do Quarto.
 -- A tag do Google Ads das duas landings do Google fica em
 -- assets/html/google-ads.html. Veja "Medição e aviso de cookies" no README.
 
@@ -32,9 +36,14 @@ function Meta(meta)
     end
     valores[nome] = v
   end
+  local visitas = campo(meta, "visitas_endpoint")
+  if visitas ~= "" and not visitas:match('^https://[^"<>%s]+$') then
+    error("medicao: o campo visitas_endpoint precisa ser uma URL https:// (veio \"" .. visitas .. "\")")
+  end
   quarto.doc.include_text("in-header",
     '<script>window.orbitaMedicao = {ga4: "' .. valores.ga4_id .. '", clarity: "' .. valores.clarity_id ..
-    '", tiktok: "' .. valores.tiktok_pixel_id .. '"};</script>\n' ..
+    '", tiktok: "' .. valores.tiktok_pixel_id .. '"};\n' ..
+    'window.orbitaVisitasEndpoint = "' .. visitas .. '";</script>\n' ..
     '<script src="/assets/js/medicao.js" defer></script>')
   return nil
 end

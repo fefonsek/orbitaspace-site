@@ -20,9 +20,45 @@
      depois de ter aceitado apaga os cookies das ferramentas e recarrega a
      página.
    - Eventos das landings (GA4 e TikTok): só depois do aceite. O que a pessoa
-     fez antes de aceitar não é enviado depois. */
+     fez antes de aceitar não é enviado depois.
+
+   Contador de visitas (independente do aviso): uma única requisição por
+   página aberta, para o Google Apps Script dos formulários
+   (window.orbitaVisitasEndpoint, do campo visitas_endpoint do _quarto.yml),
+   com só a página, a utm_source, a utm_campaign, o domínio de onde a pessoa
+   veio e a hora. Sem cookie, sem identificador. Só conta no domínio do site
+   (orbitaspace.com.br): a prévia local não grava nada na planilha. */
 (function () {
   "use strict";
+
+  // ------------------------------------------------- contador de visitas
+  // Antes de qualquer verificação de consentimento. Nada aqui pode impedir o
+  // resto da página: tudo fica dentro de try/catch e o envio não espera.
+  (function contarVisita() {
+    try {
+      var url = window.orbitaVisitasEndpoint;
+      if (!url || !window.fetch || window.orbitaVisitaContada) return;
+      if (!/(^|\.)orbitaspace\.com\.br$/.test(location.hostname) && !window.orbitaVisitasTeste) return;
+      window.orbitaVisitaContada = true;
+      var q = new URLSearchParams(location.search);
+      var referencia = "";
+      try { referencia = document.referrer ? new URL(document.referrer).hostname : ""; } catch (erro) {}
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          tipo: "visita",
+          pagina: location.pathname,
+          origem: q.get("utm_source") || "",
+          campanha: q.get("utm_campaign") || "",
+          referencia: referencia,
+          quando: new Date().toISOString()
+        })
+      }).catch(function () {});
+    } catch (erro) {}
+  })();
 
   var VERSAO = 1;
   var CHAVE = "orbita-consentimento";
@@ -161,8 +197,9 @@
 
   // ----------------------------------------------------------------- aviso
   var ESTILO =
-    ".aviso-cookies{position:fixed;left:0;right:0;bottom:0;z-index:1090;background:#f6f4f1;" +
-    "border-top:1px solid #cacfee;box-shadow:0 -4px 16px rgba(26,26,46,.08);color:#1a1a2e;" +
+    "#aviso-cookies{position:fixed!important;left:0;right:0;top:0!important;bottom:auto!important;" +
+    "z-index:2000;background:#f6f4f1;border-bottom:1px solid #cacfee;" +
+    "box-shadow:0 4px 16px rgba(26,26,46,.08);color:#1a1a2e;" +
     "font-family:Montserrat,system-ui,sans-serif;font-size:15px;line-height:1.5}" +
     ".aviso-cookies-dentro{max-width:1140px;margin:0 auto;padding:.8rem 1.25rem;display:flex;" +
     "align-items:center;gap:.6rem 1.25rem;flex-wrap:wrap}" +
@@ -175,13 +212,14 @@
     "color:#fff;cursor:pointer}" +
     "#aviso-cookies button:hover,#aviso-cookies button:focus-visible{background:#3473C0;" +
     "border-color:#3473C0;outline:2px solid #3473C0;outline-offset:2px}" +
-    "@media (max-width:600px){.aviso-cookies{font-size:14px;line-height:1.45}" +
+    "@media (max-width:600px){#aviso-cookies{font-size:14px;line-height:1.45}" +
     ".aviso-cookies-dentro{padding:.6rem .8rem .7rem;gap:.5rem}" +
     ".aviso-cookies-botoes{width:100%}#aviso-cookies button{flex:1 1 0;min-height:42px}}";
 
   var aviso = null;
-  var folgaAnterior = "";
   var observador = null;
+  var anterior = null; // estilos de antes do aviso, para devolver
+  var alturaAplicada = 0;
 
   function escapar(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -210,14 +248,34 @@
       var b = evento.target.closest("button[data-escolha]");
       if (b) escolher(b.getAttribute("data-escolha"));
     });
-    document.body.appendChild(aviso);
-    // Espaço no fim da página do tamanho do aviso: nada fica escondido
-    // embaixo dele. Acompanha a altura do aviso (que muda quando a fonte
-    // carrega ou a tela gira).
-    folgaAnterior = document.body.style.paddingBottom;
-    var ajustar = function () { if (aviso) document.body.style.paddingBottom = aviso.offsetHeight + "px"; };
+    document.body.insertBefore(aviso, document.body.firstChild);
+    // O aviso fica fixo no topo, por cima de tudo. Para não cobrir nada:
+    // - a página desce a altura do aviso (padding-top no <html>: o do <body>
+    //   o Quarto regrava a cada vez que o menu aparece ou some);
+    // - o menu fixo do Quarto desce junto (top do header);
+    // - links para âncoras (#baixar) param abaixo do aviso (scroll-padding).
+    // Tudo acompanha a altura real do aviso, que muda quando a fonte carrega
+    // ou a tela gira. Se a página já estava rolada (aviso reaberto pelo
+    // rodapé), a rolagem compensa, para o que está na tela não pular.
+    var raiz = document.documentElement;
+    var cabecalho = document.querySelector("header.fixed-top");
+    anterior = { padding: raiz.style.paddingTop, rolagem: raiz.style.scrollPaddingTop,
+                 topo: cabecalho ? cabecalho.style.top : "", cabecalho: cabecalho };
+    alturaAplicada = 0;
+    var ajustar = function () {
+      if (!aviso) return;
+      var h = aviso.offsetHeight;
+      if (h === alturaAplicada) return;
+      var diferenca = h - alturaAplicada;
+      alturaAplicada = h;
+      raiz.style.paddingTop = h + "px";
+      raiz.style.scrollPaddingTop = h + "px";
+      if (cabecalho) cabecalho.style.top = h + "px";
+      if (window.scrollY > 0) window.scrollBy({ top: diferenca, behavior: "instant" });
+    };
     ajustar();
     if (window.ResizeObserver) { observador = new ResizeObserver(ajustar); observador.observe(aviso); }
+    else window.addEventListener("load", ajustar);
   }
 
   function esconderAviso() {
@@ -225,7 +283,12 @@
     if (observador) { observador.disconnect(); observador = null; }
     aviso.remove();
     aviso = null;
-    document.body.style.paddingBottom = folgaAnterior;
+    var raiz = document.documentElement;
+    raiz.style.paddingTop = anterior.padding;
+    raiz.style.scrollPaddingTop = anterior.rolagem;
+    if (anterior.cabecalho) anterior.cabecalho.style.top = anterior.topo;
+    if (window.scrollY > 0 && alturaAplicada) window.scrollBy({ top: -alturaAplicada, behavior: "instant" });
+    alturaAplicada = 0;
   }
 
   function escolher(escolha) {

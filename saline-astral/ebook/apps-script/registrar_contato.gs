@@ -16,6 +16,10 @@
  * enviava sem ele). "site" é o campo escondido contra robôs: preenchido, o
  * envio é ignorado. A aba antiga "Contatos" vira "Ebook Saline" sozinha, no
  * primeiro envio depois desta versão. Passo a passo em README.md.
+ *
+ * Contador de visitas: todas as páginas do site mandam { tipo: "visita",
+ * pagina, origem, campanha, referencia, quando } (assets/js/medicao.js), que
+ * vira uma linha na aba "Visitas", criada no primeiro envio.
  */
 
 var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -52,6 +56,11 @@ function doPost(e) {
     return resposta('formato inválido');
   }
 
+  // Contador de visitas (todas as páginas do site): uma linha na aba
+  // "Visitas" e fim. Os formulários nunca mandam "tipo", então o caminho
+  // deles abaixo não muda.
+  if (texto(dados.tipo) === 'visita') return registrarVisita(dados);
+
   // Robô: o campo escondido veio preenchido. Nada é gravado.
   if (texto(dados.site) !== '') return resposta('ok');
 
@@ -85,7 +94,39 @@ function doPost(e) {
 
 // Abrir a URL no navegador mostra esta mensagem: serve para testar.
 function doGet() {
-  return resposta('Formulários das landings (ebook da Saline Astral e mini-kit em PDF): no ar.');
+  return resposta('Formulários das landings (ebook da Saline Astral e mini-kit em PDF) e contador de visitas: no ar.');
+}
+
+// Visita: { tipo: "visita", pagina, origem (utm_source), campanha
+// (utm_campaign), referencia (domínio de onde a pessoa veio), quando }.
+// Sem cookie, sem identificador e sem IP: só estes campos. A Data/hora é a
+// do servidor (fuso do projeto), e não a do aparelho, que pode estar errada.
+var VISITAS = {
+  aba: 'Visitas',
+  cabecalho: ['Data/hora', 'Página', 'Origem', 'Campanha', 'Referência']
+};
+
+function registrarVisita(dados) {
+  var linha = [
+    new Date(),
+    seguro(limitar(texto(dados.pagina), 300)),
+    seguro(limitar(texto(dados.origem), 120)),
+    seguro(limitar(texto(dados.campanha), 120)),
+    seguro(limitar(texto(dados.referencia), 200))
+  ];
+  if (linha[1] === '') return resposta('dados inválidos');
+  // Espera no máximo 5 segundos pela trava: se houver fila, a visita é
+  // descartada, para nunca atrasar o envio de um formulário.
+  var trava = LockService.getScriptLock();
+  if (!trava.tryLock(5000)) return resposta('ocupado');
+  try {
+    var aba = obterAba(VISITAS);
+    aba.appendRow(linha);
+    aba.getRange(aba.getLastRow(), 1).setNumberFormat('dd/mm/yyyy hh:mm:ss');
+  } finally {
+    trava.releaseLock();
+  }
+  return resposta('ok');
 }
 
 function obterAba(landing) {
