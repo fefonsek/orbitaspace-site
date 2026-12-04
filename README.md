@@ -277,7 +277,12 @@ estilo (e o `<head>`) de todas as páginas.
 
 Google Analytics 4, Microsoft Clarity, pixel do TikTok e a tag do Google Ads
 só carregam depois de a pessoa clicar em "Aceitar" no aviso de cookies,
-que fica fixo no topo da tela até a pessoa escolher. Com
+que fica fixo no topo da tela até a pessoa escolher. Nas duas landings com
+formulário (`mini-kit/pdf` e `saline-astral/ebook`), o aviso não aparece ao
+carregar: aparece quando a pessoa rola mais de 200 px ou clica fora do botão
+de baixar e do formulário; com o formulário aberto, espera o download
+aparecer. Sem rolar nem clicar, o aviso não aparece e nada carrega. Nelas o
+aviso fica por cima do topo, sem empurrar a página. Com
 "Recusar", nada carrega e nada é enviado. O texto da política fica na seção
 "Cookies e medição" de `privacidade/index.qmd`.
 
@@ -304,6 +309,21 @@ A aba **Visitas** registra todo acesso, inclusive a sua própria navegação e
 os robôs de busca. Para avaliar uma campanha, filtre a coluna **Origem** pelo
 valor do `utm_source` do link do anúncio (por exemplo, `tiktok`) e compare
 com os cliques do Ads Manager.
+
+**Funil das duas landings, sem cookie** (vale com ou sem aceite):
+
+1. **Visita:** linha na aba **Visitas** com a Página da landing e a coluna
+   **Etapa vazia**.
+2. **Abriu o formulário:** linha na mesma aba com **Etapa =
+   abriu-formulario**, enviada uma vez por página aberta quando a pessoa toca
+   no botão de baixar (a landing dispara `orbita:formulario-aberto`).
+3. **Enviou:** linha na aba da landing (**Mini-kit** ou **Ebook Saline**).
+
+**Landings em duas etapas:** a primeira tela tem só o título, uma linha e o
+botão; o formulário fica escondido no painel `[data-formulario-painel]` e
+abre logo abaixo do botão tocado (qualquer elemento com
+`data-abre-formulario`). Quando o download aparece, a landing dispara
+`orbita:formulario-fechado`.
 
 **Como funciona:**
 

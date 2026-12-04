@@ -27,7 +27,18 @@
    (window.orbitaVisitasEndpoint, do campo visitas_endpoint do _quarto.yml),
    com só a página, a utm_source, a utm_campaign, o domínio de onde a pessoa
    veio e a hora. Sem cookie, sem identificador. Só conta no domínio do site
-   (orbitaspace.com.br): a prévia local não grava nada na planilha. */
+   (orbitaspace.com.br): a prévia local não grava nada na planilha.
+
+   Etapa "abriu-formulario" (também independente do aviso): nas duas landings
+   com formulário, quando a pessoa abre o formulário, uma única requisição
+   por página aberta, igual à da visita, com tipo "etapa".
+
+   Aviso adiado nas landings com formulário (página com
+   [data-formulario-painel]): o aviso não aparece ao carregar. Aparece quando
+   a pessoa rola mais de 200 px ou clica fora do botão de baixar e do
+   formulário. Com o formulário aberto, ele espera o download aparecer. Até
+   lá nada carrega, como antes do aceite. Nessas landings o aviso fica por
+   cima do topo, sem empurrar a página. As outras páginas não mudam. */
 (function () {
   "use strict";
 
@@ -59,6 +70,38 @@
       }).catch(function () {});
     } catch (erro) {}
   })();
+
+  // ------------------------------------- etapa "abriu-formulario"
+  // A landing avisa com o evento "orbita:formulario-aberto". Mesmos cuidados
+  // do contador: só no domínio do site, uma vez por página aberta, sem
+  // esperar resposta e sem nunca atrapalhar a página.
+  var etapaEnviada = false;
+  document.addEventListener("orbita:formulario-aberto", function () {
+    try {
+      var url = window.orbitaVisitasEndpoint;
+      if (etapaEnviada || !url || !window.fetch) return;
+      if (!/(^|\.)orbitaspace\.com\.br$/.test(location.hostname) && !window.orbitaVisitasTeste) return;
+      etapaEnviada = true;
+      var q = new URLSearchParams(location.search);
+      var referencia = "";
+      try { referencia = document.referrer ? new URL(document.referrer).hostname : ""; } catch (erro) {}
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          tipo: "etapa",
+          etapa: "abriu-formulario",
+          pagina: location.pathname,
+          origem: q.get("utm_source") || "",
+          campanha: q.get("utm_campaign") || "",
+          referencia: referencia,
+          quando: new Date().toISOString()
+        })
+      }).catch(function () {});
+    } catch (erro) {}
+  });
 
   var VERSAO = 1;
   var CHAVE = "orbita-consentimento";
@@ -225,7 +268,12 @@
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  // Nas landings com formulário o aviso fica por cima do topo, fixo, sem
+  // padding e sem mexer no menu nem na rolagem: nada é empurrado.
+  var sobreposto = !!document.querySelector("[data-formulario-painel]");
+
   function mostrarAviso() {
+    pararGatilhos();
     if (aviso) return;
     if (!document.getElementById("aviso-cookies-estilo")) {
       var st = document.createElement("style");
@@ -262,6 +310,7 @@
     anterior = { padding: raiz.style.paddingTop, rolagem: raiz.style.scrollPaddingTop,
                  topo: cabecalho ? cabecalho.style.top : "", cabecalho: cabecalho };
     alturaAplicada = 0;
+    if (sobreposto) return;
     var ajustar = function () {
       if (!aviso) return;
       var h = aviso.offsetHeight;
@@ -302,6 +351,41 @@
       location.reload();
     }
   }
+
+  // ------------------------------------- aviso adiado (landings com formulário)
+  var esperando = false;        // esperando o gatilho
+  var pendente = false;         // houve gatilho com o formulário aberto
+  var formularioAberto = false;
+
+  function gatilho() {
+    if (!esperando) return;
+    if (formularioAberto) { pendente = true; return; }
+    mostrarAviso();
+  }
+  function aoRolar() { if (window.scrollY > 200) gatilho(); }
+  function aoClicar(evento) {
+    var alvo = evento.target;
+    if (!alvo || !alvo.closest) return;
+    if (alvo.closest("[data-abre-formulario], [data-formulario-painel], #aviso-cookies, .abrir-preferencias-cookies")) return;
+    gatilho();
+  }
+  function esperarGatilho() {
+    esperando = true;
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    document.addEventListener("click", aoClicar, true);
+  }
+  function pararGatilhos() {
+    if (!esperando) return;
+    esperando = false;
+    pendente = false;
+    window.removeEventListener("scroll", aoRolar);
+    document.removeEventListener("click", aoClicar, true);
+  }
+  document.addEventListener("orbita:formulario-aberto", function () { formularioAberto = true; });
+  document.addEventListener("orbita:formulario-fechado", function () {
+    formularioAberto = false;
+    if (pendente) gatilho();
+  });
 
   // ------------------------------------------------------ eventos (GA4)
   function enviar(nome, params) {
@@ -379,7 +463,10 @@
     });
     eventosDaLanding();
     var r = lerEscolha();
-    if (precisaPerguntar(r)) mostrarAviso();
+    if (precisaPerguntar(r)) {
+      if (document.querySelector("[data-formulario-painel]")) esperarGatilho();
+      else mostrarAviso();
+    }
     else if (r.escolha === "aceito") carregar();
     else apagarCookies();
   }

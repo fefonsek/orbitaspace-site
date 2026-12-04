@@ -9,19 +9,31 @@
 body.pagina-ebook main.content { font-size: 18px; line-height: 1.75; }
 body.pagina-ebook main.content p { max-width: 40rem; }
 
-/* Topo: capa e título lado a lado no computador; no celular, a capa vem
-   primeiro, menor, e o título embaixo. */
+/* Primeira tela: só o nome do material, uma linha dizendo o que é e o botão
+   que abre o formulário. No celular ela ocupa a tela inteira (o resto da
+   página começa abaixo da dobra) e o menu do site fica escondido. Título e
+   botão ficam na metade de cima da tela. O aviso de cookies, que só aparece
+   depois de rolar ou tocar fora do botão, fica por cima do topo, sem
+   empurrar nada (assets/js/medicao.js). */
+.ebook-entrada { padding: 0 0 3.5rem; }
+.ebook-entrada h1 {
+  font-size: clamp(2rem, 4.4vw, 2.8rem);
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  max-width: 40rem;
+}
+.ebook-linha { display: block; font-size: 1.2rem; line-height: 1.6; }
+.ebook-entrada .btn.ebook-botao { margin-top: 1.5rem; }
+.ebook-painel { margin-top: 1.75rem; }
+
+/* Capa e apresentação, logo abaixo da primeira tela: lado a lado no
+   computador; no celular, a capa vem primeiro, menor. */
 .ebook-topo {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 3rem;
   align-items: center;
-  padding: 2rem 0 3.5rem;
-}
-.ebook-topo h1 {
-  font-size: clamp(2rem, 4.4vw, 2.8rem);
-  line-height: 1.2;
-  margin: 0 0 1.25rem;
+  padding: 2.75rem 0 3.5rem;
 }
 .ebook-topo p:has(> .ebook-capa) { margin: 0; max-width: none; }
 .ebook-capa {
@@ -48,6 +60,8 @@ body.pagina-ebook main.content p { max-width: 40rem; }
 .btn.ebook-botao:hover,
 .btn.ebook-botao:focus-visible { background: #ffffff; border-color: #ffffff; color: #1a1a2e; }
 .btn.ebook-botao:disabled { opacity: 0.7; }
+/* Botões que abrem o formulário: maiores que os outros. */
+.btn.ebook-abrir { font-size: 20px; font-weight: 600; min-height: 60px; padding: 0.85rem 2.25rem; }
 
 /* O que você vai encontrar: estrelinhas no lugar dos marcadores. */
 .ebook-lista ul { list-style: none; padding-left: 0; margin: 0; }
@@ -160,9 +174,16 @@ body.pagina-ebook main.content p { max-width: 40rem; }
 .ebook-sucesso .btn.ebook-botao { margin-top: 0.5rem; }
 
 @media (max-width: 767.98px) {
+  /* Sem o menu do site e sem a faixa de idioma (a página é só em
+     português) em cima do botão. */
+  body.pagina-ebook #quarto-header,
+  body.pagina-ebook .faixa-idioma { display: none !important; }
+  .ebook-entrada { min-height: 100vh; padding: 3.5rem 0 2.5rem; }
+  .ebook-entrada h1 { font-size: 2rem; }
+  .ebook-entrada .btn.ebook-botao,
+  .saline-secao .btn.ebook-abrir { width: 100%; }
   .ebook-topo { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1rem 0 2.5rem; }
   .ebook-topo p:has(> .ebook-capa) { width: 62%; margin: 0 auto; }
-  .ebook-topo .btn.ebook-botao { width: 100%; }
   .ebook-carrossel > p,
   .ebook-carrossel > .quarto-figure { flex-basis: 80%; }
   .ebook-sucesso .btn.ebook-botao { width: 100%; }

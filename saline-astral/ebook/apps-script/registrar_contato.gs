@@ -19,7 +19,10 @@
  *
  * Contador de visitas: todas as páginas do site mandam { tipo: "visita",
  * pagina, origem, campanha, referencia, quando } (assets/js/medicao.js), que
- * vira uma linha na aba "Visitas", criada no primeiro envio.
+ * vira uma linha na aba "Visitas", criada no primeiro envio, com a coluna
+ * Etapa vazia. As duas landings mandam também { tipo: "etapa", etapa:
+ * "abriu-formulario", ... } quando a pessoa abre o formulário: vai para a
+ * mesma aba, com "abriu-formulario" na coluna Etapa.
  */
 
 var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -56,10 +59,11 @@ function doPost(e) {
     return resposta('formato inválido');
   }
 
-  // Contador de visitas (todas as páginas do site): uma linha na aba
-  // "Visitas" e fim. Os formulários nunca mandam "tipo", então o caminho
-  // deles abaixo não muda.
-  if (texto(dados.tipo) === 'visita') return registrarVisita(dados);
+  // Contador de visitas (todas as páginas do site) e etapa do funil das
+  // landings: uma linha na aba "Visitas" e fim. Os formulários nunca mandam
+  // "tipo", então o caminho deles abaixo não muda.
+  var tipo = texto(dados.tipo);
+  if (tipo === 'visita' || tipo === 'etapa') return registrarVisita(dados, tipo);
 
   // Robô: o campo escondido veio preenchido. Nada é gravado.
   if (texto(dados.site) !== '') return resposta('ok');
@@ -94,33 +98,41 @@ function doPost(e) {
 
 // Abrir a URL no navegador mostra esta mensagem: serve para testar.
 function doGet() {
-  return resposta('Formulários das landings (ebook da Saline Astral e mini-kit em PDF) e contador de visitas: no ar.');
+  return resposta('Formulários das landings (ebook da Saline Astral e mini-kit em PDF), contador de visitas e etapa abriu-formulario: no ar.');
 }
 
 // Visita: { tipo: "visita", pagina, origem (utm_source), campanha
 // (utm_campaign), referencia (domínio de onde a pessoa veio), quando }.
+// Etapa: os mesmos campos, com tipo "etapa" e etapa "abriu-formulario"; a
+// etapa vai para a coluna F (vazia nas visitas).
 // Sem cookie, sem identificador e sem IP: só estes campos. A Data/hora é a
 // do servidor (fuso do projeto), e não a do aparelho, que pode estar errada.
 var VISITAS = {
   aba: 'Visitas',
-  cabecalho: ['Data/hora', 'Página', 'Origem', 'Campanha', 'Referência']
+  cabecalho: ['Data/hora', 'Página', 'Origem', 'Campanha', 'Referência', 'Etapa']
 };
 
-function registrarVisita(dados) {
+function registrarVisita(dados, tipo) {
   var linha = [
     new Date(),
     seguro(limitar(texto(dados.pagina), 300)),
     seguro(limitar(texto(dados.origem), 120)),
     seguro(limitar(texto(dados.campanha), 120)),
-    seguro(limitar(texto(dados.referencia), 200))
+    seguro(limitar(texto(dados.referencia), 200)),
+    tipo === 'etapa' ? seguro(limitar(texto(dados.etapa), 60)) : ''
   ];
   if (linha[1] === '') return resposta('dados inválidos');
+  if (tipo === 'etapa' && linha[5] === '') return resposta('dados inválidos');
   // Espera no máximo 5 segundos pela trava: se houver fila, a visita é
   // descartada, para nunca atrasar o envio de um formulário.
   var trava = LockService.getScriptLock();
   if (!trava.tryLock(5000)) return resposta('ocupado');
   try {
     var aba = obterAba(VISITAS);
+    // A aba criada pela versão anterior tem só 5 colunas no cabeçalho: a
+    // coluna F ganha o título "Etapa" no primeiro envio desta versão.
+    var titulo = aba.getRange(1, VISITAS.cabecalho.length);
+    if (titulo.getValue() === '') titulo.setValue('Etapa').setFontWeight('bold');
     aba.appendRow(linha);
     aba.getRange(aba.getLastRow(), 1).setNumberFormat('dd/mm/yyyy hh:mm:ss');
   } finally {

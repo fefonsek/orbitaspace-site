@@ -23,6 +23,29 @@ grava nada). A URL fica no campo `visitas_endpoint` do `_quarto.yml`; vazio,
 nada é contado. A aba é criada, com o cabeçalho, na primeira visita depois
 de publicada a nova versão.
 
+A mesma aba guarda a etapa do meio do funil das duas landings: quando a
+pessoa toca em "Quero o PDF gratuito" ou "Quero o ebook gratuito" e o
+formulário abre, a página manda, uma vez por página aberta,
+`{ tipo: "etapa", etapa: "abriu-formulario", pagina, origem, campanha,
+referencia, quando }`, com os mesmos cuidados da visita (sem cookie, com ou
+sem aceite, só no domínio do site). A linha tem "abriu-formulario" na coluna
+F, **Etapa**; nas visitas comuns essa coluna fica vazia. As linhas gravadas
+antes desta versão ficam com a coluna vazia, e o título "Etapa" entra no
+cabeçalho sozinho, no primeiro envio depois de publicada a versão.
+
+**As três linhas do funil de cada landing:**
+
+| Etapa | Onde aparece |
+|---|---|
+| 1. Abriu a página | aba **Visitas**, coluna Página da landing, coluna **Etapa vazia** |
+| 2. Abriu o formulário | aba **Visitas**, coluna Página da landing, **Etapa = abriu-formulario** |
+| 3. Enviou o formulário | uma linha na aba da landing (**Mini-kit** ou **Ebook Saline**) |
+
+Para uma campanha, filtre a aba **Visitas** pela Página e pela Origem (o
+`utm_source` do anúncio) e conte as linhas com a Etapa vazia e com
+"abriu-formulario"; compare com as linhas da aba da landing no mesmo
+período.
+
 Esta pasta não vai para o ar: fica só no repositório. A URL do script fica
 no campo `endpoint_formulario` do front matter de cada página
 (`saline-astral/ebook/index.qmd` e `mini-kit/pdf/index.qmd`). Com o campo
@@ -45,7 +68,8 @@ mesma, e as páginas não precisam de mudança.
 7. Se o Google pedir de novo para autorizar o acesso às planilhas, autorize
    (veja o passo 4 da seção "Primeira configuração").
 8. Abra a URL no navegador. Deve aparecer a frase "Formulários das landings
-   (ebook da Saline Astral e mini-kit em PDF) e contador de visitas: no ar."
+   (ebook da Saline Astral e mini-kit em PDF), contador de visitas e etapa
+   abriu-formulario: no ar."
    Se aparecer a frase antiga, a nova versão ainda não está ativa: confira o
    passo 5.
 
@@ -54,6 +78,11 @@ ar as páginas com o contador. Se as páginas forem antes, a versão antiga
 recebe as visitas como se fossem um formulário sem nome e não grava nada
 (nenhum erro aparece para quem visita). Depois de publicar, a aba
 **Visitas** aparece na primeira página aberta no site.
+
+**Versão com a etapa abriu-formulario:** também precisa ir antes das
+páginas. Na versão anterior, o envio com `tipo: "etapa"` cai no caminho dos
+formulários e é descartado (sem erro para quem visita): a etapa se perderia
+até a nova versão entrar.
 
 Não use **Nova implantação**: ela cria outra URL, e as páginas continuariam
 enviando para a antiga.
@@ -106,7 +135,7 @@ no primeiro envio do mini-kit.
   "+55 ..." no ebook) entram com um apóstrofo na frente, que a planilha
   esconde: assim nada vira fórmula.
 - **Envio com `landing` desconhecido** é recusado e não grava nada.
-- **Visitas e formulários ao mesmo tempo:** a visita espera no máximo 5
+- **Visitas e formulários ao mesmo tempo:** a visita (e a etapa) espera no máximo 5
   segundos pela vez de gravar; se houver fila, ela é descartada, para nunca
   atrasar um formulário. Robôs de busca que executam JavaScript também
   entram na contagem.

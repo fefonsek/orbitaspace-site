@@ -13,20 +13,48 @@ body.pagina-minikit-pdf main.content { font-size: 18px; line-height: 1.75; }
 body.pagina-minikit-pdf main.content p,
 body.pagina-minikit-pdf main.content li { max-width: 40rem; }
 
-/* Topo: capa e título lado a lado no computador; no celular, a capa vem
-   primeiro, menor, e o título embaixo. */
+/* Primeira tela: só o nome do material, uma linha dizendo o que é e o botão
+   que abre o formulário. No celular ela ocupa a tela inteira (o resto da
+   página começa abaixo da dobra) e o menu do site fica escondido. Título e
+   botão ficam na metade de cima da tela. O aviso de cookies, que só aparece
+   depois de rolar ou tocar fora do botão, fica por cima do topo, sem
+   empurrar nada (assets/js/medicao.js). */
+.minikit-entrada { padding: 0 0 3.5rem; }
+.minikit-entrada h1 {
+  font-size: clamp(2rem, 4.2vw, 2.8rem);
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  border-bottom: 0;
+  max-width: 40rem;
+}
+.minikit-linha { display: block; font-size: 1.15rem; line-height: 1.6; }
+.minikit-entrada .btn.minikit-botao { margin-top: 1.5rem; }
+
+/* Botões que abrem o formulário: azul profundo com letra branca (contraste
+   alto), maiores que os outros. */
+.btn.minikit-abrir {
+  background: #1a1a2e;
+  border: 2px solid #1a1a2e;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  min-height: 60px;
+  padding: 0.85rem 2.25rem;
+  box-shadow: 0 8px 20px rgba(26, 26, 46, 0.18);
+}
+.btn.minikit-abrir:hover,
+.btn.minikit-abrir:focus-visible { background: #3473C0; border-color: #3473C0; color: #ffffff; }
+.minikit-painel { margin-top: 1.75rem; }
+
+/* Capa e apresentação, logo abaixo da primeira tela: lado a lado no
+   computador; no celular, a capa vem primeiro, menor. */
 .minikit-topo {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 3rem;
   align-items: center;
-  padding: 1.5rem 0 3rem;
-}
-.minikit-topo h1 {
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  line-height: 1.2;
-  margin: 0 0 1.25rem;
-  border-bottom: 0;
+  padding: 2.75rem 0 3rem;
+  border-top: 1px solid #cacfee;
 }
 .minikit-topo p:has(> .minikit-capa) { margin: 0; max-width: none; }
 .minikit-capa {
@@ -35,18 +63,6 @@ body.pagina-minikit-pdf main.content li { max-width: 40rem; }
   height: auto;
   border-radius: 6px;
   box-shadow: 0 16px 36px rgba(26, 26, 46, 0.22);
-}
-.minikit-selo {
-  display: inline-block;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #1a1a2e;
-  background: #cacfee;
-  border-radius: 999px;
-  padding: 0.2rem 0.85rem;
-  margin-bottom: 1rem;
 }
 .minikit-subtitulo { display: block; font-size: 1.15rem; line-height: 1.7; margin-bottom: 0.5rem; }
 
@@ -193,9 +209,16 @@ body.pagina-minikit-pdf main.content li { max-width: 40rem; }
 .minikit-planilhas li { margin-bottom: 0.35rem; }
 
 @media (max-width: 767.98px) {
-  .minikit-topo { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 0.5rem 0 2.5rem; }
+  /* Sem o menu do site e sem a faixa de idioma (a página é só em
+     português) em cima do botão. */
+  body.pagina-minikit-pdf #quarto-header,
+  body.pagina-minikit-pdf .faixa-idioma { display: none !important; }
+  .minikit-entrada { min-height: 100vh; padding: 3.5rem 0 2.5rem; }
+  .minikit-entrada h1 { font-size: 2rem; }
+  .minikit-entrada .btn.minikit-botao { width: 100%; }
+  .minikit-secao .btn.minikit-abrir { width: 100%; }
+  .minikit-topo { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 2.5rem 0 2.5rem; }
   .minikit-topo p:has(> .minikit-capa) { width: 62%; margin: 0 auto; }
-  .minikit-topo .btn.minikit-botao { width: 100%; }
   .minikit-carrossel > p,
   .minikit-carrossel > .quarto-figure { flex-basis: 80%; }
   .minikit-sucesso .btn.minikit-botao { width: 100%; }

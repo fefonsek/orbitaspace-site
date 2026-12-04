@@ -171,15 +171,15 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 
 
 
+<section id="prompts-para-descobrir-os-indicadores-da-sua-empresa-para-2027" class="level1 minikit-entrada">
+<h1>10 prompts para descobrir os indicadores da sua empresa para 2027</h1>
+<p><span class="minikit-linha">Mini-kit gratuito em PDF, com a planilha padrão.</span></p>
+<p><a href="#baixar" class="btn minikit-botao minikit-abrir" data-medicao="cta-topo" data-abre-formulario="" aria-controls="minikit-painel" aria-expanded="false">Quero o PDF gratuito</a></p>
+</section>
 <div class="minikit-topo">
 <p><img src="img/previa_minikit_1_capa.jpg?v=d303b0d7" class="minikit-capa nolightbox" alt="Capa do mini-kit 10 prompts para descobrir os indicadores da sua empresa para 2027, de Felipe Fonseca" width="1000" height="1416"></p>
 <div>
-<p><span class="minikit-selo">Mini-kit gratuito · PDF</span></p>
-<section id="prompts-para-descobrir-os-indicadores-da-sua-empresa-para-2027" class="level1">
-<h1>10 prompts para descobrir os indicadores da sua empresa para 2027</h1>
 <p><span class="minikit-subtitulo">O mini-kit completo em PDF, com a planilha padrão anexada, para guardar, imprimir e consultar quando quiser.</span></p>
-<p><a href="#baixar" class="btn btn-primary minikit-botao" data-medicao="cta-topo">Quero o PDF gratuito</a></p>
-</section>
 </div>
 </div>
 <section id="o-que-vem-no-pdf" class="level2 minikit-secao">
@@ -213,6 +213,8 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <div id="baixar" class="minikit-secao">
 <section id="baixe-o-mini-kit-gratuito" class="level2">
 <h2 data-anchor-id="baixe-o-mini-kit-gratuito">Baixe o mini-kit gratuito</h2>
+<p><a href="#baixar" class="btn minikit-botao minikit-abrir" data-abre-formulario="" aria-controls="minikit-painel" aria-expanded="false">Quero o PDF gratuito</a></p>
+<div id="minikit-painel" class="minikit-painel" data-formulario-painel="" hidden="">
 <div id="com-formulario">
 <form id="minikit-form" class="minikit-form" novalidate="" data-endpoint="https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec" data-medicao-landing="mini-kit-pdf">
 <p class="minikit-intro">Deixe o seu contato para baixar o PDF.</p>
@@ -255,6 +257,7 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 </ul>
 </div>
 </div>
+</div>
 </section>
 </div>
 <section id="sobre-mim" class="level2 minikit-secao">
@@ -274,7 +277,38 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
     });
   });
 
-  // 2. Formulário (o mesmo modelo da landing do ebook da Saline Astral):
+  // 2. Download em duas etapas. O formulário (ou, sem endpoint, o bloco de
+  //    download) fica escondido em #minikit-painel. Cada botão "Quero o PDF
+  //    gratuito" abre o painel logo abaixo dele; se o painel estava embaixo
+  //    do outro botão, ele muda de lugar e a rolagem compensa, para o botão
+  //    tocado não sair do lugar. Se o primeiro campo ficar abaixo da tela, a
+  //    página desce só o necessário. Avisos para assets/js/medicao.js:
+  //    "orbita:formulario-aberto" (sinal "abriu-formulario" na planilha; o
+  //    aviso de cookies espera) e "orbita:formulario-fechado" (o download
+  //    apareceu; o aviso pode aparecer).
+  var painel = document.getElementById("minikit-painel");
+  var abrir = document.querySelectorAll("[data-abre-formulario]");
+  abrir.forEach(function (botao) {
+    botao.addEventListener("click", function (evento) {
+      evento.preventDefault();
+      var ancora = botao.closest("p") || botao;
+      var antes = botao.getBoundingClientRect().top;
+      if (ancora.nextElementSibling !== painel) ancora.after(painel);
+      painel.hidden = false;
+      abrir.forEach(function (b) { b.setAttribute("aria-expanded", b === botao ? "true" : "false"); });
+      var desvio = botao.getBoundingClientRect().top - antes;
+      if (desvio) window.scrollBy({ top: desvio, behavior: "instant" });
+      var primeiro = painel.querySelector(".minikit-campo input, .minikit-sucesso .btn");
+      if (primeiro) {
+        var falta = primeiro.getBoundingClientRect().bottom + 16 - window.innerHeight;
+        if (falta > 0) window.scrollBy({ top: falta, behavior: "smooth" });
+      }
+      var f = document.getElementById("minikit-form");
+      if (f && !f.hidden) document.dispatchEvent(new CustomEvent("orbita:formulario-aberto"));
+    });
+  });
+
+  // 3. Formulário (o mesmo modelo da landing do ebook da Saline Astral):
   //    confere os campos, envia para o Google Apps Script com landing
   //    "mini-kit-pdf" e mostra o download. Com mode "no-cors" e Content-Type
   //    text/plain não há preflight, mas a página não lê a resposta. Aos 5
@@ -319,6 +353,7 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
   function mostrarDownload() {
     form.hidden = true;
     sucesso.hidden = false;
+    document.dispatchEvent(new CustomEvent("orbita:formulario-fechado"));
     sucesso.focus({ preventScroll: true });
     sucesso.scrollIntoView({ behavior: "smooth", block: "center" });
   }
