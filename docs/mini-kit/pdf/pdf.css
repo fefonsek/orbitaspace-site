@@ -44,7 +44,17 @@ body.pagina-minikit-pdf main.content li { max-width: 40rem; }
 }
 .btn.minikit-abrir:hover,
 .btn.minikit-abrir:focus-visible { background: #3473C0; border-color: #3473C0; color: #ffffff; }
+/* Retorno imediato ao toque: o botão fica azul e afunda um pouco. */
+.btn.minikit-abrir { touch-action: manipulation; transition: background-color 0.12s, transform 0.08s; }
+.btn.btn.minikit-abrir:active,
+.btn.btn.minikit-abrir.abrindo { background: #3473C0; border-color: #3473C0; color: #ffffff; transform: scale(0.97); }
 .minikit-painel { margin-top: 1.75rem; }
+/* Sem JavaScript, o painel do formulário fica visível. Com JavaScript, o
+   script do começo da página põe formulario-js no <html> antes de o painel
+   aparecer, e o painel só aparece quando um botão o abre (.aberto). */
+.formulario-js .minikit-painel:not(.aberto) { display: none; }
+/* Segundo toque no botão: o primeiro campo pisca em azul. */
+.minikit-campo.destaque input { border-color: #3473C0; box-shadow: 0 0 0 5px rgba(52, 115, 192, 0.45); transition: box-shadow 0.2s; }
 
 /* Capa e apresentação, logo abaixo da primeira tela: lado a lado no
    computador; no celular, a capa vem primeiro, menor. */
@@ -204,6 +214,7 @@ body.pagina-minikit-pdf main.content li { max-width: 40rem; }
 .minikit-sucesso { outline: none; }
 .minikit-sucesso-titulo { font-size: 1.35rem; font-weight: 600; margin-bottom: 0.25rem; }
 .minikit-sucesso .btn.minikit-botao { margin-top: 0.5rem; }
+.minikit-ajuda { font-size: 15px; margin: 0.6rem 0 0; color: #1a1a2e; opacity: 0.8; }
 .minikit-planilhas-nota { font-size: 16px; margin: 1.25rem 0 0.35rem; }
 .minikit-planilhas { list-style: none; padding-left: 0; margin: 0; font-size: 16px; }
 .minikit-planilhas li { margin-bottom: 0.35rem; }
@@ -213,6 +224,11 @@ body.pagina-minikit-pdf main.content li { max-width: 40rem; }
      português) em cima do botão. */
   body.pagina-minikit-pdf #quarto-header,
   body.pagina-minikit-pdf .faixa-idioma { display: none !important; }
+  /* Sem menu, sem o espaço de 64 px que o Quarto reserva para ele. O script
+     do Quarto só zera esse espaço quando a página termina de carregar; até
+     lá, o botão ficava 64 px mais baixo e depois pulava, e um toque nesse
+     intervalo caía fora dele. */
+  body.pagina-minikit-pdf { padding-top: 0 !important; }
   .minikit-entrada { min-height: 100vh; padding: 3.5rem 0 2.5rem; }
   .minikit-entrada h1 { font-size: 2rem; }
   .minikit-entrada .btn.minikit-botao { width: 100%; }

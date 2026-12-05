@@ -386,6 +386,10 @@
     formularioAberto = false;
     if (pendente) gatilho();
   });
+  // Toque no botão antes de este script carregar (o botão da landing já
+  // funciona enquanto a página carrega): a landing guardou o aviso em
+  // window.orbitaFormularioAberto, e ele é repetido aqui.
+  if (window.orbitaFormularioAberto) document.dispatchEvent(new CustomEvent("orbita:formulario-aberto"));
 
   // ------------------------------------------------------ eventos (GA4)
   function enviar(nome, params) {

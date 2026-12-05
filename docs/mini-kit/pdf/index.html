@@ -171,6 +171,98 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 
 
 
+<script>
+// Download em duas etapas, ligado antes de o botão aparecer: este script vem
+// antes do botão, então o primeiro toque sempre funciona, mesmo com a página
+// ainda carregando. Sem JavaScript, o painel do formulário fica visível na
+// seção "Baixe"; com JavaScript, a classe formulario-js no <html> o esconde
+// antes de ele aparecer na tela (pdf.css). Cada botão "Quero o PDF gratuito" abre o
+// painel logo abaixo dele; se o painel estava embaixo do outro botão, ele
+// muda de lugar e a rolagem compensa, para o botão tocado não sair do lugar.
+// Se o primeiro campo ficar abaixo da tela, a página desce só o necessário.
+// Tocar de novo no botão com o painel aberto leva, com rolagem suave, ao
+// primeiro campo e o destaca, para nenhum toque ficar sem resposta.
+// Avisos para assets/js/medicao.js: "orbita:formulario-aberto" (sinal
+// "abriu-formulario" na planilha; o aviso de cookies espera). Se o toque vier
+// antes de medicao.js carregar, window.orbitaFormularioAberto guarda o aviso.
+// O <form> tem action="javascript:void(0)": sem JavaScript, ou antes de o
+// script do fim da página carregar, enviar não faz nada, e nome, e-mail e
+// WhatsApp nunca vão para o endereço da página.
+(function () {
+  document.documentElement.classList.add("formulario-js");
+  // No iPhone, o retorno visual do toque (:active, em pdf.css) só funciona
+  // com um ouvinte de toque na página.
+  document.addEventListener("touchstart", function () {}, { passive: true });
+  function primeiro(painel) {
+    var lista = painel.querySelectorAll(".minikit-campo input, .minikit-sucesso .btn");
+    for (var i = 0; i < lista.length; i++) if (lista[i].offsetParent) return lista[i];
+    return null;
+  }
+  function abrir(botao) {
+    var painel = document.getElementById("minikit-painel");
+    var ancora = botao.closest("p") || botao;
+    var campo;
+    if (painel.classList.contains("aberto") && ancora.nextElementSibling === painel) {
+      campo = primeiro(painel);
+      if (!campo) return;
+      campo.focus({ preventScroll: true });
+      var r = campo.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.15 || r.bottom > window.innerHeight * 0.6) {
+        window.scrollBy({ top: r.top - window.innerHeight * 0.3, behavior: "smooth" });
+      }
+      var bloco = campo.closest(".minikit-campo") || campo;
+      bloco.classList.remove("destaque");
+      void bloco.offsetWidth;
+      bloco.classList.add("destaque");
+      setTimeout(function () { bloco.classList.remove("destaque"); }, 1600);
+      return;
+    }
+    var antes = botao.getBoundingClientRect().top;
+    if (ancora.nextElementSibling !== painel) ancora.after(painel);
+    painel.classList.add("aberto");
+    document.querySelectorAll("[data-abre-formulario]").forEach(function (b) {
+      b.setAttribute("aria-expanded", b === botao ? "true" : "false");
+    });
+    var desvio = botao.getBoundingClientRect().top - antes;
+    if (desvio) window.scrollBy({ top: desvio, behavior: "instant" });
+    campo = primeiro(painel);
+    if (campo) {
+      var falta = campo.getBoundingClientRect().bottom + 16 - window.innerHeight;
+      if (falta > 0) window.scrollBy({ top: falta, behavior: "smooth" });
+    }
+    var f = document.getElementById("minikit-form");
+    if (f && !f.hidden) {
+      window.orbitaFormularioAberto = true;
+      document.dispatchEvent(new CustomEvent("orbita:formulario-aberto"));
+    }
+  }
+  // Toque antes de o painel chegar (página ainda carregando): o botão fica
+  // marcado (.abrindo) e o painel abre assim que chegar inteiro.
+  var esperando = null;
+  function esperarPainel() {
+    var painel = document.getElementById("minikit-painel");
+    if (painel && painel.querySelector(".minikit-sucesso")) {
+      var botao = esperando;
+      esperando = null;
+      botao.classList.remove("abrindo");
+      abrir(botao);
+    } else {
+      setTimeout(esperarPainel, 100);
+    }
+  }
+  document.addEventListener("click", function (evento) {
+    var botao = evento.target && evento.target.closest ? evento.target.closest("[data-abre-formulario]") : null;
+    if (!botao) return;
+    evento.preventDefault();
+    var painel = document.getElementById("minikit-painel");
+    if (painel && painel.querySelector(".minikit-sucesso")) { abrir(botao); return; }
+    if (esperando) esperando.classList.remove("abrindo");
+    botao.classList.add("abrindo");
+    if (!esperando) setTimeout(esperarPainel, 100);
+    esperando = botao;
+  });
+})();
+</script>
 <section id="prompts-para-descobrir-os-indicadores-da-sua-empresa-para-2027" class="level1 minikit-entrada">
 <h1>10 prompts para descobrir os indicadores da sua empresa para 2027</h1>
 <p><span class="minikit-linha">Mini-kit gratuito em PDF, com a planilha padrão.</span></p>
@@ -214,9 +306,9 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <section id="baixe-o-mini-kit-gratuito" class="level2">
 <h2 data-anchor-id="baixe-o-mini-kit-gratuito">Baixe o mini-kit gratuito</h2>
 <p><a href="#baixar" class="btn minikit-botao minikit-abrir" data-abre-formulario="" aria-controls="minikit-painel" aria-expanded="false">Quero o PDF gratuito</a></p>
-<div id="minikit-painel" class="minikit-painel" data-formulario-painel="" hidden="">
+<div id="minikit-painel" class="minikit-painel" data-formulario-painel="">
 <div id="com-formulario">
-<form id="minikit-form" class="minikit-form" novalidate="" data-endpoint="https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec" data-medicao-landing="mini-kit-pdf">
+<form id="minikit-form" class="minikit-form" action="javascript:void(0)" novalidate="" data-endpoint="https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec" data-medicao-landing="mini-kit-pdf">
 <p class="minikit-intro">Deixe o seu contato para baixar o PDF.</p>
 <div class="minikit-campo">
 <label for="minikit-nome">Nome</label>
@@ -245,11 +337,12 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <label class="minikit-caixa"><input id="minikit-consentimento" name="consentimento" type="checkbox" required="" aria-describedby="minikit-erro-consentimento"> <span>Aceito receber conteúdos e a abertura da pré-venda do Kit de Indicadores pelo WhatsApp e por e-mail, e li a <a href="../../privacidade/">Política de Privacidade</a>.</span></label>
 <p class="minikit-erro" id="minikit-erro-consentimento" hidden="">Para baixar, marque esta caixa.</p>
 </div>
-<button type="submit" class="btn btn-primary minikit-botao" id="minikit-enviar">Baixar o PDF</button>
+<button type="submit" class="btn btn-primary minikit-botao" id="minikit-enviar">Enviar e receber o PDF</button>
 </form>
 <div id="minikit-sucesso" class="minikit-sucesso" hidden="" tabindex="-1">
 <p class="minikit-sucesso-titulo">Pronto! Seu mini-kit está aqui.</p>
-<a class="btn btn-primary minikit-botao" href="Mini-kit_10_prompts_indicadores_FeFonsek.pdf" data-medicao="download" target="_blank" rel="noopener">Baixar o PDF</a>
+<a class="btn btn-primary minikit-botao" href="Mini-kit_10_prompts_indicadores_FeFonsek.pdf" data-medicao="download">Baixar o PDF</a>
+<p class="minikit-ajuda">Se o PDF não abrir, toque em ⋯ e escolha Abrir no navegador.</p>
 <p class="minikit-planilhas-nota">As planilhas também estão anexadas ao PDF. No celular, onde os anexos nem sempre abrem, baixe por aqui:</p>
 <ul class="minikit-planilhas">
 <li><a href="../arquivos/planilha_padrao_indicadores.xlsx" data-medicao="download" download="">Planilha em branco (.xlsx)</a></li>
@@ -277,38 +370,7 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
     });
   });
 
-  // 2. Download em duas etapas. O formulário (ou, sem endpoint, o bloco de
-  //    download) fica escondido em #minikit-painel. Cada botão "Quero o PDF
-  //    gratuito" abre o painel logo abaixo dele; se o painel estava embaixo
-  //    do outro botão, ele muda de lugar e a rolagem compensa, para o botão
-  //    tocado não sair do lugar. Se o primeiro campo ficar abaixo da tela, a
-  //    página desce só o necessário. Avisos para assets/js/medicao.js:
-  //    "orbita:formulario-aberto" (sinal "abriu-formulario" na planilha; o
-  //    aviso de cookies espera) e "orbita:formulario-fechado" (o download
-  //    apareceu; o aviso pode aparecer).
-  var painel = document.getElementById("minikit-painel");
-  var abrir = document.querySelectorAll("[data-abre-formulario]");
-  abrir.forEach(function (botao) {
-    botao.addEventListener("click", function (evento) {
-      evento.preventDefault();
-      var ancora = botao.closest("p") || botao;
-      var antes = botao.getBoundingClientRect().top;
-      if (ancora.nextElementSibling !== painel) ancora.after(painel);
-      painel.hidden = false;
-      abrir.forEach(function (b) { b.setAttribute("aria-expanded", b === botao ? "true" : "false"); });
-      var desvio = botao.getBoundingClientRect().top - antes;
-      if (desvio) window.scrollBy({ top: desvio, behavior: "instant" });
-      var primeiro = painel.querySelector(".minikit-campo input, .minikit-sucesso .btn");
-      if (primeiro) {
-        var falta = primeiro.getBoundingClientRect().bottom + 16 - window.innerHeight;
-        if (falta > 0) window.scrollBy({ top: falta, behavior: "smooth" });
-      }
-      var f = document.getElementById("minikit-form");
-      if (f && !f.hidden) document.dispatchEvent(new CustomEvent("orbita:formulario-aberto"));
-    });
-  });
-
-  // 3. Formulário (o mesmo modelo da landing do ebook da Saline Astral):
+  // 2. Formulário (o mesmo modelo da landing do ebook da Saline Astral):
   //    confere os campos, envia para o Google Apps Script com landing
   //    "mini-kit-pdf" e mostra o download. Com mode "no-cors" e Content-Type
   //    text/plain não há preflight, mas a página não lê a resposta. Aos 5

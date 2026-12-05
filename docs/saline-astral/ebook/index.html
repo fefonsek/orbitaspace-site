@@ -169,6 +169,98 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 
 
 
+<script>
+// Download em duas etapas, ligado antes de o botão aparecer: este script vem
+// antes do botão, então o primeiro toque sempre funciona, mesmo com a página
+// ainda carregando. Sem JavaScript, o painel do formulário fica visível na
+// seção "Baixe"; com JavaScript, a classe formulario-js no <html> o esconde
+// antes de ele aparecer na tela (ebook.css). Cada botão "Quero o ebook gratuito" abre o
+// painel logo abaixo dele; se o painel estava embaixo do outro botão, ele
+// muda de lugar e a rolagem compensa, para o botão tocado não sair do lugar.
+// Se o primeiro campo ficar abaixo da tela, a página desce só o necessário.
+// Tocar de novo no botão com o painel aberto leva, com rolagem suave, ao
+// primeiro campo e o destaca, para nenhum toque ficar sem resposta.
+// Avisos para assets/js/medicao.js: "orbita:formulario-aberto" (sinal
+// "abriu-formulario" na planilha; o aviso de cookies espera). Se o toque vier
+// antes de medicao.js carregar, window.orbitaFormularioAberto guarda o aviso.
+// O <form> tem action="javascript:void(0)": sem JavaScript, ou antes de o
+// script do fim da página carregar, enviar não faz nada, e nome, e-mail e
+// WhatsApp nunca vão para o endereço da página.
+(function () {
+  document.documentElement.classList.add("formulario-js");
+  // No iPhone, o retorno visual do toque (:active, em ebook.css) só funciona
+  // com um ouvinte de toque na página.
+  document.addEventListener("touchstart", function () {}, { passive: true });
+  function primeiro(painel) {
+    var lista = painel.querySelectorAll(".ebook-campo input, .ebook-sucesso .btn");
+    for (var i = 0; i < lista.length; i++) if (lista[i].offsetParent) return lista[i];
+    return null;
+  }
+  function abrir(botao) {
+    var painel = document.getElementById("ebook-painel");
+    var ancora = botao.closest("p") || botao;
+    var campo;
+    if (painel.classList.contains("aberto") && ancora.nextElementSibling === painel) {
+      campo = primeiro(painel);
+      if (!campo) return;
+      campo.focus({ preventScroll: true });
+      var r = campo.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.15 || r.bottom > window.innerHeight * 0.6) {
+        window.scrollBy({ top: r.top - window.innerHeight * 0.3, behavior: "smooth" });
+      }
+      var bloco = campo.closest(".ebook-campo") || campo;
+      bloco.classList.remove("destaque");
+      void bloco.offsetWidth;
+      bloco.classList.add("destaque");
+      setTimeout(function () { bloco.classList.remove("destaque"); }, 1600);
+      return;
+    }
+    var antes = botao.getBoundingClientRect().top;
+    if (ancora.nextElementSibling !== painel) ancora.after(painel);
+    painel.classList.add("aberto");
+    document.querySelectorAll("[data-abre-formulario]").forEach(function (b) {
+      b.setAttribute("aria-expanded", b === botao ? "true" : "false");
+    });
+    var desvio = botao.getBoundingClientRect().top - antes;
+    if (desvio) window.scrollBy({ top: desvio, behavior: "instant" });
+    campo = primeiro(painel);
+    if (campo) {
+      var falta = campo.getBoundingClientRect().bottom + 16 - window.innerHeight;
+      if (falta > 0) window.scrollBy({ top: falta, behavior: "smooth" });
+    }
+    var f = document.getElementById("ebook-form");
+    if (f && !f.hidden) {
+      window.orbitaFormularioAberto = true;
+      document.dispatchEvent(new CustomEvent("orbita:formulario-aberto"));
+    }
+  }
+  // Toque antes de o painel chegar (página ainda carregando): o botão fica
+  // marcado (.abrindo) e o painel abre assim que chegar inteiro.
+  var esperando = null;
+  function esperarPainel() {
+    var painel = document.getElementById("ebook-painel");
+    if (painel && painel.querySelector(".ebook-sucesso")) {
+      var botao = esperando;
+      esperando = null;
+      botao.classList.remove("abrindo");
+      abrir(botao);
+    } else {
+      setTimeout(esperarPainel, 100);
+    }
+  }
+  document.addEventListener("click", function (evento) {
+    var botao = evento.target && evento.target.closest ? evento.target.closest("[data-abre-formulario]") : null;
+    if (!botao) return;
+    evento.preventDefault();
+    var painel = document.getElementById("ebook-painel");
+    if (painel && painel.querySelector(".ebook-sucesso")) { abrir(botao); return; }
+    if (esperando) esperando.classList.remove("abrindo");
+    botao.classList.add("abrindo");
+    if (!esperando) setTimeout(esperarPainel, 100);
+    esperando = botao;
+  });
+})();
+</script>
 <section id="como-começar-sua-jornada-de-autoconhecimento" class="level1 ebook-entrada">
 <h1>Como Começar Sua Jornada de Autoconhecimento</h1>
 <p><span class="ebook-linha">Ebook gratuito da Saline Astral, com base na psicologia de Jung.</span></p>
@@ -212,9 +304,9 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <section id="baixe-o-ebook-gratuito" class="level2">
 <h2 data-anchor-id="baixe-o-ebook-gratuito">Baixe o ebook gratuito</h2>
 <p><a href="#baixar" class="btn ebook-botao ebook-abrir" data-abre-formulario="" aria-controls="ebook-painel" aria-expanded="false">Quero o ebook gratuito</a></p>
-<div id="ebook-painel" class="ebook-painel" data-formulario-painel="" hidden="">
+<div id="ebook-painel" class="ebook-painel" data-formulario-painel="">
 <div id="com-formulario">
-<form id="ebook-form" class="ebook-form" novalidate="" data-endpoint="https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec" data-medicao-landing="ebook-saline">
+<form id="ebook-form" class="ebook-form" action="javascript:void(0)" novalidate="" data-endpoint="https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec" data-medicao-landing="ebook-saline">
 <p class="ebook-intro">Deixe o seu nome e o seu e-mail para baixar.</p>
 <div class="ebook-campo">
 <label for="ebook-nome">Nome</label>
@@ -241,12 +333,13 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <div class="ebook-caixa-bloco">
 <label class="ebook-caixa"><input id="ebook-lista" name="lista_espera" type="checkbox"> <span>Quero entrar na lista de espera do curso (janeiro de 2027).</span></label>
 </div>
-<button type="submit" class="btn ebook-botao" id="ebook-enviar">Baixar o ebook</button>
+<button type="submit" class="btn ebook-botao" id="ebook-enviar">Enviar e receber o ebook</button>
 <p class="ebook-aviso">Este material é um convite à reflexão e não substitui acompanhamento psicológico.</p>
 </form>
 <div id="ebook-sucesso" class="ebook-sucesso" hidden="" tabindex="-1">
 <p class="ebook-sucesso-titulo">Pronto! Seu ebook está aqui.</p>
-<a class="btn ebook-botao" href="como-comecar-sua-jornada-de-autoconhecimento.pdf" data-medicao="download" target="_blank" rel="noopener">Baixar o ebook</a>
+<a class="btn ebook-botao" href="como-comecar-sua-jornada-de-autoconhecimento.pdf" data-medicao="download">Baixar o ebook</a>
+<p class="ebook-ajuda">Se o ebook não abrir, toque em ⋯ e escolha Abrir no navegador.</p>
 <p class="ebook-aviso">Este material é um convite à reflexão e não substitui acompanhamento psicológico.</p>
 </div>
 </div>
@@ -295,38 +388,7 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
     });
   });
 
-  // 3. Download em duas etapas. O formulário (ou, sem endpoint, o bloco de
-  //    download) fica escondido em #ebook-painel. Cada botão "Quero o ebook
-  //    gratuito" abre o painel logo abaixo dele; se o painel estava embaixo
-  //    do outro botão, ele muda de lugar e a rolagem compensa, para o botão
-  //    tocado não sair do lugar. Se o primeiro campo ficar abaixo da tela, a
-  //    página desce só o necessário. Avisos para assets/js/medicao.js:
-  //    "orbita:formulario-aberto" (sinal "abriu-formulario" na planilha; o
-  //    aviso de cookies espera) e "orbita:formulario-fechado" (o download
-  //    apareceu; o aviso pode aparecer).
-  var painel = document.getElementById("ebook-painel");
-  var abrir = document.querySelectorAll("[data-abre-formulario]");
-  abrir.forEach(function (botao) {
-    botao.addEventListener("click", function (evento) {
-      evento.preventDefault();
-      var ancora = botao.closest("p") || botao;
-      var antes = botao.getBoundingClientRect().top;
-      if (ancora.nextElementSibling !== painel) ancora.after(painel);
-      painel.hidden = false;
-      abrir.forEach(function (b) { b.setAttribute("aria-expanded", b === botao ? "true" : "false"); });
-      var desvio = botao.getBoundingClientRect().top - antes;
-      if (desvio) window.scrollBy({ top: desvio, behavior: "instant" });
-      var primeiro = painel.querySelector(".ebook-campo input, .ebook-sucesso .btn");
-      if (primeiro) {
-        var falta = primeiro.getBoundingClientRect().bottom + 16 - window.innerHeight;
-        if (falta > 0) window.scrollBy({ top: falta, behavior: "smooth" });
-      }
-      var f = document.getElementById("ebook-form");
-      if (f && !f.hidden) document.dispatchEvent(new CustomEvent("orbita:formulario-aberto"));
-    });
-  });
-
-  // 4. Formulário: confere os campos, envia para o Google Apps Script e
+  // 3. Formulário: confere os campos, envia para o Google Apps Script e
   //    mostra o download. Com mode "no-cors" e Content-Type text/plain não há
   //    preflight, mas o navegador não deixa ler a resposta; por isso, e
   //    também se o envio falhar ou passar de 5 segundos, o download aparece

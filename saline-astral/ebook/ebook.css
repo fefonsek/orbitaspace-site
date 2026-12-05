@@ -62,6 +62,16 @@ body.pagina-ebook main.content p { max-width: 40rem; }
 .btn.ebook-botao:disabled { opacity: 0.7; }
 /* Botões que abrem o formulário: maiores que os outros. */
 .btn.ebook-abrir { font-size: 20px; font-weight: 600; min-height: 60px; padding: 0.85rem 2.25rem; }
+/* Retorno imediato ao toque: o botão clareia e afunda um pouco. */
+.btn.ebook-abrir { touch-action: manipulation; transition: background-color 0.12s, transform 0.08s; }
+.btn.btn.ebook-abrir:active,
+.btn.btn.ebook-abrir.abrindo { background: #ffffff; border-color: #ffffff; color: #1a1a2e; transform: scale(0.97); }
+/* Sem JavaScript, o painel do formulário fica visível. Com JavaScript, o
+   script do começo da página põe formulario-js no <html> antes de o painel
+   aparecer, e o painel só aparece quando um botão o abre (.aberto). */
+.formulario-js .ebook-painel:not(.aberto) { display: none; }
+/* Segundo toque no botão: o primeiro campo pisca em lavanda. */
+.ebook-campo.destaque input { border-color: #cacfee; box-shadow: 0 0 0 5px rgba(202, 207, 238, 0.75); transition: box-shadow 0.2s; }
 
 /* O que você vai encontrar: estrelinhas no lugar dos marcadores. */
 .ebook-lista ul { list-style: none; padding-left: 0; margin: 0; }
@@ -172,12 +182,18 @@ body.pagina-ebook main.content p { max-width: 40rem; }
 .ebook-sucesso { outline: none; }
 .ebook-sucesso-titulo { font-size: 1.35rem; color: #ffffff; margin-bottom: 0.25rem; }
 .ebook-sucesso .btn.ebook-botao { margin-top: 0.5rem; }
+.ebook-ajuda { font-size: 15px; margin: 0.6rem 0 0; color: #cacfee; }
 
 @media (max-width: 767.98px) {
   /* Sem o menu do site e sem a faixa de idioma (a página é só em
      português) em cima do botão. */
   body.pagina-ebook #quarto-header,
   body.pagina-ebook .faixa-idioma { display: none !important; }
+  /* Sem menu, sem o espaço de 64 px que o Quarto reserva para ele. O script
+     do Quarto só zera esse espaço quando a página termina de carregar; até
+     lá, o botão ficava 64 px mais baixo e depois pulava, e um toque nesse
+     intervalo caía fora dele. */
+  body.pagina-ebook { padding-top: 0 !important; }
   .ebook-entrada { min-height: 100vh; padding: 3.5rem 0 2.5rem; }
   .ebook-entrada h1 { font-size: 2rem; }
   .ebook-entrada .btn.ebook-botao,

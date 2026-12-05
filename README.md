@@ -323,7 +323,15 @@ com os cliques do Ads Manager.
 botão; o formulário fica escondido no painel `[data-formulario-painel]` e
 abre logo abaixo do botão tocado (qualquer elemento com
 `data-abre-formulario`). Quando o download aparece, a landing dispara
-`orbita:formulario-fechado`.
+`orbita:formulario-fechado`. O toque é ligado por um script que vem antes do
+botão, então funciona mesmo com a página carregando; sem JavaScript, o
+painel fica visível (a classe `formulario-js` no `<html>` é que o esconde).
+Tocar de novo no botão leva ao primeiro campo e o destaca. Os três botões têm
+nomes diferentes: "Quero o PDF gratuito" (abre), "Enviar e receber o PDF"
+(envia) e "Baixar o PDF" (baixa); no ebook, o mesmo com "ebook". O PDF abre
+na mesma aba, sem `target="_blank"`, porque o navegador interno de
+aplicativos como o TikTok bloqueia nova aba sem avisar; uma linha abaixo do
+botão ensina a abrir no navegador se o PDF não abrir.
 
 **Como funciona:**
 
