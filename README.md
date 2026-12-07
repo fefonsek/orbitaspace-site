@@ -508,11 +508,23 @@ e `en/projects/pay-for-luck-bibliometrics/` (chave `payforluck`), com o post
 - `arquivos/`: o artigo (versão 2) e o plano de trabalho, só na versão
   pública, sem CPF, matrícula, telefone nem assinatura. ES e EN apontam para
   os PDFs em português.
-- `rede/index.html` (uma por língua): página pronta em D3.js (carregado do
-  cdnjs), fora do Quarto, embutida nas páginas do projeto por um iframe, com
+- `rede/index.html` (uma por língua): página pronta em D3.js, fora do Quarto, embutida nas páginas do projeto por um iframe, com
   o link "abrir em tela cheia". Os dados (`RAW_NODES`, `RAW_EDGES`,
   `CLUSTERS`) são os da versão 1 da rede; a página não tem medição nem aviso
   de cookies (a página do projeto, que a embute, tem).
+- `assets/js/d3-7.8.5.min.js`: cópia local, sem alteração, do D3 7.8.5
+  (https://d3js.org, de Mike Bostock), baixada em 07/12/2026 de
+  https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js
+  (SHA-512 em base64: M7nHCiNUOwFt6Us3r8alutZLm9qMt4s9951uo8jqO4UwJ1hziseL6O3ndFyigx6+LREfZqnhHxYjKRJ8ZQ69DQ==).
+  O D3 é distribuído sob a licença ISC, de tipo BSD (Copyright 2010-2023
+  Mike Bostock), que permite copiar e redistribuir mantendo o aviso de
+  copyright, que está na primeira linha do arquivo. Fica no site para que a
+  rede não faça o navegador do visitante contactar o cdnjs, um terceiro que a
+  Política de Privacidade não cita, antes de qualquer escolha sobre cookies.
+  Para trocar de versão, baixe o novo `d3.min.js`, grave com a versão no nome
+  e atualize o `<script src>` das três páginas da rede.
+- A rede carrega a Montserrat do Google Fonts, como todas as páginas do site
+  (`assets/html/head.html`).
 - Cada versão nova do trabalho: troque o PDF e as figuras, atualize a tarja
   "Versão 2 · dezembro de 2026" da rede e da capa.
 
