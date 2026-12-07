@@ -500,13 +500,15 @@ e `en/projects/pay-for-luck-bibliometrics/` (chave `payforluck`), com o post
 `post-payforluck`).
 
 - `img/`: as seis figuras do artigo (`fig1_prisma.png` a
-  `fig6_mais_citados.png`). O mapa temático (`fig4`) e a rede estática
+  `fig6_mais_citados.png`). ES e EN usam essas figuras, menos o PRISMA, que
+  tem versão traduzida na pasta `img/` de cada língua (`fig1_prisma_es.png`,
+  `fig1_prisma_en.png`). O mapa temático (`fig4`) e a rede estática
   (`fig5`) foram recoloridos para a paleta fria do site; no PDF do artigo
   ficam as cores originais. A capa (`capa.png`, 1200x675) e a miniatura do
   blog (`capa_mini.jpg`, 640x360) existem por língua, na pasta `img/` de cada
   versão, e são desenhadas em Python com os mesmos dados da rede.
 - `arquivos/`: o artigo (versão 2) e o plano de trabalho, só na versão
-  pública, sem CPF, matrícula, telefone nem assinatura. ES e EN apontam para
+  pública, sem CPF, matrícula, e-mail, telefone nem assinatura. ES e EN apontam para
   os PDFs em português.
 - `rede/index.html` (uma por língua): página pronta em D3.js, fora do Quarto, embutida nas páginas do projeto por um iframe, com
   o link "abrir em tela cheia". Os dados (`RAW_NODES`, `RAW_EDGES`,

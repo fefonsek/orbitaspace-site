@@ -72,9 +72,7 @@ Explora la red de coocurrencia de las palabras clave de los 243 artículos. Arra
 
 Búsqueda en la Web of Science Core Collection en noviembre de 2026, en el campo Topic, sin restricción temporal, con la cadena organizada en tres bloques conceptuales combinados por AND: *pay for luck* y desempeño relativo, remuneración de ejecutivos, y *corporate governance*. Selección según el protocolo PRISMA 2020. Análisis en R, con el paquete bibliometrix y la interfaz biblioshiny, de Aria y Cuccurullo, siguiendo las directrices de Donthu y colegas.
 
-![Flujo de selección de los documentos, según PRISMA 2020.](../../../projetos/pay-for-luck-bibliometria/img/fig1_prisma.png){fig-alt="Diagrama de flujo PRISMA: 243 registros identificados en la Web of Science Core Collection, ningún duplicado, 243 revisados por título y resumen, ninguno excluido, 243 incluidos en el análisis bibliométrico y 49, el 20% más citado, seleccionados para la evaluación crítica."}
-
-[Figura en portugués.]{.nota-idioma}
+![Flujo de selección de los documentos, según PRISMA 2020.](img/fig1_prisma_es.png){fig-alt="Diagrama de flujo PRISMA: 243 registros identificados en la Web of Science Core Collection, ningún duplicado, 243 revisados por título y resumen, ninguno excluido, 243 incluidos en el análisis bibliométrico y 49, el 20% más citado, seleccionados para la evaluación crítica."}
 
 El informe reproducible, con el código que genera cada número y cada figura, está publicado en RPubs: [rpubs.com/fefonsek/payforluck-bibliometria](https://rpubs.com/fefonsek/payforluck-bibliometria).
 

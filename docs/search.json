@@ -585,7 +585,7 @@
     "href": "en/projects/pay-for-luck-bibliometrics/#how-it-was-done",
     "title": "Pay for luck: are executives paid for luck?",
     "section": "How it was done",
-    "text": "How it was done\nSearch in the Web of Science Core Collection in November 2026, in the Topic field, with no time restriction, using a search string organized in three conceptual blocks combined with AND: pay for luck and relative performance evaluation, executive compensation, and corporate governance. Screening followed the PRISMA 2020 protocol. Analysis in R, with the bibliometrix package and the biblioshiny interface, by Aria and Cuccurullo, following the guidelines of Donthu and colleagues.\n\n\n\nDocument selection flow, following PRISMA 2020.\n\n\nFigure in Portuguese.\nThe reproducible report, with the code that produces every number and every figure, is published on RPubs: rpubs.com/fefonsek/payforluck-bibliometria."
+    "text": "How it was done\nSearch in the Web of Science Core Collection in November 2026, in the Topic field, with no time restriction, using a search string organized in three conceptual blocks combined with AND: pay for luck and relative performance evaluation, executive compensation, and corporate governance. Screening followed the PRISMA 2020 protocol. Analysis in R, with the bibliometrix package and the biblioshiny interface, by Aria and Cuccurullo, following the guidelines of Donthu and colleagues.\n\n\n\nDocument selection flow, following PRISMA 2020.\n\n\nThe reproducible report, with the code that produces every number and every figure, is published on RPubs: rpubs.com/fefonsek/payforluck-bibliometria."
   },
   {
     "objectID": "en/projects/pay-for-luck-bibliometrics/index.html#downloads",
