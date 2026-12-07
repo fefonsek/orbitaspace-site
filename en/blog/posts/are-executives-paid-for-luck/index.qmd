@@ -1,0 +1,38 @@
+---
+title: "Are executives paid for luck?"
+description: "Ore prices go up, profit goes up and the CEO's bonus goes up too. I reviewed 243 articles on pay for luck and found a wide, shallow field, with Brazil practically absent."
+date: 2026-12-07
+categories: [Academic research, Bibliometrics, Corporate governance]
+image: ../../../projects/pay-for-luck-bibliometrics/img/capa_mini.jpg
+image-alt: "Cover of the Pay for luck project, with the co-occurrence network of the keywords of the 243 articles"
+draft: false
+traducao: post-payforluck
+---
+
+Picture a mining company in a good year. The price of ore rises on the world market, revenue rises with it, profit hits a record and the board approves a bigger bonus for the CEO. It seems fair. But what did the CEO do to earn it? Ore prices do not depend on them. If the market had fallen, profit would have fallen too, with the same CEO and the same decisions.
+
+Theory has a clear answer to this. The ideal pay contract should filter out what the executive does not control, such as commodity prices, exchange rates and the business cycle, and pay only for the part of the result that comes from their work. In practice, that almost never happens. In 2001, Bertrand and Mullainathan showed, with data on American firms, that executives are indeed paid for luck. And they showed something else: in firms with better governance, the effect is smaller. Where shareholders watch closely, luck weighs less on the CEO's paycheck.
+
+The phenomenon got a name: *pay for luck*. It is the topic of my master's project.
+
+## Read before you test
+
+I want to know whether this happens in Brazilian listed companies. But before building any model, I needed to know what had already been studied around the world. So I did a systematic review with bibliometric analysis: I searched the Web of Science for everything that crossed *pay for luck*, executive compensation and *corporate governance*, and ended up with 243 articles, published between 1993 and 2026.
+
+A few numbers give a sense of scale. There are 124 journals and 581 authors. Each article has, on average, 58 citations, which is a lot for the area. And output jumps in 2007 and 2008, with the financial crisis, the bonus scandal and, soon after, new American regulation. The field grows when society demands it, not only when academia is curious.
+
+## What I did not expect
+
+The analysis that most changed how I read the field was the thematic map. It crosses two things: how much a topic talks to the other topics in the field, and how much it has been developed internally. Topics that talk a lot and are already well developed sit in a quadrant called the motor themes. They are the ones that drive the area.
+
+I expected to find the central concepts there: *corporate governance*, *pay-performance sensitivity*, ownership structure. They were not there. They showed up in the basic themes quadrant, which holds topics that are widely used and little explored in depth. And the motor themes quadrant was practically empty.
+
+In other words: it is a wide and shallow field. Everyone uses the same concepts, and almost no one has exhausted them methodologically. For anyone looking for where to contribute, that is great news. The room is not at the edge of the field, in some exotic topic. It is in the middle, in the questions everyone asks and few have answered well.
+
+## And Brazil?
+
+Practically absent. Output is concentrated in the United States and developed Asia, and no keyword related to Brazil appears in the concept network. That stands out, because Brazil is almost a laboratory for this question: companies are highly exposed to commodities, the exchange rate swings a lot, ownership is concentrated and the stock exchange has listing segments with different governance requirements. You can separate luck from skill using ore prices and the dollar, and you can see whether governance changes the result.
+
+That is what comes next in the project: a full reading of the 49 most cited articles and building the dataset of Brazilian listed companies.
+
+The [project page](../../../projects/pay-for-luck-bibliometrics/index.qmd) has the figures, the interactive keyword network, which you can explore on a phone, the three gaps I found and the full article as a PDF (in Portuguese).

@@ -15,7 +15,46 @@
 <link>https://orbitaspace.com.br/es/blog.html</link>
 </image>
 <generator>quarto-1.9.37</generator>
-<lastBuildDate>Sat, 17 Oct 2026 03:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 03:00:00 GMT</lastBuildDate>
+<item>
+  <title>¿Se paga a los ejecutivos por la suerte?</title>
+  <link>https://orbitaspace.com.br/es/blog/posts/ejecutivos-remunerados-por-la-suerte/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Imagina una minera en un buen año. El precio del mineral sube en el mercado internacional, los ingresos suben con él, la utilidad bate récord y el consejo aprueba un bono mayor para el presidente. Parece justo. Pero ¿qué hizo él para merecerlo? El precio del mineral no depende de él. Si el mercado hubiera caído, la utilidad también habría caído, con el mismo presidente y las mismas decisiones.</p>
+<p>La teoría tiene una respuesta clara. El contrato ideal de remuneración debería filtrar lo que el directivo no controla, como el precio de las materias primas, el tipo de cambio y el ciclo económico, y pagar solo por la parte del resultado que viene de su trabajo. En la práctica, eso casi nunca ocurre. En 2001, Bertrand y Mullainathan mostraron, con datos de empresas estadounidenses, que a los ejecutivos sí se les paga por la suerte. Y mostraron algo más: en las empresas con mejor gobierno, el efecto es menor. Donde los accionistas vigilan de cerca, la suerte pesa menos en el sueldo del presidente.</p>
+<p>El fenómeno recibió un nombre en inglés: <em>pay for luck</em>. Y es el tema de mi proyecto de maestría.</p>
+<section id="antes-de-probar-leer" class="level2">
+<h2 data-anchor-id="antes-de-probar-leer">Antes de probar, leer</h2>
+<p>Quiero saber si esto ocurre en las empresas brasileñas que cotizan en bolsa. Pero antes de armar cualquier modelo, necesitaba saber qué ya se había investigado en el mundo. Así que hice una revisión sistemática con análisis bibliométrico: busqué en la Web of Science todo lo que cruzaba <em>pay for luck</em>, remuneración de ejecutivos y <em>corporate governance</em>, y llegué a 243 artículos, publicados entre 1993 y 2026.</p>
+<p>Algunos números dan la dimensión. Son 124 revistas y 581 autores. Cada artículo tiene, en promedio, 58 citas, que es mucho para el área. Y la producción da un salto en 2007 y 2008, con la crisis financiera, el escándalo de los bonos y, poco después, la nueva regulación estadounidense. El campo crece cuando la sociedad exige, no solo cuando la academia se interesa.</p>
+</section>
+<section id="lo-que-no-esperaba" class="level2">
+<h2 data-anchor-id="lo-que-no-esperaba">Lo que no esperaba</h2>
+<p>El análisis que más cambió mi lectura fue el mapa temático. Cruza dos cosas: cuánto conversa un tema con los demás temas del campo y cuánto se ha desarrollado por dentro. Los temas que conversan mucho y ya están bien desarrollados quedan en un cuadrante llamado de temas motores. Son los que empujan el área.</p>
+<p>Esperaba encontrar ahí los conceptos centrales: <em>corporate governance</em>, <em>pay-performance sensitivity</em>, estructura de propiedad. No estaban. Aparecieron en el cuadrante de los temas básicos, que se usan mucho y se profundizan poco. Y el cuadrante de los temas motores quedó prácticamente vacío.</p>
+<p>En otras palabras: es un campo ancho y poco profundo. Todos usan los mismos conceptos, y casi nadie los ha agotado desde el punto de vista del método. Para quien busca dónde contribuir, es una gran noticia. El espacio no está en el borde del campo, en un tema exótico. Está en el centro, en las preguntas que todos hacen y pocos han respondido bien.</p>
+</section>
+<section id="y-brasil" class="level2">
+<h2 data-anchor-id="y-brasil">¿Y Brasil?</h2>
+<p>Prácticamente ausente. La producción se concentra en Estados Unidos y en la Asia desarrollada, y ninguna palabra clave ligada a Brasil aparece en la red de conceptos. Llama la atención, porque Brasil es casi un laboratorio para esta pregunta: las empresas están muy expuestas a las materias primas, el tipo de cambio oscila bastante, el control accionario está concentrado y la bolsa tiene segmentos de listado con exigencias de gobierno distintas. Se puede separar la suerte de la competencia con el precio del mineral y el dólar, y se puede ver si el gobierno cambia el resultado.</p>
+<p>Eso es lo que sigue en el proyecto: leer completos los 49 artículos más citados y armar la base de datos de las empresas brasileñas que cotizan en bolsa.</p>
+<p>En la <a href="../../../../es/proyectos/pay-for-luck-bibliometria/">página del proyecto</a> están las figuras, la red interactiva de las palabras clave, que se puede explorar en el celular, los tres vacíos que encontré y el artículo completo en PDF (en portugués).</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Investigación académica</category>
+  <category>Bibliometría</category>
+  <category>Corporate governance</category>
+  <guid>https://orbitaspace.com.br/es/blog/posts/ejecutivos-remunerados-por-la-suerte/</guid>
+  <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
+  <media:content url="https://orbitaspace.com.br/es/proyectos/pay-for-luck-bibliometria/img/capa_mini.jpg?v=84ff275a" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>Cuando cada área calcula el mismo indicador a su manera</title>
   <link>https://orbitaspace.com.br/es/blog/posts/cada-area-calcula-a-su-manera/</link>

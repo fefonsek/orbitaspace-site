@@ -15,7 +15,46 @@
 <link>https://orbitaspace.com.br/blog.html</link>
 </image>
 <generator>quarto-1.9.37</generator>
-<lastBuildDate>Sat, 17 Oct 2026 03:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 03:00:00 GMT</lastBuildDate>
+<item>
+  <title>Executivos são remunerados pela sorte?</title>
+  <link>https://orbitaspace.com.br/blog/posts/executivos-remunerados-pela-sorte/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Imagine uma mineradora num ano bom. O preço do minério sobe no mercado internacional, a receita sobe junto, o lucro bate recorde e o conselho aprova um bônus maior para o presidente. Parece justo. Mas o que ele fez para merecer? O preço do minério não depende dele. Se o mercado tivesse caído, o lucro teria caído também, com o mesmo presidente e as mesmas decisões.</p>
+<p>A teoria tem uma resposta clara para isso. O contrato ideal de remuneração deveria filtrar o que o gestor não controla, como preço de commodity, câmbio e ciclo econômico, e pagar só pela parte do resultado que vem do trabalho dele. Na prática, isso quase nunca acontece. Em 2001, Bertrand e Mullainathan mostraram, com dados de empresas americanas, que executivos são sim remunerados pela sorte. E mostraram mais: nas empresas com governança melhor, esse efeito é menor. Onde os acionistas acompanham de perto, a sorte pesa menos no contracheque do presidente.</p>
+<p>O fenômeno ganhou nome em inglês: <em>pay for luck</em>. E é o tema do meu projeto no mestrado.</p>
+<section id="antes-de-testar-ler" class="level2">
+<h2 data-anchor-id="antes-de-testar-ler">Antes de testar, ler</h2>
+<p>Quero saber se isso acontece nas companhias abertas brasileiras. Mas antes de montar qualquer modelo, eu precisava saber o que já tinha sido investigado no mundo. Então fiz uma revisão sistemática com análise bibliométrica: busquei na Web of Science tudo o que cruzava <em>pay for luck</em>, remuneração executiva e governança corporativa, e cheguei a 243 artigos, publicados entre 1993 e 2026.</p>
+<p>Alguns números ajudam a ter a dimensão. São 124 periódicos e 581 autores. Cada artigo tem, em média, 58 citações, o que é muito para a área. E a produção dá um salto em 2007 e 2008, com a crise financeira, o escândalo dos bônus e, logo depois, a nova regulação americana. O campo cresce quando a sociedade cobra, não só quando a academia se interessa.</p>
+</section>
+<section id="o-que-eu-não-esperava" class="level2">
+<h2 data-anchor-id="o-que-eu-não-esperava">O que eu não esperava</h2>
+<p>A análise que mais mudou a minha leitura foi o mapa temático. Ele cruza duas coisas: o quanto um assunto conversa com os outros temas do campo e o quanto ele já foi desenvolvido por dentro. Os temas que conversam muito e já estão bem desenvolvidos ficam num quadrante chamado de temas-motor. São os que puxam a área.</p>
+<p>Eu esperava encontrar ali os conceitos centrais: governança corporativa, sensibilidade da remuneração ao desempenho, estrutura de propriedade. Não estavam. Apareceram no quadrante dos temas básicos, que são muito usados e pouco aprofundados. E o quadrante dos temas-motor ficou praticamente vazio.</p>
+<p>Traduzindo: é um campo largo e raso. Todo mundo usa os mesmos conceitos, e quase ninguém os esgotou do ponto de vista do método. Para quem está procurando onde contribuir, essa é uma ótima notícia. O espaço não está na beirada do campo, num tema exótico. Está no meio, nas perguntas que todo mundo faz e poucos responderam bem.</p>
+</section>
+<section id="e-o-brasil" class="level2">
+<h2 data-anchor-id="e-o-brasil">E o Brasil?</h2>
+<p>Praticamente ausente. A produção se concentra nos Estados Unidos e na Ásia desenvolvida, e nenhuma palavra-chave ligada ao Brasil aparece na rede de conceitos. Isso chama atenção, porque o Brasil é quase um laboratório para essa pergunta: as empresas são muito expostas a commodities, o câmbio oscila bastante, o controle acionário é concentrado e a bolsa tem segmentos de listagem com exigências de governança diferentes. Dá para separar a sorte da competência usando o preço do minério e o dólar, e dá para ver se a governança muda o resultado.</p>
+<p>É isso que vem a seguir no projeto: ler por inteiro os 49 artigos mais citados e montar a base de dados das companhias abertas brasileiras.</p>
+<p>Na <a href="../../../projetos/pay-for-luck-bibliometria/">página do projeto</a> estão as figuras, a rede interativa das palavras-chave, que dá para explorar no celular, as três lacunas que encontrei e o artigo completo em PDF.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Pesquisa acadêmica</category>
+  <category>Bibliometria</category>
+  <category>Governança corporativa</category>
+  <guid>https://orbitaspace.com.br/blog/posts/executivos-remunerados-pela-sorte/</guid>
+  <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
+  <media:content url="https://orbitaspace.com.br/projetos/pay-for-luck-bibliometria/img/capa_mini.jpg?v=c6642acd" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>Quando cada área calcula o mesmo indicador do seu jeito</title>
   <link>https://orbitaspace.com.br/blog/posts/cada-area-calcula-do-seu-jeito/</link>

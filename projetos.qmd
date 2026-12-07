@@ -11,6 +11,7 @@ listing:
     - "projetos/auditoria-alimentacao/index.qmd"
     - "projetos/motivacao-desligamento/index.qmd"
     - "projetos/mentoria-padaria/index.qmd"
+    - "projetos/pay-for-luck-bibliometria/index.qmd"
   type: grid
   grid-columns: 2
   fields: [image, title, description, categories]

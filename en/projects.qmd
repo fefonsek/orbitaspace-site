@@ -11,6 +11,7 @@ listing:
     - "projects/meal-allowance-audit/index.qmd"
     - "projects/turnover-exit-reasons/index.qmd"
     - "projects/mentoring-bakery/index.qmd"
+    - "projects/pay-for-luck-bibliometrics/index.qmd"
   type: grid
   grid-columns: 2
   fields: [image, title, description, categories]

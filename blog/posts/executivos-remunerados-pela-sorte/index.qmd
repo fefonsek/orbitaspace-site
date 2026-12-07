@@ -1,0 +1,38 @@
+---
+title: "Executivos são remunerados pela sorte?"
+description: "O minério sobe, o lucro sobe e o bônus do presidente sobe junto. Revisei 243 artigos sobre pay for luck e encontrei um campo largo e raso, com o Brasil praticamente ausente."
+date: 2026-12-07
+categories: [Pesquisa acadêmica, Bibliometria, Governança corporativa]
+image: ../../../projetos/pay-for-luck-bibliometria/img/capa_mini.jpg
+image-alt: "Capa do projeto Pay for luck, com a rede de co-ocorrência das palavras-chave dos 243 artigos"
+draft: false
+traducao: post-payforluck
+---
+
+Imagine uma mineradora num ano bom. O preço do minério sobe no mercado internacional, a receita sobe junto, o lucro bate recorde e o conselho aprova um bônus maior para o presidente. Parece justo. Mas o que ele fez para merecer? O preço do minério não depende dele. Se o mercado tivesse caído, o lucro teria caído também, com o mesmo presidente e as mesmas decisões.
+
+A teoria tem uma resposta clara para isso. O contrato ideal de remuneração deveria filtrar o que o gestor não controla, como preço de commodity, câmbio e ciclo econômico, e pagar só pela parte do resultado que vem do trabalho dele. Na prática, isso quase nunca acontece. Em 2001, Bertrand e Mullainathan mostraram, com dados de empresas americanas, que executivos são sim remunerados pela sorte. E mostraram mais: nas empresas com governança melhor, esse efeito é menor. Onde os acionistas acompanham de perto, a sorte pesa menos no contracheque do presidente.
+
+O fenômeno ganhou nome em inglês: *pay for luck*. E é o tema do meu projeto no mestrado.
+
+## Antes de testar, ler
+
+Quero saber se isso acontece nas companhias abertas brasileiras. Mas antes de montar qualquer modelo, eu precisava saber o que já tinha sido investigado no mundo. Então fiz uma revisão sistemática com análise bibliométrica: busquei na Web of Science tudo o que cruzava *pay for luck*, remuneração executiva e governança corporativa, e cheguei a 243 artigos, publicados entre 1993 e 2026.
+
+Alguns números ajudam a ter a dimensão. São 124 periódicos e 581 autores. Cada artigo tem, em média, 58 citações, o que é muito para a área. E a produção dá um salto em 2007 e 2008, com a crise financeira, o escândalo dos bônus e, logo depois, a nova regulação americana. O campo cresce quando a sociedade cobra, não só quando a academia se interessa.
+
+## O que eu não esperava
+
+A análise que mais mudou a minha leitura foi o mapa temático. Ele cruza duas coisas: o quanto um assunto conversa com os outros temas do campo e o quanto ele já foi desenvolvido por dentro. Os temas que conversam muito e já estão bem desenvolvidos ficam num quadrante chamado de temas-motor. São os que puxam a área.
+
+Eu esperava encontrar ali os conceitos centrais: governança corporativa, sensibilidade da remuneração ao desempenho, estrutura de propriedade. Não estavam. Apareceram no quadrante dos temas básicos, que são muito usados e pouco aprofundados. E o quadrante dos temas-motor ficou praticamente vazio.
+
+Traduzindo: é um campo largo e raso. Todo mundo usa os mesmos conceitos, e quase ninguém os esgotou do ponto de vista do método. Para quem está procurando onde contribuir, essa é uma ótima notícia. O espaço não está na beirada do campo, num tema exótico. Está no meio, nas perguntas que todo mundo faz e poucos responderam bem.
+
+## E o Brasil?
+
+Praticamente ausente. A produção se concentra nos Estados Unidos e na Ásia desenvolvida, e nenhuma palavra-chave ligada ao Brasil aparece na rede de conceitos. Isso chama atenção, porque o Brasil é quase um laboratório para essa pergunta: as empresas são muito expostas a commodities, o câmbio oscila bastante, o controle acionário é concentrado e a bolsa tem segmentos de listagem com exigências de governança diferentes. Dá para separar a sorte da competência usando o preço do minério e o dólar, e dá para ver se a governança muda o resultado.
+
+É isso que vem a seguir no projeto: ler por inteiro os 49 artigos mais citados e montar a base de dados das companhias abertas brasileiras.
+
+Na [página do projeto](../../../projetos/pay-for-luck-bibliometria/index.qmd) estão as figuras, a rede interativa das palavras-chave, que dá para explorar no celular, as três lacunas que encontrei e o artigo completo em PDF.

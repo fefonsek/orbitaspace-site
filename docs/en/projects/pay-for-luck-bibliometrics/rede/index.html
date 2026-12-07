@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyword co-occurrence network · Pay for luck</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Keyword co-occurrence network · Pay for luck">
+<meta property="og:description" content="243 articles · Web of Science Core Collection · 1993 to 2026">
+<meta property="og:image" content="https://orbitaspace.com.br/en/projects/pay-for-luck-bibliometrics/img/capa.png?v=bed1936d">
+<link rel="icon" href="/assets/img/favicon-32.png?v=adc3fc4c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>/* Embutida numa página do site (iframe): sem o título e o rodapé, que a página já mostra. */ if (window.self !== window.top) document.documentElement.classList.add('embutida');</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#1a1a2e;color:#f6f4f1}
+  body{display:flex;flex-direction:column}
+
+  header{padding:14px 20px 10px;background:#1a1a2e;border-bottom:1px solid #2c2d4a;flex-shrink:0}
+  header h1{font-size:1rem;font-weight:600;color:#cacfee;letter-spacing:.01em}
+  header p{font-size:.75rem;color:#a9b4d8;margin-top:3px}
+  .badge{display:inline-block;background:#3473C022;color:#cacfee;border:1px solid #3473C066;border-radius:20px;font-size:.68rem;padding:1px 9px;margin-top:5px}
+
+  .note-wip{background:#22243d;border-left:3px solid #3473C0;padding:5px 14px;font-size:.72rem;color:#cacfee;flex-shrink:0;font-weight:500}
+
+  .controls{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px;background:#1f2038;border-bottom:1px solid #2c2d4a;align-items:center;flex-shrink:0}
+  .controls label{font-size:.73rem;color:#a9b4d8}
+  .controls label strong{color:#f6f4f1}
+  .controls input[type=range]{width:90px;accent-color:#3473C0;cursor:pointer}
+  .controls select,.controls button{font-family:inherit;font-size:.72rem;background:#2a2c4a;color:#f6f4f1;border:1px solid #3d4068;border-radius:5px;padding:4px 9px;cursor:pointer}
+  .controls button:hover,.controls select:hover{background:#34375c}
+  .sep{width:1px;height:18px;background:#3d4068;flex-shrink:0}
+  .btn-help{background:#3473C0!important;border-color:#3473C0!important;color:#ffffff!important;font-weight:700;font-size:.85rem!important;padding:2px 10px!important;border-radius:50%!important}
+  .btn-help:hover{background:#7a90c4!important;border-color:#7a90c4!important}
+
+  #legend{display:flex;flex-wrap:wrap;gap:4px 10px;padding:5px 16px;background:#1a1a2e;border-bottom:1px solid #2c2d4a;flex-shrink:0}
+  .legend-item{display:flex;align-items:center;gap:5px;font-size:.69rem;color:#cacfee}
+  .legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+  #canvas{flex:1;position:relative;min-height:0}
+  svg{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  svg:active{cursor:grabbing}
+
+  .link{stroke-opacity:.45}
+  .node circle{stroke-width:1.5px;cursor:pointer;transition:opacity .15s}
+  .node text{font-size:11px;fill:#f6f4f1;pointer-events:none;paint-order:stroke;stroke:#1a1a2e;stroke-width:3px;stroke-linejoin:round;font-family:'Montserrat',system-ui,sans-serif;font-weight:500}
+  .node.faded circle{opacity:.1}
+  .node.faded text{opacity:.06}
+  .link.faded{opacity:.05}
+
+  #tooltip{position:absolute;background:#22243dee;border:1px solid #3d4068;border-radius:8px;padding:9px 13px;font-size:.75rem;pointer-events:none;max-width:230px;display:none;z-index:10;line-height:1.65}
+  #tooltip strong{color:#cacfee;display:block;margin-bottom:2px}
+  #tooltip .tr{color:#a9b4d8;font-size:.68rem}
+
+  #how-box{position:absolute;bottom:14px;right:14px;background:#22243dcc;border:1px solid #3d4068;border-radius:8px;padding:9px 13px;font-size:.7rem;color:#a9b4d8;max-width:220px;line-height:1.75}
+  #how-box strong{color:#f6f4f1;display:block;margin-bottom:3px}
+  #how-box span{color:#cacfee}
+  #how-box em{color:#7a90c4;font-style:normal;font-size:.65rem}
+
+  #modal-overlay{position:fixed;inset:0;background:#0b0b18b3;z-index:100;display:none;align-items:center;justify-content:center}
+  #modal-overlay.open{display:flex}
+  #modal{background:#22243d;border:1px solid #3d4068;border-radius:12px;max-width:640px;width:92%;max-height:85vh;overflow-y:auto;padding:28px 30px;position:relative;line-height:1.75;font-size:.82rem;color:#e4e6f5}
+  #modal h2{color:#cacfee;font-size:1rem;margin-bottom:14px;padding-right:24px}
+  #modal h3{color:#f6f4f1;font-size:.85rem;margin:16px 0 6px;border-bottom:1px solid #3d4068;padding-bottom:4px}
+  #modal p{margin-bottom:8px}
+  #modal ul{margin:6px 0 10px 18px}
+  #modal ul.chips{list-style:none;margin-left:8px}
+  #modal li{margin-bottom:5px}
+  #modal .chip{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  #modal .close{position:absolute;top:12px;right:14px;background:none;border:none;color:#a9b4d8;font-size:1.3rem;cursor:pointer;line-height:1;padding:4px}
+  #modal .close:hover{color:#f6f4f1}
+  #modal em{color:#9fd3e6;font-style:normal}
+  #modal code{color:#cacfee}
+  #modal .ref{font-size:.7rem;color:#8d97bf;border-top:1px solid #3d4068;margin-top:16px;padding-top:10px}
+
+  footer{padding:7px 16px;background:#1f2038;border-top:1px solid #2c2d4a;font-size:.68rem;color:#8d97bf;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;flex-shrink:0}
+  footer a{color:#cacfee;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  /* Embutida no iframe da página do projeto: mais espaço para a rede. */
+  .embutida header,.embutida footer{display:none}
+
+  /* Celular: topo mais baixo, controles em duas linhas e sem a caixa
+     "Como ler a rede" por cima da rede (o mesmo conteúdo está no "?"). */
+  @media (max-width:600px){
+    header{padding:10px 12px 8px}
+    header h1{font-size:.92rem}
+    header p{font-size:.68rem}
+    .note-wip{padding:4px 12px;font-size:.66rem}
+    .controls{gap:6px 8px;padding:6px 12px}
+    .controls input[type=range]{width:80px}
+    .sep{display:none}
+    #legend{padding:4px 12px}
+    .legend-item{font-size:.64rem}
+    #how-box{display:none}
+    #modal{padding:22px 18px;font-size:.8rem}
+    footer{padding:5px 12px;font-size:.62rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Keyword co-occurrence network</h1>
+  <p>Pay for luck · executive compensation · corporate governance · bibliometric analysis</p>
+  <span class="badge">243 articles · Web of Science Core Collection · 1993 to 2026</span>
+</header>
+
+<div class="note-wip">Version 2 · December 2026 · work in progress</div>
+
+<div class="controls">
+  <label>Min. co-occurrences: <strong id="min-val">2</strong></label>
+  <input type="range" id="min-cooc" min="1" max="10" value="2" aria-label="Min. co-occurrences">
+  <div class="sep"></div>
+  <label for="min-freq">Nodes (min. freq.):</label>
+  <select id="min-freq">
+    <option value="3">≥ 3 articles</option>
+    <option value="4">≥ 4 articles</option>
+    <option value="5" selected>≥ 5 articles</option>
+    <option value="7">≥ 7 articles</option>
+  </select>
+  <div class="sep"></div>
+  <button onclick="resetZoom()">↺ Reset zoom</button>
+  <button onclick="toggleLabels()" id="btn-lbl">Hide labels</button>
+  <button onclick="pauseResume()" id="btn-pause">⏸ Pause</button>
+  <div class="sep"></div>
+  <button class="btn-help" onclick="openHelp()" title="About this analysis" aria-label="About this analysis">?</button>
+</div>
+
+<div id="legend"></div>
+
+<div id="canvas">
+  <svg id="svg"></svg>
+  <div id="tooltip"></div>
+  <div id="how-box">
+    <strong>How to read the network</strong>
+    <span>Node:</span> keyword<br>
+    <span>Size:</span> frequency in the articles<br>
+    <span>Thickness:</span> co-occurrence strength<br>
+    <span>Color:</span> thematic cluster<br>
+    Click a node to highlight its connections.<br>
+    <em>Drag · mouse wheel = zoom · ? = help</em>
+  </div>
+</div>
+
+<footer>
+  <span>Data: Web of Science Core Collection · Analysis: bibliometrix (R) · Visualization: D3.js v7</span>
+  <span>Felipe Luiz Fonseca · <a href="/en/projects/pay-for-luck-bibliometrics/" target="_top">Project page</a> · <a href="https://rpubs.com/fefonsek/payforluck-bibliometria" target="_blank" rel="noopener">RPubs</a></span>
+</footer>
+
+<div id="modal-overlay" onclick="closeHelp(event)">
+  <div id="modal" role="dialog" aria-modal="true">
+    <button class="close" onclick="closeHelp()" aria-label="Close">✕</button>
+    <h2>About this bibliometric analysis</h2>
+    <h3>Goal</h3>
+    <p>This network shows the <strong>conceptual structure</strong> of the research field on <em>pay for luck</em>, executive compensation and <em>corporate governance</em>, based on 243 articles indexed in the <strong>Web of Science Core Collection (1993 to 2026)</strong>.</p>
+    <p>The goal is to identify the central themes, the links between concepts and the emerging research fronts, a stage of the systematic review for the dissertation project in the Professional Master's in Administration (Mestrado Profissional em Administração, MPA) at the Federal Institute of Minas Gerais (IFMG), Formiga Campus.</p>
+    <p>The analysis follows the guidelines of <strong>Donthu et al. (2021)</strong> and uses the R package <code>bibliometrix</code>.</p>
+    <h3>What is a keyword co-occurrence network?</h3>
+    <p>Each research article carries a list of <strong>keywords</strong>. When two keywords appear together in the same article, we say they <strong>co-occur</strong>.</p>
+    <p>The network links the keywords that often co-occur and shows which concepts travel together in the literature, that is, the <strong>conceptual structure of the field</strong>.</p>
+    <h3>How to read the visual elements</h3>
+    <ul>
+      <li><strong>Node size:</strong> proportional to the number of articles in which the keyword appears. Larger nodes are more frequent concepts.</li>
+      <li><strong>Edge (line) thickness:</strong> proportional to the number of articles in which the two keywords co-occur. Thicker lines mean a stronger association.</li>
+      <li><strong>Node color:</strong> the thematic cluster (grouped by hand, by conceptual affinity):</li>
+    </ul>
+    <ul class="chips">
+      <li><span class="chip" style="background:#3473C0"></span><strong>Blue, Executive compensation:</strong> executive compensation, CEO pay, incentives, contracts.</li>
+      <li><span class="chip" style="background:#7a90c4"></span><strong>Slate blue, Corporate governance:</strong> board, independence, committee, managerial power, agency.</li>
+      <li><span class="chip" style="background:#f6f4f1"></span><strong>Ivory, Pay for luck / RPE:</strong> pay-for-luck, pay-performance sensitivity, relative performance evaluation.</li>
+      <li><span class="chip" style="background:#cacfee"></span><strong>Lavender, Other mechanisms:</strong> CEO turnover, earnings management, family firms.</li>
+      <li><span class="chip" style="background:#9fd3e6"></span><strong>Ice blue, Emerging markets:</strong> China, South Africa, emerging markets.</li>
+    </ul>
+    <h3>What the filters do</h3>
+    <ul>
+      <li><strong>Min. co-occurrences (slider):</strong> the minimum number of articles in which two concepts must co-occur for the line to appear. A higher value gives a cleaner network with only the strong links; a lower value also shows the weak ones.</li>
+      <li><strong>Nodes (min. freq.):</strong> filters the keywords in the network. With "≥ 5 articles", a node only appears if the keyword is in at least 5 articles of the dataset. A higher value gives a leaner network, focused on the dominant concepts.</li>
+      <li><strong>Reset zoom:</strong> goes back to the initial view.</li>
+      <li><strong>Labels:</strong> shows or hides the keyword names.</li>
+      <li><strong>Pause / Resume:</strong> stops or restarts the network animation (useful once it has settled).</li>
+    </ul>
+    <h3>Interactions</h3>
+    <ul>
+      <li><strong>Click a node</strong> to highlight its direct neighbors and fade the rest of the network. Click again to go back.</li>
+      <li><strong>Hover</strong> over a node (or tap it, on a phone) to see its frequency, cluster and connections.</li>
+      <li><strong>Drag</strong> any node to move it.</li>
+      <li><strong>Mouse wheel</strong> or <strong>pinch</strong> to zoom. Drag the background to pan.</li>
+    </ul>
+    <h3>Reading the results</h3>
+    <p>The largest and most connected nodes, <em>executive compensation</em>, <em>corporate governance</em> and <em>pay-performance sensitivity</em>, form the core of the literature. In the thematic map, however, these concepts sit in the <strong>basic themes</strong> quadrant: highly central but not well developed internally. The motor themes quadrant is practically empty.</p>
+    <p>The <em>pay-for-luck</em> node, although less frequent, links directly to the core, which shows that the concept is recognized in the field. The <em>emerging markets</em>, <em>china</em> and <em>south africa</em> nodes mark the recent internationalization of the field, and no term related to Brazil appears in the network.</p>
+    <div class="ref">
+      <strong>References:</strong><br>
+      Donthu et al. (2021). How to conduct a bibliometric analysis. <em>Journal of Business Research</em>, 133, 285-296.<br>
+      Aria &amp; Cuccurullo (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. <em>Journal of Informetrics</em>, 11(4), 959-975.<br>
+      Data exported from the <strong>Web of Science Core Collection</strong> in November 2026.
+    </div>
+  </div>
+</div>
+
+<script>
+// Dados: idênticos aos da versão 1 (rede_bibliometrica_v1.html).
+const RAW_NODES=[
+  {id:"executive compensation",label:"Executive Compensation",value:60},
+  {id:"corporate governance",label:"Corporate Governance",value:59},
+  {id:"pay-performance sensitivity",label:"Pay-Performance Sensitivity",value:56},
+  {id:"ceo compensation",label:"CEO Compensation",value:39},
+  {id:"relative performance evaluation",label:"Relative Performance Evaluation",value:13},
+  {id:"compensation",label:"Compensation",value:12},
+  {id:"pay-for-luck",label:"Pay for Luck",value:7},
+  {id:"agency theory",label:"Agency Theory",value:7},
+  {id:"firm performance",label:"Firm Performance",value:7},
+  {id:"managerial power",label:"Managerial Power",value:6},
+  {id:"compensation committee",label:"Compensation Committee",value:6},
+  {id:"managerial compensation",label:"Managerial Compensation",value:6},
+  {id:"china",label:"China",value:6},
+  {id:"agency problems",label:"Agency Problems",value:5},
+  {id:"ceo turnover",label:"CEO Turnover",value:5},
+  {id:"emerging markets",label:"Emerging Markets",value:5},
+  {id:"executive pay",label:"Executive Pay",value:4},
+  {id:"earnings management",label:"Earnings Management",value:4},
+  {id:"optimal contracting",label:"Optimal Contracting",value:4},
+  {id:"regulation",label:"Regulation",value:4},
+  {id:"board independence",label:"Board Independence",value:4},
+  {id:"incentives",label:"Incentives",value:4},
+  {id:"south africa",label:"South Africa",value:4},
+  {id:"executive remuneration",label:"Executive Remuneration",value:4},
+  {id:"performance measures",label:"Performance Measures",value:3},
+  {id:"family firms",label:"Family Firms",value:3},
+  {id:"efficient contracting",label:"Efficient Contracting",value:3},
+];
+
+const RAW_EDGES=[
+  {source:"corporate governance",target:"pay-performance sensitivity",value:20},
+  {source:"executive compensation",target:"pay-performance sensitivity",value:17},
+  {source:"corporate governance",target:"executive compensation",value:17},
+  {source:"ceo compensation",target:"pay-performance sensitivity",value:10},
+  {source:"ceo compensation",target:"corporate governance",value:10},
+  {source:"ceo compensation",target:"relative performance evaluation",value:7},
+  {source:"agency theory",target:"corporate governance",value:6},
+  {source:"compensation",target:"corporate governance",value:4},
+  {source:"executive compensation",target:"relative performance evaluation",value:4},
+  {source:"executive compensation",target:"firm performance",value:4},
+  {source:"emerging markets",target:"pay-performance sensitivity",value:4},
+  {source:"ceo compensation",target:"pay-for-luck",value:3},
+  {source:"agency problems",target:"executive compensation",value:3},
+  {source:"agency problems",target:"corporate governance",value:2},
+  {source:"china",target:"corporate governance",value:3},
+  {source:"china",target:"executive compensation",value:3},
+  {source:"compensation committee",target:"pay-performance sensitivity",value:2},
+  {source:"compensation committee",target:"corporate governance",value:3},
+  {source:"compensation committee",target:"executive compensation",value:3},
+  {source:"agency theory",target:"pay-performance sensitivity",value:2},
+  {source:"agency theory",target:"ceo compensation",value:3},
+  {source:"corporate governance",target:"firm performance",value:2},
+  {source:"executive compensation",target:"optimal contracting",value:2},
+  {source:"corporate governance",target:"relative performance evaluation",value:3},
+  {source:"managerial power",target:"pay-performance sensitivity",value:3},
+  {source:"corporate governance",target:"managerial power",value:2},
+  {source:"ceo compensation",target:"managerial power",value:2},
+  {source:"firm performance",target:"pay-performance sensitivity",value:2},
+  {source:"executive remuneration",target:"pay-performance sensitivity",value:3},
+  {source:"corporate governance",target:"executive remuneration",value:2},
+  {source:"south africa",target:"pay-performance sensitivity",value:3},
+  {source:"compensation",target:"south africa",value:2},
+  {source:"board independence",target:"managerial compensation",value:2},
+  {source:"emerging markets",target:"south africa",value:2},
+  {source:"ceo compensation",target:"emerging markets",value:2},
+  {source:"corporate governance",target:"managerial compensation",value:3},
+  {source:"earnings management",target:"executive compensation",value:2},
+  {source:"executive compensation",target:"pay-for-luck",value:2},
+  {source:"corporate governance",target:"regulation",value:2},
+  {source:"executive compensation",target:"regulation",value:2},
+  {source:"ceo compensation",target:"firm performance",value:2},
+  {source:"executive compensation",target:"performance measures",value:2},
+  {source:"ceo turnover",target:"pay-performance sensitivity",value:2},
+  {source:"ceo turnover",target:"corporate governance",value:2},
+  {source:"ceo compensation",target:"ceo turnover",value:2},
+  {source:"family firms",target:"pay-performance sensitivity",value:2},
+  {source:"ceo compensation",target:"family firms",value:2},
+  {source:"efficient contracting",target:"pay-for-luck",value:2},
+  {source:"ceo compensation",target:"efficient contracting",value:2},
+  {source:"agency problems",target:"agency theory",value:2},
+];
+
+const CLUSTERS={
+  "executive compensation":0,"ceo compensation":0,"executive pay":0,
+  "executive remuneration":0,"managerial compensation":0,"compensation":0,"incentives":0,
+  "corporate governance":1,"board independence":1,"compensation committee":1,
+  "regulation":1,"managerial power":1,"agency problems":1,"agency theory":1,
+  "pay-performance sensitivity":2,"relative performance evaluation":2,"pay-for-luck":2,
+  "firm performance":2,"optimal contracting":2,"efficient contracting":2,"performance measures":2,
+  "ceo turnover":3,"earnings management":3,"family firms":3,
+  "emerging markets":4,"china":4,"south africa":4,
+};
+
+const CLUSTER_LABELS=["Executive compensation", "Corporate governance", "Pay for luck / RPE", "Other mechanisms", "Emerging markets"];
+const PALETTE=["#3473C0","#7a90c4","#f6f4f1","#cacfee","#9fd3e6"];
+const T={"aparece": "Appears in", "artigos": "articles", "cluster": "Cluster", "conectado": "Connected to", "ocultar": "Hide labels", "mostrar": "Show labels", "pausar": "Pause", "continuar": "Resume"};
+
+// legenda
+const legendEl=document.getElementById('legend');
+CLUSTER_LABELS.forEach((lbl,i)=>{
+  const d=document.createElement('div');d.className='legend-item';
+  d.innerHTML=`<div class="legend-dot" style="background:${PALETTE[i]}"></div>${lbl}`;
+  legendEl.appendChild(d);
+});
+
+// STATE
+let showLabels=true,simRunning=true,simulation,zoomBehavior,gRoot,selectedNode=null;
+let _nodes,_links,_labels;
+
+// FILTER
+function buildNetwork(minCooc,minFreq){
+  const nodes=RAW_NODES.filter(n=>n.value>=minFreq).map(n=>({...n}));
+  const ids=new Set(nodes.map(n=>n.id));
+  const edges=RAW_EDGES.filter(e=>e.value>=minCooc&&ids.has(e.source)&&ids.has(e.target)).map(e=>({...e}));
+  const conn=new Set();edges.forEach(e=>{conn.add(e.source);conn.add(e.target);});
+  return{nodes:nodes.filter(n=>conn.has(n.id)),edges};
+}
+
+// DRAW
+function draw(minCooc,minFreq){
+  const svgEl=document.getElementById('svg');
+  svgEl.innerHTML='';
+  selectedNode=null;
+
+  const W=svgEl.clientWidth||900;
+  const H=svgEl.clientHeight||600;
+  const {nodes,edges}=buildNetwork(minCooc,minFreq);
+
+  // Spread nodes initially in a circle to avoid all starting at center
+  const r0=Math.min(W,H)*0.32;
+  nodes.forEach((n,i)=>{
+    const angle=(2*Math.PI*i)/nodes.length;
+    n.x=W/2+r0*Math.cos(angle)+(Math.random()-.5)*40;
+    n.y=H/2+r0*Math.sin(angle)+(Math.random()-.5)*40;
+  });
+
+  const svg=d3.select('#svg');
+  zoomBehavior=d3.zoom().scaleExtent([.2,5])
+    .on('zoom',ev=>gRoot.attr('transform',ev.transform));
+  svg.call(zoomBehavior);
+  svg.on('click',ev=>{if(ev.target===svgEl)document.getElementById('tooltip').style.display='none';});
+
+  gRoot=svg.append('g');
+
+  const edgeScale=d3.scaleLinear()
+    .domain([d3.min(edges,e=>e.value)||1,d3.max(edges,e=>e.value)||1])
+    .range([1,5.5]);
+  const nodeScale=d3.scaleSqrt()
+    .domain([d3.min(nodes,n=>n.value)||1,d3.max(nodes,n=>n.value)||1])
+    .range([8,30]);
+
+  const link=gRoot.append('g').selectAll('line').data(edges).join('line')
+    .attr('class','link')
+    .attr('stroke','#7a90c4')
+    .attr('stroke-width',d=>edgeScale(d.value));
+
+  const node=gRoot.append('g').selectAll('g').data(nodes).join('g')
+    .attr('class','node')
+    .call(d3.drag()
+      .on('start',(ev,d)=>{if(!ev.active)simulation.alphaTarget(.3).restart();d.fx=d.x;d.fy=d.y;})
+      .on('drag',(ev,d)=>{d.fx=ev.x;d.fy=ev.y;})
+      .on('end',(ev,d)=>{if(!ev.active)simulation.alphaTarget(0);d.fx=null;d.fy=null;})
+    )
+    .on('click',(ev,d)=>handleClick(d,node,link))
+    .on('mouseover',(ev,d)=>showTip(ev,d))
+    .on('mouseout',()=>document.getElementById('tooltip').style.display='none');
+
+  node.append('circle')
+    .attr('r',d=>nodeScale(d.value))
+    .attr('fill',d=>(PALETTE[CLUSTERS[d.id]??3])+'cc')
+    .attr('stroke',d=>PALETTE[CLUSTERS[d.id]??3]);
+
+  const labels=node.append('text')
+    .attr('dy',d=>nodeScale(d.value)+12)
+    .attr('text-anchor','middle')
+    .text(d=>d.label)
+    .style('display',showLabels?'block':'none');
+
+  simulation=d3.forceSimulation(nodes)
+    .force('link',d3.forceLink(edges).id(d=>d.id).distance(d=>100+30/d.value))
+    .force('charge',d3.forceManyBody().strength(-380))
+    .force('center',d3.forceCenter(W/2,H/2).strength(.05))
+    .force('collision',d3.forceCollide().radius(d=>nodeScale(d.value)+18))
+    .force('x',d3.forceX(W/2).strength(.03))
+    .force('y',d3.forceY(H/2).strength(.03))
+    .on('tick',()=>{
+      link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y)
+          .attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+      node.attr('transform',d=>`translate(${d.x},${d.y})`);
+    })
+    .on('end',()=>zoomToFit());
+
+  if(!simRunning)simulation.stop();
+
+  _nodes=node;_links=link;_labels=labels;
+
+  // auto zoom-to-fit after a bit
+  setTimeout(()=>{ if(simRunning) zoomToFit(); }, 2200);
+}
+
+function zoomToFit(){
+  const svgEl=document.getElementById('svg');
+  const W=svgEl.clientWidth, H=svgEl.clientHeight;
+  const bbox=gRoot.node().getBBox();
+  if(!bbox.width||!bbox.height)return;
+  const pad=40;
+  const scale=Math.min(.92,(W-pad*2)/bbox.width,(H-pad*2)/bbox.height);
+  const tx=W/2-scale*(bbox.x+bbox.width/2);
+  const ty=H/2-scale*(bbox.y+bbox.height/2);
+  d3.select('#svg').transition().duration(700)
+    .call(zoomBehavior.transform, d3.zoomIdentity.translate(tx,ty).scale(scale));
+}
+
+// INTERACTIONS
+function handleClick(d,node,link){
+  if(selectedNode===d.id){selectedNode=null;node.classed('faded',false);link.classed('faded',false);return;}
+  selectedNode=d.id;
+  const conn=new Set([d.id]);
+  link.each(e=>{if(e.source.id===d.id||e.target.id===d.id){conn.add(e.source.id);conn.add(e.target.id);}});
+  node.classed('faded',n=>!conn.has(n.id));
+  link.classed('faded',e=>e.source.id!==d.id&&e.target.id!==d.id);
+}
+
+function showTip(event,d){
+  const edges=RAW_EDGES.filter(e=>e.source===d.id||e.target===d.id);
+  const neighbors=edges.map(e=>e.source===d.id?e.target:e.source);
+  const tip=document.getElementById('tooltip');
+  tip.style.display='block';
+  tip.innerHTML=`<strong>${d.label}</strong>
+    <div class="tr">${T.aparece}: <b style="color:#f6f4f1">${d.value} ${T.artigos}</b></div>
+    <div class="tr">${T.cluster}: <b style="color:${PALETTE[CLUSTERS[d.id]??3]}">${CLUSTER_LABELS[CLUSTERS[d.id]??3]}</b></div>
+    <div class="tr" style="margin-top:4px">${T.conectado}: ${neighbors.slice(0,5).join(', ')}${neighbors.length>5?'…':''}</div>`;
+  const rect=document.getElementById('canvas').getBoundingClientRect();
+  let x=event.clientX-rect.left+14, y=event.clientY-rect.top+14;
+  if(x+240>rect.width)x-=255;
+  tip.style.left=x+'px'; tip.style.top=y+'px';
+}
+
+// CONTROLS
+function resetZoom(){ d3.select('#svg').transition().duration(400).call(zoomBehavior.transform,d3.zoomIdentity); setTimeout(zoomToFit,420); }
+
+function toggleLabels(){
+  showLabels=!showLabels;
+  if(_labels)_labels.style('display',showLabels?'block':'none');
+  document.getElementById('btn-lbl').textContent=showLabels?T.ocultar:T.mostrar;
+}
+
+function pauseResume(){
+  simRunning=!simRunning;
+  const btn=document.getElementById('btn-pause');
+  if(simRunning){simulation.restart();btn.textContent='⏸ '+T.pausar;}
+  else{simulation.stop();btn.textContent='▶ '+T.continuar;}
+}
+
+function openHelp(){document.getElementById('modal-overlay').classList.add('open');}
+function closeHelp(e){
+  if(!e||e.target===document.getElementById('modal-overlay'))
+    document.getElementById('modal-overlay').classList.remove('open');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal-overlay').classList.remove('open');});
+
+const slider=document.getElementById('min-cooc');
+const minVal=document.getElementById('min-val');
+const freqSel=document.getElementById('min-freq');
+function redraw(){minVal.textContent=slider.value;draw(+slider.value,+freqSel.value);}
+slider.addEventListener('input',redraw);
+freqSel.addEventListener('change',redraw);
+
+// INIT
+window.addEventListener('load',()=>draw(2,5));
+let resizeTimer;
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>draw(+slider.value,+freqSel.value),250);});
+</script>
+</body>
+</html>

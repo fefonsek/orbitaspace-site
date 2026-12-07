@@ -59,6 +59,16 @@ project:
     - projetos/mentoria-padaria/resultados/planilha_modelo_padaria.xlsx
     - projetos/mentoria-padaria/resultados/planilla_modelo_panaderia.xlsx
     - projetos/mentoria-padaria/resultados/template_bakery.xlsx
+    # Pay for luck (revisão bibliométrica do mestrado): figuras, artigo e
+    # plano de trabalho em PDF (versão pública) e a rede interativa, que é
+    # uma página HTML pronta (rede/index.html), uma por língua.
+    - projetos/pay-for-luck-bibliometria/img/
+    - projetos/pay-for-luck-bibliometria/arquivos/
+    - projetos/pay-for-luck-bibliometria/rede/
+    - es/proyectos/pay-for-luck-bibliometria/img/
+    - es/proyectos/pay-for-luck-bibliometria/rede/
+    - en/projects/pay-for-luck-bibliometrics/img/
+    - en/projects/pay-for-luck-bibliometrics/rede/
   post-render: scripts/aviso_render.py
 
 profile:

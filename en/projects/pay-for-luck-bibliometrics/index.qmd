@@ -1,0 +1,88 @@
+---
+title: "Pay for luck: are executives paid for luck?"
+subtitle: "A systematic review and bibliometric analysis of 243 articles on executive compensation and corporate governance."
+description: "A systematic review and bibliometric analysis of 243 articles on pay for luck, executive compensation and corporate governance: what the field has already studied and where the gaps are."
+image: img/capa.png
+image-alt: "Cover of the project Pay for luck: are executives paid for luck?, with the co-occurrence network of the keywords of the 243 articles"
+categories: [Academic research, Bibliometrics, R, Corporate governance]
+# Frente de serviço, para o filtro de Projetos.
+frente: [pesquisas]
+traducao: payforluck
+# Tocar numa figura abre em tela cheia (no celular elas ficam pequenas).
+lightbox: true
+---
+
+```{=html}
+<style>
+/* Rede interativa (rede/index.html) embutida na página. */
+.rede-embutida { margin: 1.5rem 0 0.5rem; border-radius: 10px; overflow: hidden; background: #1a1a2e; }
+.rede-embutida iframe { display: block; width: 100%; height: 680px; border: 0; }
+@media (max-width: 600px) { .rede-embutida iframe { height: 680px; } }
+.rede-tela-cheia { font-size: 0.95rem; margin-bottom: 2rem; }
+</style>
+```
+
+## The question
+
+When the price of ore goes up and the mining company's profit goes up with it, did the CEO do anything to deserve a bigger bonus? Theory says they should not be paid for that: the ideal contract filters out what the executive does not control and pays only for merit. Reality tends to be different. In 2001, Bertrand and Mullainathan showed that American executives are indeed paid for luck, and that firms with better governance reduce the effect. The phenomenon got a name: *pay for luck*.
+
+Before studying this in Brazil, I needed to know what had already been studied around the world. That is why I did this review.
+
+## What the dataset showed
+
+243 articles published between 1993 and 2026, in 124 journals, with 581 authors and 7,823 cited references. An average of 58 citations per article, which is high, and 34.57% international co-authorship.
+
+![Annual scientific production on pay for luck, executive compensation and corporate governance, 1993 to 2026.](../../../projetos/pay-for-luck-bibliometria/img/fig2_producao_anual.png){fig-alt="Line chart of the number of articles per year, 1993 to 2026. Up to 2007 there are fewer than 5 per year; from 2008 on the count rises, peaking at 21 articles in 2023."}
+
+Output has grown since 1993, but the turning point is 2007 and 2008. It is no coincidence: that is the financial crisis, the bonus scandal and, soon after, the Dodd-Frank Act. The field responds to public pressure, not only to academic curiosity.
+
+![Journals with the most articles in the dataset.](../../../projetos/pay-for-luck-bibliometria/img/fig3_periodicos.png){fig-alt="Chart of the journals with the most articles: Journal of Corporate Finance with 10, Journal of Financial Economics with 9, Pacific-Basin Finance Journal with 8, followed by other finance and accounting journals with 5 to 7."}
+
+The literature lives in corporate finance, not in people management. That shapes the method: econometric models with panel data and an obsession with endogeneity.
+
+## The finding that changed how I read the field
+
+![Thematic map: centrality on the horizontal axis, density on the vertical axis.](../../../projetos/pay-for-luck-bibliometria/img/fig4_mapa_tematico.png){fig-alt="Thematic map in four quadrants. Corporate governance, pay-performance sensitivity and ownership, and also executive compensation, pay and incentives, sit in the basic themes quadrant, bottom right. The motor themes quadrant, top right, is practically empty."}
+
+The thematic map crosses how much a topic talks to the others with how much it has been developed internally. I expected to find the field's central concepts in the motor themes quadrant. That is not what is there. *Corporate governance*, *pay-performance sensitivity* and ownership structure appear in the basic themes quadrant, and the motor quadrant is practically empty.
+
+In plain terms: it is a wide and shallow field. Everyone uses the same concepts and almost no one has exhausted them methodologically. For anyone looking for where to contribute, that is good news, because the room is in the middle of the field, not at its edges.
+
+## The three gaps
+
+**Geographic:** output is concentrated in the United States and developed Asia. Brazil is practically absent, even though it has the ideal conditions for the test, with strong exposure to commodities, a volatile exchange rate, high ownership concentration and listing segments with different governance requirements.
+
+**Identification:** few studies outside the United States use exogenous instruments, such as commodity prices and exchange rates, to separate luck from skill. Most settle for the correlation between pay and performance.
+
+**Moderation:** when governance is tested as a moderator, it is almost always through a board indicator. Ownership structure and listing segment, which are exactly where emerging markets differ, are left out.
+
+## Explore the network
+
+Explore the co-occurrence network of the keywords of the 243 articles. Drag the nodes, use the filters and click a term to highlight its connections.
+
+```{=html}
+<div class="rede-embutida">
+<iframe src="rede/" title="Interactive co-occurrence network of the keywords of the 243 articles" loading="lazy"></iframe>
+</div>
+```
+
+[[Open full screen](rede/){target="_blank"}]{.rede-tela-cheia}
+
+## How it was done
+
+Search in the Web of Science Core Collection in November 2026, in the Topic field, with no time restriction, using a search string organized in three conceptual blocks combined with AND: *pay for luck* and *relative performance evaluation*, executive compensation, and *corporate governance*. Screening followed the PRISMA 2020 protocol. Analysis in R, with the bibliometrix package and the biblioshiny interface, by Aria and Cuccurullo, following the guidelines of Donthu and colleagues.
+
+![Document selection flow, following PRISMA 2020.](../../../projetos/pay-for-luck-bibliometria/img/fig1_prisma.png){fig-alt="PRISMA flow diagram: 243 records identified in the Web of Science Core Collection, no duplicates, 243 screened by title and abstract, none excluded, 243 included in the bibliometric analysis and 49, the 20% most cited, selected for critical appraisal."}
+
+[Figure in Portuguese.]{.nota-idioma}
+
+The reproducible report, with the code that produces every number and every figure, is published on RPubs: [rpubs.com/fefonsek/payforluck-bibliometria](https://rpubs.com/fefonsek/payforluck-bibliometria).
+
+## Downloads
+
+- [Full article (PDF)](../../../projetos/pay-for-luck-bibliometria/arquivos/artigo-pay-for-luck-bibliometria-v2.pdf){download="artigo-pay-for-luck-bibliometria-v2.pdf"}, version 2, December 2026, 11 pages, in Portuguese.
+- [Work plan for the research project](../../../projetos/pay-for-luck-bibliometria/arquivos/plano-de-trabalho-mpa-ifmg-2027.pdf){download="plano-de-trabalho-mpa-ifmg-2027.pdf"}, January to June 2027, in Portuguese.
+
+## Work in progress
+
+This is version 2 of ongoing work. The next step is a full reading of the 49 most cited articles in the dataset and building the dataset of Brazilian listed companies. The project is part of the Professional Master's in Administration (Mestrado Profissional em Administração) at the Federal Institute of Minas Gerais (IFMG), Formiga Campus, advised by Prof. Washington Santos da Silva, DSc.

@@ -490,6 +490,32 @@ fictícios, na frente `mentoria` do filtro de Projetos.
 - Em inglês, as fornadas aparecem como 6 a.m., 10 a.m., 2 p.m. e 5 p.m.
   (texto, gráficos e planilha); em PT e ES, 6h, 10h, 14h e 17h.
 
+## Pay for luck (revisão bibliométrica do mestrado)
+
+Projeto real, não fictício: a revisão sistemática e a análise bibliométrica
+do mestrado (MPA/IFMG Campus Formiga), em
+`projetos/pay-for-luck-bibliometria/`, `es/proyectos/pay-for-luck-bibliometria/`
+e `en/projects/pay-for-luck-bibliometrics/` (chave `payforluck`), com o post
+`blog/posts/executivos-remunerados-pela-sorte/` e as traduções (chave
+`post-payforluck`).
+
+- `img/`: as seis figuras do artigo (`fig1_prisma.png` a
+  `fig6_mais_citados.png`). O mapa temático (`fig4`) e a rede estática
+  (`fig5`) foram recoloridos para a paleta fria do site; no PDF do artigo
+  ficam as cores originais. A capa (`capa.png`, 1200x675) e a miniatura do
+  blog (`capa_mini.jpg`, 640x360) existem por língua, na pasta `img/` de cada
+  versão, e são desenhadas em Python com os mesmos dados da rede.
+- `arquivos/`: o artigo (versão 2) e o plano de trabalho, só na versão
+  pública, sem CPF, matrícula, telefone nem assinatura. ES e EN apontam para
+  os PDFs em português.
+- `rede/index.html` (uma por língua): página pronta em D3.js (carregado do
+  cdnjs), fora do Quarto, embutida nas páginas do projeto por um iframe, com
+  o link "abrir em tela cheia". Os dados (`RAW_NODES`, `RAW_EDGES`,
+  `CLUSTERS`) são os da versão 1 da rede; a página não tem medição nem aviso
+  de cookies (a página do projeto, que a embute, tem).
+- Cada versão nova do trabalho: troque o PDF e as figuras, atualize a tarja
+  "Versão 2 · dezembro de 2026" da rede e da capa.
+
 ## Página de Serviços
 
 `servicos.qmd`, `es/servicios.qmd` e `en/services.qmd` em três caminhos:

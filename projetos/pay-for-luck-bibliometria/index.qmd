@@ -1,0 +1,86 @@
+---
+title: "Pay for luck: executivos são remunerados pela sorte?"
+subtitle: "Revisão sistemática e análise bibliométrica de 243 artigos sobre remuneração executiva e governança corporativa."
+description: "Revisão sistemática e análise bibliométrica de 243 artigos sobre pay for luck, remuneração executiva e governança corporativa: o que o campo já investigou e onde estão as lacunas."
+image: img/capa.png
+image-alt: "Capa do projeto Pay for luck: executivos são remunerados pela sorte?, com a rede de co-ocorrência das palavras-chave dos 243 artigos"
+categories: [Pesquisa acadêmica, Bibliometria, R, Governança corporativa]
+# Frente de serviço, para o filtro de Projetos.
+frente: [pesquisas]
+traducao: payforluck
+# Tocar numa figura abre em tela cheia (no celular elas ficam pequenas).
+lightbox: true
+---
+
+```{=html}
+<style>
+/* Rede interativa (rede/index.html) embutida na página. */
+.rede-embutida { margin: 1.5rem 0 0.5rem; border-radius: 10px; overflow: hidden; background: #1a1a2e; }
+.rede-embutida iframe { display: block; width: 100%; height: 680px; border: 0; }
+@media (max-width: 600px) { .rede-embutida iframe { height: 680px; } }
+.rede-tela-cheia { font-size: 0.95rem; margin-bottom: 2rem; }
+</style>
+```
+
+## A pergunta
+
+Quando o preço do minério sobe e o lucro da mineradora sobe junto, o presidente da empresa fez alguma coisa para merecer o bônus maior? A teoria diz que não deveria ganhar por isso: o contrato ideal filtra o que o gestor não controla e paga só pelo mérito. A realidade costuma ser outra. Em 2001, Bertrand e Mullainathan mostraram que executivos americanos são sim remunerados pela sorte, e que empresas com governança melhor reduzem esse efeito. O fenômeno ganhou nome: *pay for luck*.
+
+Antes de investigar isso no Brasil, eu precisava saber o que já tinha sido investigado no mundo. Foi para isso que fiz esta revisão.
+
+## O que a base mostrou
+
+243 artigos publicados entre 1993 e 2026, em 124 periódicos, com 581 autores e 7.823 referências citadas. Média de 58 citações por artigo, que é alta, e 34,57% de coautoria internacional.
+
+![Produção científica anual sobre pay for luck, remuneração executiva e governança corporativa, de 1993 a 2026.](img/fig2_producao_anual.png){fig-alt="Gráfico de linha da produção anual de artigos, de 1993 a 2026. Até 2007 ficam abaixo de 5 por ano; a partir de 2008 sobem, com pico de 21 artigos em 2023."}
+
+A produção cresce desde 1993, mas vira a chave em 2007 e 2008. Não é coincidência: é a crise financeira, o escândalo dos bônus e, logo depois, o Dodd-Frank Act. O campo responde a pressão pública, não só a curiosidade acadêmica.
+
+![Periódicos com mais artigos na base.](img/fig3_periodicos.png){fig-alt="Gráfico dos periódicos com mais artigos: Journal of Corporate Finance com 10, Journal of Financial Economics com 9, Pacific-Basin Finance Journal com 8, seguidos de outros periódicos de finanças e contabilidade com 5 a 7."}
+
+A literatura mora em finanças corporativas, não em gestão de pessoas. Isso define o método: modelo econométrico com dados em painel e obsessão com endogeneidade.
+
+## O achado que mudou a minha leitura
+
+![Mapa temático: centralidade no eixo horizontal, densidade no eixo vertical.](img/fig4_mapa_tematico.png){fig-alt="Mapa temático em quatro quadrantes. Corporate governance, pay-performance sensitivity e ownership, e também executive compensation, pay e incentives, ficam no quadrante dos temas básicos, embaixo à direita. O quadrante dos temas-motor, em cima à direita, está praticamente vazio."}
+
+O mapa temático cruza o quanto um assunto conversa com os outros e o quanto ele já foi desenvolvido por dentro. Eu esperava encontrar os conceitos centrais do campo no quadrante dos temas-motor. Não é o que está lá. Governança corporativa, sensibilidade da remuneração ao desempenho e estrutura de propriedade aparecem no quadrante dos temas básicos, e o quadrante motor está praticamente vazio.
+
+Em português claro: é um campo largo e raso. Todo mundo usa os mesmos conceitos e quase ninguém os esgotou metodologicamente. Para quem procura onde contribuir, isso é boa notícia, porque o espaço está no meio do campo e não na beirada.
+
+## As três lacunas
+
+**Geográfica:** a produção se concentra nos Estados Unidos e na Ásia desenvolvida. O Brasil está praticamente ausente, apesar de reunir as condições ideais para o teste, com forte exposição a commodities, câmbio volátil, concentração acionária alta e segmentos de listagem com exigências de governança diferentes.
+
+**De identificação:** poucos estudos fora dos Estados Unidos usam instrumentos exógenos, como preço de commodity e câmbio, para separar a sorte da competência. A maioria se contenta com correlação entre remuneração e desempenho.
+
+**De moderação:** quando a governança é testada como moderadora, quase sempre é por indicador de conselho. Estrutura de propriedade e segmento de listagem, que são justamente onde mercados emergentes se diferenciam, ficam de fora.
+
+## Explore a rede
+
+Explore a rede de co-ocorrência das palavras-chave dos 243 artigos. Arraste os nós, use os filtros e clique num termo para destacar as conexões dele.
+
+```{=html}
+<div class="rede-embutida">
+<iframe src="rede/" title="Rede interativa de co-ocorrência das palavras-chave dos 243 artigos" loading="lazy"></iframe>
+</div>
+```
+
+[[Abrir em tela cheia](rede/){target="_blank"}]{.rede-tela-cheia}
+
+## Como foi feito
+
+Busca na Web of Science Core Collection em novembro de 2026, no campo Topic, sem restrição temporal, com a string organizada em três blocos conceituais combinados por AND: *pay for luck* e desempenho relativo, remuneração executiva, e governança corporativa. Triagem pelo protocolo PRISMA 2020. Análise no R, com o pacote bibliometrix e a interface biblioshiny, de Aria e Cuccurullo, seguindo as diretrizes de Donthu e colegas.
+
+![Fluxo de seleção dos documentos, conforme o PRISMA 2020.](img/fig1_prisma.png){fig-alt="Fluxograma PRISMA: 243 registros identificados na Web of Science Core Collection, nenhuma duplicata, 243 triados por título e resumo, nenhum excluído, 243 incluídos na análise bibliométrica e 49, os 20% mais citados, selecionados para avaliação crítica."}
+
+O relatório reprodutível, com o código que gera cada número e cada figura, está publicado no RPubs: [rpubs.com/fefonsek/payforluck-bibliometria](https://rpubs.com/fefonsek/payforluck-bibliometria).
+
+## Para baixar
+
+- [Artigo completo em PDF](arquivos/artigo-pay-for-luck-bibliometria-v2.pdf){download="artigo-pay-for-luck-bibliometria-v2.pdf"}, versão 2, dezembro de 2026, 11 páginas.
+- [Plano de trabalho do projeto de pesquisa](arquivos/plano-de-trabalho-mpa-ifmg-2027.pdf){download="plano-de-trabalho-mpa-ifmg-2027.pdf"}, janeiro a junho de 2027.
+
+## Em andamento
+
+Esta é a versão 2 de um trabalho que continua. A próxima etapa é a leitura integral dos 49 artigos mais citados da base e a construção da base de dados das companhias abertas brasileiras. O projeto é desenvolvido no Mestrado Profissional em Administração do IFMG, Campus Formiga, sob orientação do Prof. Washington Santos da Silva, DSc.
