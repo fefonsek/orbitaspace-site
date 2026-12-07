@@ -17,7 +17,7 @@ O fenômeno ganhou nome em inglês: *pay for luck*. E é o tema do meu projeto n
 
 ## Antes de testar, ler
 
-Quero saber se isso acontece nas companhias abertas brasileiras. Mas antes de montar qualquer modelo, eu precisava saber o que já tinha sido investigado no mundo. Então fiz uma revisão sistemática com análise bibliométrica: busquei na Web of Science tudo o que cruzava *pay for luck*, remuneração executiva e governança corporativa, e cheguei a 243 artigos, publicados entre 1993 e 2026.
+Quero saber se isso acontece nas companhias abertas brasileiras. Mas antes de montar qualquer modelo, eu preciso saber o que já foi investigado no mundo. Por isso fiz uma revisão sistemática com análise bibliométrica: busquei na Web of Science tudo o que cruzava *pay for luck*, remuneração executiva e governança corporativa, e cheguei a 243 artigos, publicados entre 1993 e 2026.
 
 Alguns números ajudam a ter a dimensão. São 124 periódicos e 581 autores. Cada artigo tem, em média, 58 citações, o que é muito para a área. E a produção dá um salto em 2007 e 2008, com a crise financeira, o escândalo dos bônus e, logo depois, a nova regulação americana. O campo cresce quando a sociedade cobra, não só quando a academia se interessa.
 

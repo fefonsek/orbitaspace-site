@@ -26,9 +26,9 @@ lightbox: true
 
 When the price of ore goes up and the mining company's profit goes up with it, did the CEO do anything to deserve a bigger bonus? Theory says they should not be paid for that: the ideal contract filters out what the executive does not control and pays only for merit. Reality tends to be different. In 2001, Bertrand and Mullainathan showed that American executives are indeed paid for luck, and that firms with better governance reduce the effect. The phenomenon got a name: *pay for luck*.
 
-Before studying this in Brazil, I needed to know what had already been studied around the world. That is why I did this review.
+Before studying this in Brazil, I need to know what has already been studied around the world. That is what this review is for.
 
-## What the dataset showed
+## What the data shows
 
 243 articles published between 1993 and 2026, in 124 journals, with 581 authors and 7,823 cited references. An average of 58 citations per article, which is high, and 34.57% international co-authorship.
 

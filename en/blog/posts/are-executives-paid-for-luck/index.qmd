@@ -17,7 +17,7 @@ The phenomenon got a name: *pay for luck*. It is the topic of my master's projec
 
 ## Read before you test
 
-I want to know whether this happens in Brazilian listed companies. But before building any model, I needed to know what had already been studied around the world. So I did a systematic review with bibliometric analysis: I searched the Web of Science for everything that crossed *pay for luck*, executive compensation and *corporate governance*, and ended up with 243 articles, published between 1993 and 2026.
+I want to know whether this happens in Brazilian listed companies. But before building any model, I need to know what has already been studied around the world. So I did a systematic review with bibliometric analysis: I searched the Web of Science for everything that crossed *pay for luck*, executive compensation and *corporate governance*, and ended up with 243 articles, published between 1993 and 2026.
 
 A few numbers give a sense of scale. There are 124 journals and 581 authors. Each article has, on average, 58 citations, which is a lot for the area. And output jumps in 2007 and 2008, with the financial crisis, the bonus scandal and, soon after, new American regulation. The field grows when society demands it, not only when academia is curious.
 

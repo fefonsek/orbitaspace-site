@@ -17,7 +17,7 @@ El fenómeno recibió un nombre en inglés: *pay for luck*. Y es el tema de mi p
 
 ## Antes de probar, leer
 
-Quiero saber si esto ocurre en las empresas brasileñas que cotizan en bolsa. Pero antes de armar cualquier modelo, necesitaba saber qué ya se había investigado en el mundo. Así que hice una revisión sistemática con análisis bibliométrico: busqué en la Web of Science todo lo que cruzaba *pay for luck*, remuneración de ejecutivos y *corporate governance*, y llegué a 243 artículos, publicados entre 1993 y 2026.
+Quiero saber si esto ocurre en las empresas brasileñas que cotizan en bolsa. Pero antes de armar cualquier modelo, necesito saber qué ya se investigó en el mundo. Por eso hice una revisión sistemática con análisis bibliométrico: busqué en la Web of Science todo lo que cruzaba *pay for luck*, remuneración de ejecutivos y *corporate governance*, y llegué a 243 artículos, publicados entre 1993 y 2026.
 
 Algunos números dan la dimensión. Son 124 revistas y 581 autores. Cada artículo tiene, en promedio, 58 citas, que es mucho para el área. Y la producción da un salto en 2007 y 2008, con la crisis financiera, el escándalo de los bonos y, poco después, la nueva regulación estadounidense. El campo crece cuando la sociedad exige, no solo cuando la academia se interesa.
 

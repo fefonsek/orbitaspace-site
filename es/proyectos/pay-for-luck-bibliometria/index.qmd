@@ -26,9 +26,9 @@ lightbox: true
 
 Cuando sube el precio del mineral y la utilidad de la minera sube con él, ¿hizo algo el presidente de la empresa para merecer un bono mayor? La teoría dice que no debería ganar por eso: el contrato ideal filtra lo que el directivo no controla y paga solo por el mérito. La realidad suele ser otra. En 2001, Bertrand y Mullainathan mostraron que a los ejecutivos estadounidenses sí se les paga por la suerte, y que las empresas con mejor gobierno reducen ese efecto. El fenómeno recibió un nombre: *pay for luck*.
 
-Antes de investigarlo en Brasil, necesitaba saber qué ya se había investigado en el mundo. Para eso hice esta revisión.
+Antes de investigarlo en Brasil, necesito saber qué ya se investigó en el mundo. Para eso sirve esta revisión.
 
-## Lo que mostró la base
+## Lo que muestra la base
 
 243 artículos publicados entre 1993 y 2026, en 124 revistas, con 581 autores y 7.823 referencias citadas. Un promedio de 58 citas por artículo, que es alto, y 34,57% de coautoría internacional.
 

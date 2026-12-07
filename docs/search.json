@@ -347,7 +347,7 @@
     "href": "en/blog/posts/are-executives-paid-for-luck/#read-before-you-test",
     "title": "Are executives paid for luck?",
     "section": "Read before you test",
-    "text": "Read before you test\nI want to know whether this happens in Brazilian listed companies. But before building any model, I needed to know what had already been studied around the world. So I did a systematic review with bibliometric analysis: I searched the Web of Science for everything that crossed pay for luck, executive compensation and corporate governance, and ended up with 243 articles, published between 1993 and 2026.\nA few numbers give a sense of scale. There are 124 journals and 581 authors. Each article has, on average, 58 citations, which is a lot for the area. And output jumps in 2007 and 2008, with the financial crisis, the bonus scandal and, soon after, new American regulation. The field grows when society demands it, not only when academia is curious."
+    "text": "Read before you test\nI want to know whether this happens in Brazilian listed companies. But before building any model, I need to know what has already been studied around the world. So I did a systematic review with bibliometric analysis: I searched the Web of Science for everything that crossed pay for luck, executive compensation and corporate governance, and ended up with 243 articles, published between 1993 and 2026.\nA few numbers give a sense of scale. There are 124 journals and 581 authors. Each article has, on average, 58 citations, which is a lot for the area. And output jumps in 2007 and 2008, with the financial crisis, the bonus scandal and, soon after, new American regulation. The field grows when society demands it, not only when academia is curious."
   },
   {
     "objectID": "en/blog/posts/are-executives-paid-for-luck/index.html#what-i-did-not-expect",
@@ -543,21 +543,21 @@
     "href": "en/projects/pay-for-luck-bibliometrics/",
     "title": "Pay for luck: are executives paid for luck?",
     "section": "",
-    "text": "When the price of ore goes up and the mining company’s profit goes up with it, did the CEO do anything to deserve a bigger bonus? Theory says they should not be paid for that: the ideal contract filters out what the executive does not control and pays only for merit. Reality tends to be different. In 2001, Bertrand and Mullainathan showed that American executives are indeed paid for luck, and that firms with better governance reduce the effect. The phenomenon got a name: pay for luck.\nBefore studying this in Brazil, I needed to know what had already been studied around the world. That is why I did this review."
+    "text": "When the price of ore goes up and the mining company’s profit goes up with it, did the CEO do anything to deserve a bigger bonus? Theory says they should not be paid for that: the ideal contract filters out what the executive does not control and pays only for merit. Reality tends to be different. In 2001, Bertrand and Mullainathan showed that American executives are indeed paid for luck, and that firms with better governance reduce the effect. The phenomenon got a name: pay for luck.\nBefore studying this in Brazil, I need to know what has already been studied around the world. That is what this review is for."
   },
   {
     "objectID": "en/projects/pay-for-luck-bibliometrics/index.html#the-question",
     "href": "en/projects/pay-for-luck-bibliometrics/#the-question",
     "title": "Pay for luck: are executives paid for luck?",
     "section": "",
-    "text": "When the price of ore goes up and the mining company’s profit goes up with it, did the CEO do anything to deserve a bigger bonus? Theory says they should not be paid for that: the ideal contract filters out what the executive does not control and pays only for merit. Reality tends to be different. In 2001, Bertrand and Mullainathan showed that American executives are indeed paid for luck, and that firms with better governance reduce the effect. The phenomenon got a name: pay for luck.\nBefore studying this in Brazil, I needed to know what had already been studied around the world. That is why I did this review."
+    "text": "When the price of ore goes up and the mining company’s profit goes up with it, did the CEO do anything to deserve a bigger bonus? Theory says they should not be paid for that: the ideal contract filters out what the executive does not control and pays only for merit. Reality tends to be different. In 2001, Bertrand and Mullainathan showed that American executives are indeed paid for luck, and that firms with better governance reduce the effect. The phenomenon got a name: pay for luck.\nBefore studying this in Brazil, I need to know what has already been studied around the world. That is what this review is for."
   },
   {
-    "objectID": "en/projects/pay-for-luck-bibliometrics/index.html#what-the-dataset-showed",
-    "href": "en/projects/pay-for-luck-bibliometrics/#what-the-dataset-showed",
+    "objectID": "en/projects/pay-for-luck-bibliometrics/index.html#what-the-data-shows",
+    "href": "en/projects/pay-for-luck-bibliometrics/#what-the-data-shows",
     "title": "Pay for luck: are executives paid for luck?",
-    "section": "What the dataset showed",
-    "text": "What the dataset showed\n243 articles published between 1993 and 2026, in 124 journals, with 581 authors and 7,823 cited references. An average of 58 citations per article, which is high, and 34.57% international co-authorship.\n\n\n\nAnnual scientific production on pay for luck, executive compensation and corporate governance, 1993 to 2026.\n\n\nOutput has grown since 1993, but the turning point is 2007 and 2008. It is no coincidence: that is the financial crisis, the bonus scandal and, soon after, the Dodd-Frank Act. The field responds to public pressure, not only to academic curiosity.\n\n\n\nJournals with the most articles in the dataset.\n\n\nThe literature lives in corporate finance, not in people management. That shapes the method: econometric models with panel data and an obsession with endogeneity."
+    "section": "What the data shows",
+    "text": "What the data shows\n243 articles published between 1993 and 2026, in 124 journals, with 581 authors and 7,823 cited references. An average of 58 citations per article, which is high, and 34.57% international co-authorship.\n\n\n\nAnnual scientific production on pay for luck, executive compensation and corporate governance, 1993 to 2026.\n\n\nOutput has grown since 1993, but the turning point is 2007 and 2008. It is no coincidence: that is the financial crisis, the bonus scandal and, soon after, the Dodd-Frank Act. The field responds to public pressure, not only to academic curiosity.\n\n\n\nJournals with the most articles in the dataset.\n\n\nThe literature lives in corporate finance, not in people management. That shapes the method: econometric models with panel data and an obsession with endogeneity."
   },
   {
     "objectID": "en/projects/pay-for-luck-bibliometrics/index.html#the-finding-that-changed-how-i-read-the-field",
