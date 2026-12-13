@@ -530,6 +530,29 @@ e `en/projects/pay-for-luck-bibliometrics/` (chave `payforluck`), com o post
 - Cada versão nova do trabalho: troque o PDF e as figuras, atualize a tarja
   "Versão 2 · dezembro de 2026" da rede e da capa.
 
+## Painel de viabilidade de startup (Lumora Tecnologia)
+
+Projeto de painel em Power BI, com dados fictícios, em
+`projetos/viabilidade-startup/`, `es/proyectos/viabilidad-startup/` e
+`en/projects/startup-viability/` (chave `viabilidade`, frente `paineis`).
+
+- `img/`: os prints do painel (`00_capa` a `04_notas_conferencia`), em JPG
+  no tamanho original (1303x733) e em miniatura (`_mini.jpg`, 640x360), só
+  na pasta do PT. ES e EN apontam para ela, como no Radar. Os PNG originais
+  ficam no projeto do painel (`viabilidade-startup-powerbi/screenshots/`).
+- A capa (`00_capa.jpg`) é a imagem do card e de compartilhamento.
+- O painel interativo usa `{{< painel-pbi chave="painel-pbi-lumora" >}}`
+  com a imagem da página 3 antes do clique. O painel está em português; ES e
+  EN têm o aviso de idioma.
+- O modelo de referência é citado uma vez só, na ficha técnica de cada
+  língua: "a Etapa Financeira do Plano de Negócios v3.4, de Thiago Quilice".
+  A planilha não é disponibilizada, e o autor não é citado em mais nenhum
+  lugar do site. A empresa real
+  que originou o painel não é identificada.
+- Os termos financeiros (VPL, TMA, ponto de equilíbrio, pró-labore,
+  necessidade de caixa) seguem o glossário em
+  `_rascunhos/glossario_pt_es_en.md`.
+
 ## Página de Serviços
 
 `servicos.qmd`, `es/servicios.qmd` e `en/services.qmd` em três caminhos:
@@ -613,7 +636,8 @@ _rascunhos/                                  rascunhos de texto (fora do Git)
     (sem ele, vale `painel-pbi`). O painel de turnover do caso Motivação de
     desligamento usa `chave="painel-pbi-cestaria"`, nas três línguas da página
     do caso e na landing de People Analytics, sempre com a imagem antes do
-    clique.
+    clique. O Painel de viabilidade de startup usa `chave="painel-pbi-lumora"`,
+    também com a imagem antes do clique (o print da página 3).
   - O shortcode `{{< painel-pbi titulo="..." botao="..." >}}`
     (`assets/lua/painel_pbi.lua`) monta a seção: no computador, um iframe
     16:9 mais 60 px para a barra inferior do Power BI; no celular (até

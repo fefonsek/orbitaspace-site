@@ -12,6 +12,7 @@ listing:
     - "projects/turnover-exit-reasons/index.qmd"
     - "projects/mentoring-bakery/index.qmd"
     - "projects/pay-for-luck-bibliometrics/index.qmd"
+    - "projects/startup-viability/index.qmd"
   type: grid
   grid-columns: 2
   fields: [image, title, description, categories]

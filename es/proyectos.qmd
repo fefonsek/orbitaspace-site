@@ -12,6 +12,7 @@ listing:
     - "proyectos/motivos-de-salida/index.qmd"
     - "proyectos/mentoria-panaderia/index.qmd"
     - "proyectos/pay-for-luck-bibliometria/index.qmd"
+    - "proyectos/viabilidad-startup/index.qmd"
   type: grid
   grid-columns: 2
   fields: [image, title, description, categories]

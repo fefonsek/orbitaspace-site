@@ -1,0 +1,82 @@
+---
+title: "Tablero de viabilidad de startup"
+subtitle: "Un simulador en Power BI para responder la pregunta que todo emprendedor se hace: ¿vale la pena seguir y crecer tal como está?"
+description: "Simulador en Power BI que reproduce el análisis de viabilidad de un plan de negocios y recalcula al instante el VAN, la utilidad, el punto de equilibrio y la caja."
+image: ../../../projetos/viabilidade-startup/img/00_capa.jpg
+image-alt: "Portada del tablero de viabilidad de Lumora Tecnologia, con sus cuatro páginas: histórico, proyección, viabilidad y simulador, notas y verificación"
+categories: [Power BI, DAX, Python, Finanzas]
+# Frente de serviço, para o filtro de Projetos: paineis, pesquisas e/ou indicadores.
+frente: [paineis]
+traducao: viabilidade
+lightbox: true
+galeria-pasta: ../../../projetos/viabilidade-startup/img
+galeria:
+  - arquivo: 01_historico
+    legenda: "1. Histórico: ¿cómo llegó la empresa hasta aquí?"
+  - arquivo: 02_projecao
+    legenda: "2. Proyección: ¿qué esperar de 2027 a 2029 en el escenario probable?"
+  - arquivo: 03_viabilidade_simulador
+    legenda: "3. Viabilidad y simulador: ¿vale la pena? ¿Y si cambian los supuestos?"
+  - arquivo: 04_notas_conferencia
+    legenda: "4. Notas y verificación: ¿en qué confiar y con qué cuidado?"
+---
+
+::: aviso-dados
+**Sobre los datos.** Lumora Tecnologia y todas sus cifras son ficticias, creadas para demostración. El tablero original se desarrolló con los datos reales de una empresa que no se identifica.
+:::
+
+[Las capturas del tablero están en portugués, el idioma original del proyecto.]{.nota-idioma}
+
+## Qué es un análisis de viabilidad
+
+Toda empresa que piensa en invertir, contratar o crecer necesita saber si el negocio se paga y si crea valor. El análisis de viabilidad responde a eso. Reúne lo que ya ocurrió, las ventas y los costos esperados para los próximos años, los impuestos y el dinero que entra y sale mes a mes. Después lo resume todo en pocos indicadores: el valor actual neto (VAN), el punto de equilibrio y la necesidad de caja.
+
+El VAN parte de una idea simple: el dinero de hoy vale más que el dinero de mañana. Cada real que el negocio debe generar en el futuro se trae al valor de hoy, descontado por la tasa mínima atractiva de rendimiento (TMAR), que es el rendimiento que haría que valiera la pena dejar el dinero invertido en otro lugar. Si el VAN es positivo, el negocio rinde más que esa alternativa.
+
+## Por qué importa para una empresa
+
+En las empresas pequeñas y en las startups, las decisiones suelen tomarse a ojo: cuánto cobrar, cuánto pueden retirar los socios, si vale la pena contratar a alguien. Un análisis de viabilidad convierte esas preguntas en números que se pueden discutir. Muestra, por ejemplo, cuánto del resultado depende de que los socios no reciban una remuneración (en Brasil, el pró-labore), o cuánto pueden caer las ventas antes de que el negocio deje de crear valor.
+
+El problema es que el análisis tradicional suele quedarse en una hoja de cálculo estática, con tres escenarios fijos: el probable, el optimista y el pesimista. El emprendedor ve tres números, pero no puede poner a prueba sus propias dudas.
+
+## Lo que aporta el tablero
+
+El tablero parte del mismo modelo de plan de negocios que se usa en las incubadoras y reproduce exactamente sus resultados. La diferencia es que todo se vuelve interactivo. Cinco selectores (ventas, precio, costo, remuneración de los socios y TMAR) se pueden combinar libremente, y el VAN, la utilidad, el punto de equilibrio y la caja se recalculan al instante. Cada página se explica a sí misma: un botón de ayuda muestra cómo usar los selectores y cómo leer cada indicador, lo que hace que la herramienta también sea útil para quien no tiene formación en finanzas.
+
+En Lumora, por ejemplo, el tablero muestra que el negocio crea valor en los tres escenarios, con un VAN de R$ 88,9 mil en el escenario probable, y le permite al emprendedor ver al instante qué pasa si los socios empiezan a retirar una remuneración o si sube la tasa exigida.
+
+## Explora el tablero
+
+El tablero de abajo es interactivo: mueve los selectores de la página 3 y mira cómo cambian los indicadores. Los datos son ficticios.
+
+{{< painel-pbi chave="painel-pbi-lumora" titulo="Tablero interactivo de viabilidad de Lumora Tecnologia en Power BI" botao="Explorar el tablero interactivo" imagem="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador.jpg" imagem-mini="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador_mini.jpg" alt="Página Viabilidad y simulador: cinco selectores (ventas, precio, costo variable, remuneración mensual de los socios y TMAR), el VAN de R$ 88.957,73 a 3 años, la utilidad y el punto de equilibrio del Año 1, el margen de seguridad, la necesidad de caja, la caja acumulada mes a mes y la utilidad neta por año" >}}
+
+[Tablero en portugués.]{.nota-idioma .nota-painel}
+
+## Galería
+
+Haz clic en una pantalla para ampliarla.
+
+![](../../../projetos/viabilidade-startup/img/00_capa.jpg){.capa-projeto group="telas" description="Portada" fig-alt="Portada del tablero de viabilidad de Lumora Tecnologia"}
+
+{{< galeria >}}
+
+## Cómo se construyó
+
+El historial de registros se clasifica por naturaleza, línea de producto y grupo de costos, alimenta el modelo de plan de negocios y se convierte en una base de seis tablas. En Power BI, un modelo con medidas DAX y parámetros de simulación calcula los indicadores. Una página de verificación compara el tablero con la hoja de cálculo de referencia en nueve pruebas, y una auditoría automática comprueba, en cada versión, que todas las medidas, los textos y los enlaces estén correctos.
+
+## Ficha técnica
+
+- **Estructura del tablero:** portada; 1 Histórico (dic/2025 a dic/2026); 2 Proyección (2027 a 2029); 3 Viabilidad y simulador; 4 Notas y verificación. Botón de ayuda en cada página.
+- **Cifras con los selectores en su valor por defecto:** ingresos del histórico R$ 122.650,00; VAN a 3 años de R$ 88.957,73 con una TMAR de 15%; con ventas 20% mayores R$ 132.299,60; con ventas 20% menores R$ 45.615,86; utilidad del Año 1 R$ 26.880,20; punto de equilibrio del Año 1 R$ 91.071,25.
+- **Validación:** reproduce centavo por centavo la hoja de cálculo de referencia, la Etapa Financeira do Plano de Negócios v3.4, de Thiago Quilice, en 9 pruebas, con auditoría automática en cada versión.
+- **Herramientas:** Power BI (modelo de datos, DAX, parámetros what-if, indicadores y botones), Python para generar y verificar los datos, Excel para el modelo de referencia.
+- **Origen:** producto técnico-tecnológico de la asignatura Avaliação Financeira de Projetos (Evaluación Financiera de Proyectos), del Mestrado Profissional em Administração (maestría profesional en Administración) del IFMG, Campus Formiga.
+
+::: cta-final
+## ¿Quieres este análisis con los números de tu empresa?
+
+El mismo tablero funciona con el historial y los supuestos de tu negocio. Cuéntame cómo están las cuentas hoy y te digo qué se puede armar.
+
+[Escríbeme](../../contacto.qmd){.btn .btn-primary}
+:::

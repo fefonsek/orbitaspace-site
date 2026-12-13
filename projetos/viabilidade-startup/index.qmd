@@ -1,0 +1,78 @@
+---
+title: "Painel de viabilidade de startup"
+subtitle: "Um simulador em Power BI para responder à pergunta que todo empreendedor faz: vale a pena continuar e crescer do jeito que está?"
+description: "Simulador em Power BI que reproduz a análise de viabilidade de um plano de negócios e recalcula na hora o VPL, o lucro, o ponto de equilíbrio e o caixa."
+image: img/00_capa.jpg
+image-alt: "Capa do Painel de viabilidade da Lumora Tecnologia, com as quatro páginas: histórico, projeção, viabilidade e simulador, notas e conferência"
+categories: [Power BI, DAX, Python, Finanças]
+# Frente de serviço, para o filtro de Projetos: paineis, pesquisas e/ou indicadores.
+frente: [paineis]
+traducao: viabilidade
+lightbox: true
+galeria-pasta: img
+galeria:
+  - arquivo: 01_historico
+    legenda: "1. Histórico: como a empresa chegou até aqui?"
+  - arquivo: 02_projecao
+    legenda: "2. Projeção: o que esperar de 2027 a 2029 no cenário provável?"
+  - arquivo: 03_viabilidade_simulador
+    legenda: "3. Viabilidade e simulador: vale a pena? E se as premissas mudarem?"
+  - arquivo: 04_notas_conferencia
+    legenda: "4. Notas e conferência: em que confiar e com que cuidado?"
+---
+
+::: aviso-dados
+**Sobre os dados.** A Lumora Tecnologia e todos os seus números são fictícios, criados para demonstração. O painel original foi desenvolvido com os dados reais de uma empresa que não é identificada.
+:::
+
+## O que é uma análise de viabilidade
+
+Toda empresa que pensa em investir, contratar ou crescer precisa saber se o negócio se paga e se cria valor. A análise de viabilidade responde a isso. Ela junta o que já aconteceu, as vendas e os custos esperados para os próximos anos, os impostos e o dinheiro que entra e sai mês a mês. Depois resume tudo em poucos indicadores: o valor presente líquido (VPL), o ponto de equilíbrio e a necessidade de caixa.
+
+O VPL parte de uma ideia simples: dinheiro de hoje vale mais que dinheiro de amanhã. Cada real que o negócio deve gerar no futuro é trazido para o valor de hoje, descontado pela taxa mínima de atratividade (TMA), que é o rendimento que faria valer a pena deixar o dinheiro aplicado em outro lugar. Se o VPL é positivo, o negócio rende mais do que essa alternativa.
+
+## Por que isso importa para uma empresa
+
+Em empresas pequenas e em startups, as decisões costumam ser tomadas no feeling: quanto cobrar, quanto os sócios podem retirar, se vale contratar alguém. Uma análise de viabilidade transforma essas perguntas em números que podem ser discutidos. Ela mostra, por exemplo, quanto do resultado depende de os sócios não receberem pró-labore, ou quanto as vendas podem cair antes de o negócio deixar de criar valor.
+
+O problema é que a análise tradicional costuma ficar numa planilha estática, com três cenários fixos: o provável, o otimista e o pessimista. O empreendedor vê três números, mas não consegue testar as próprias dúvidas.
+
+## O que o painel acrescenta
+
+O painel parte do mesmo modelo de plano de negócios usado em incubadoras e reproduz exatamente os seus resultados. A diferença é que tudo vira interativo. Cinco seletores (vendas, preço, custo, pró-labore e TMA) podem ser combinados livremente, e o VPL, o lucro, o ponto de equilíbrio e o caixa são recalculados na hora. Cada página explica a si mesma: um botão de ajuda mostra como usar os seletores e como ler cada indicador, o que torna a ferramenta útil também para quem não tem formação em finanças.
+
+Na Lumora, por exemplo, o painel mostra que o negócio cria valor nos três cenários, com VPL de R$ 88,9 mil no cenário provável, e deixa o empreendedor ver na hora o que acontece se os sócios passarem a retirar um pró-labore ou se a taxa exigida subir.
+
+## Explore o painel
+
+O painel abaixo é interativo: mexa nos seletores da página 3 e veja os indicadores mudarem. Os dados são fictícios.
+
+{{< painel-pbi chave="painel-pbi-lumora" titulo="Painel interativo de viabilidade da Lumora Tecnologia no Power BI" botao="Explorar o painel interativo" imagem="img/03_viabilidade_simulador.jpg" imagem-mini="img/03_viabilidade_simulador_mini.jpg" alt="Página Viabilidade e simulador: cinco seletores (vendas, preço, custo variável, pró-labore mensal e TMA), o VPL de R$ 88.957,73 em 3 anos, o lucro e o ponto de equilíbrio do Ano 1, a margem de segurança, a necessidade de caixa, o caixa acumulado mês a mês e o lucro líquido por ano" >}}
+
+## Galeria
+
+Clique numa tela para ampliar.
+
+![](img/00_capa.jpg){.capa-projeto group="telas" description="Capa" fig-alt="Capa do Painel de viabilidade da Lumora Tecnologia"}
+
+{{< galeria >}}
+
+## Como foi construído
+
+O histórico de lançamentos é classificado por natureza, linha de produto e grupo de custo, alimenta o modelo de plano de negócios e vira uma base com seis tabelas. No Power BI, um modelo com medidas em DAX e parâmetros de simulação calcula os indicadores. Uma página de conferência compara o painel com a planilha de referência em nove testes, e uma auditoria automática confere, a cada versão, se todas as medidas, textos e links estão corretos.
+
+## Ficha técnica
+
+- **Estrutura do painel:** capa; 1 Histórico (dez/2025 a dez/2026); 2 Projeção (2027 a 2029); 3 Viabilidade e simulador; 4 Notas e conferência. Botão de ajuda em cada página.
+- **Números com os seletores no padrão:** receita do histórico R$ 122.650,00; VPL em 3 anos de R$ 88.957,73 a TMA de 15%; com vendas 20% maiores R$ 132.299,60; com vendas 20% menores R$ 45.615,86; lucro do Ano 1 R$ 26.880,20; ponto de equilíbrio do Ano 1 R$ 91.071,25.
+- **Validação:** reproduz centavo por centavo a planilha de referência, a Etapa Financeira do Plano de Negócios v3.4, de Thiago Quilice, em 9 testes, com auditoria automática a cada versão.
+- **Ferramentas:** Power BI (modelo de dados, DAX, parâmetros what-if, indicadores e botões), Python para gerar e conferir os dados, Excel para o modelo de referência.
+- **Origem:** produto técnico-tecnológico da disciplina Avaliação Financeira de Projetos, do Mestrado Profissional em Administração do IFMG Campus Formiga.
+
+::: cta-final
+## Quer essa análise com os números da sua empresa?
+
+O mesmo painel funciona com o histórico e as premissas do seu negócio. Me conte como estão as contas hoje e eu digo o que dá para montar.
+
+[Fale comigo](../../contato.qmd){.btn .btn-primary}
+:::

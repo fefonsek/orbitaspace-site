@@ -17,6 +17,8 @@ project:
     # A foto original fica só na pasta de origem; o site usa os recortes.
     - "!assets/img/felipe-original.jpeg"
     - projetos/radar-absenteismo/img/
+    # Painel de viabilidade de startup: prints do painel (ES e EN usam os mesmos).
+    - projetos/viabilidade-startup/img/
     # Caso TCC: capa gerada pela página e dados fictícios para download.
     - projetos/caso-tcc-rotatividade/img/
     - es/proyectos/tesis-rotacion/img/
@@ -131,3 +133,6 @@ painel-pbi: "https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3
 # Link "Publicar na Web" do painel de turnover da Cestária (caso Motivação de
 # desligamento), usado com {{< painel-pbi chave="painel-pbi-cestaria" >}}.
 painel-pbi-cestaria: "https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9"
+# Link "Publicar na Web" do Painel de viabilidade de startup (Lumora
+# Tecnologia), usado com {{< painel-pbi chave="painel-pbi-lumora" >}}.
+painel-pbi-lumora: "https://app.powerbi.com/view?r=eyJrIjoiMGQyZmY1YTEtMTliMy00YjhjLTkxNzgtMmQ1ODcyZmVmYTNiIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9"

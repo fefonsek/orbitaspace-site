@@ -1,0 +1,82 @@
+---
+title: "Startup viability dashboard"
+subtitle: "A Power BI simulator that answers the question every founder asks: is it worth carrying on and growing the way things are?"
+description: "A Power BI simulator that reproduces the viability analysis of a business plan and instantly recalculates NPV, profit, break-even point and cash."
+image: ../../../projetos/viabilidade-startup/img/00_capa.jpg
+image-alt: "Cover of the Lumora Tecnologia viability dashboard, with its four pages: history, projection, viability and simulator, notes and checks"
+categories: [Power BI, DAX, Python, Finance]
+# Frente de serviço, para o filtro de Projetos: paineis, pesquisas e/ou indicadores.
+frente: [paineis]
+traducao: viabilidade
+lightbox: true
+galeria-pasta: ../../../projetos/viabilidade-startup/img
+galeria:
+  - arquivo: 01_historico
+    legenda: "1. History: how did the company get here?"
+  - arquivo: 02_projecao
+    legenda: "2. Projection: what to expect from 2027 to 2029 in the most likely scenario?"
+  - arquivo: 03_viabilidade_simulador
+    legenda: "3. Viability and simulator: is it worth it? And what if the assumptions change?"
+  - arquivo: 04_notas_conferencia
+    legenda: "4. Notes and checks: what to trust, and with what caution?"
+---
+
+::: aviso-dados
+**About the data.** Lumora Tecnologia and all of its figures are fictional, created for demonstration. The original dashboard was built with the real data of a company that is not identified.
+:::
+
+[The dashboard screenshots are in Portuguese, the project's original language.]{.nota-idioma}
+
+## What a viability analysis is
+
+Any company thinking about investing, hiring or growing needs to know whether the business pays for itself and creates value. A viability analysis answers that. It brings together what has already happened, the sales and costs expected for the coming years, taxes, and the money that comes in and goes out month by month. Then it sums everything up in a few indicators: net present value (NPV), the break-even point and the cash requirement.
+
+NPV starts from a simple idea: money today is worth more than money tomorrow. Every real the business is expected to generate in the future is brought back to today's value, discounted at the minimum acceptable rate of return (MARR), which is the return that would make it worth leaving the money invested somewhere else. If NPV is positive, the business earns more than that alternative.
+
+## Why this matters to a company
+
+In small companies and startups, decisions are often made on gut feeling: how much to charge, how much the owners can take out, whether it is worth hiring someone. A viability analysis turns those questions into numbers that can be discussed. It shows, for example, how much of the result depends on the owners not drawing a salary (in Brazil, pró-labore), or how far sales can fall before the business stops creating value.
+
+The problem is that the traditional analysis usually lives in a static spreadsheet, with three fixed scenarios: most likely, optimistic and pessimistic. The founder sees three numbers but cannot test their own doubts.
+
+## What the dashboard adds
+
+The dashboard starts from the same business plan model used in incubators and reproduces its results exactly. The difference is that everything becomes interactive. Five sliders (sales, price, cost, owners' salary and MARR) can be combined freely, and NPV, profit, the break-even point and cash are recalculated instantly. Each page explains itself: a help button shows how to use the sliders and how to read each indicator, which makes the tool useful for people with no background in finance as well.
+
+At Lumora, for example, the dashboard shows that the business creates value in all three scenarios, with an NPV of R$ 88.9 thousand in the most likely scenario, and lets the founder see right away what happens if the owners start drawing a salary or if the required rate goes up.
+
+## Explore the dashboard
+
+The dashboard below is interactive: move the sliders on page 3 and watch the indicators change. The data is fictional.
+
+{{< painel-pbi chave="painel-pbi-lumora" titulo="Interactive Lumora Tecnologia viability dashboard in Power BI" botao="Explore the interactive dashboard" imagem="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador.jpg" imagem-mini="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador_mini.jpg" alt="Viability and simulator page: five sliders (sales, price, variable cost, monthly owners' salary and MARR), the 3-year NPV of R$ 88,957.73, Year 1 profit and break-even point, the margin of safety, the cash requirement, month-by-month cumulative cash and net profit by year" >}}
+
+[Dashboard in Portuguese.]{.nota-idioma .nota-painel}
+
+## Gallery
+
+Click a screen to enlarge it.
+
+![](../../../projetos/viabilidade-startup/img/00_capa.jpg){.capa-projeto group="telas" description="Cover" fig-alt="Cover of the Lumora Tecnologia viability dashboard"}
+
+{{< galeria >}}
+
+## How it was built
+
+The history of entries is classified by type, product line and cost group, feeds the business plan model and becomes a dataset of six tables. In Power BI, a model with DAX measures and what-if parameters calculates the indicators. A checks page compares the dashboard with the reference spreadsheet in nine tests, and an automated audit confirms, with every version, that all measures, text and links are correct.
+
+## Project specs
+
+- **Dashboard structure:** cover; 1 History (Dec 2025 to Dec 2026); 2 Projection (2027 to 2029); 3 Viability and simulator; 4 Notes and checks. A help button on every page.
+- **Figures with the sliders at their defaults:** historical revenue R$ 122,650.00; 3-year NPV of R$ 88,957.73 at a 15% MARR; with sales 20% higher R$ 132,299.60; with sales 20% lower R$ 45,615.86; Year 1 profit R$ 26,880.20; Year 1 break-even point R$ 91,071.25.
+- **Validation:** reproduces the reference spreadsheet, the Etapa Financeira do Plano de Negócios v3.4, by Thiago Quilice, to the cent in 9 tests, with an automated audit on every version.
+- **Tools:** Power BI (data model, DAX, what-if parameters, indicators and buttons), Python to generate and check the data, Excel for the reference model.
+- **Origin:** applied technical product (produto técnico-tecnológico) for the Avaliação Financeira de Projetos (Financial Project Appraisal) course in the Professional Master's in Administration (Mestrado Profissional em Administração) at IFMG, Formiga Campus.
+
+::: cta-final
+## Want this analysis with your company's numbers?
+
+The same dashboard works with your business's history and assumptions. Tell me where your numbers stand today and I will tell you what can be built.
+
+[Get in touch](../../contact.qmd){.btn .btn-primary}
+:::
