@@ -283,9 +283,55 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <section id="explora-el-tablero" class="level2">
 <h2 data-anchor-id="explora-el-tablero">Explora el tablero</h2>
 <p>El informe de abajo se convirtió en un tablero interactivo: filtra por año, unidad y gerencia, cambia el recorte de las respuestas y sigue el cambio de líder de la L5 Ventas mes a mes. Tasas al mes, con el equivalente anual. Los datos son ficticios.</p>
-<div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" data-titulo="Tablero interactivo de rotación de Cestária en Power BI">
+<style>
+.painel-pbi-carregando {
+  position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%);
+  z-index: 2; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.55rem 1.1rem; border-radius: 999px;
+  background: rgba(26, 26, 46, 0.88); color: #f6f4f1;
+  font-size: 0.9rem; letter-spacing: 0.01em; white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.painel-pbi-carregando::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: #cacfee; animation: painel-pbi-pulso 1.4s ease-in-out infinite;
+}
+.painel-pbi-carregando.saindo { opacity: 0; }
+@keyframes painel-pbi-pulso { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .painel-pbi-carregando::before { animation: none; } }
+</style>
+<script>
+window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (iframe, caixa, texto) {
+  if (!iframe || !caixa || !texto || caixa.querySelector(".painel-pbi-carregando")) return;
+  var aviso = document.createElement("div");
+  aviso.className = "painel-pbi-carregando";
+  aviso.setAttribute("role", "status");
+  aviso.textContent = texto;
+  caixa.appendChild(aviso);
+  var tirar = function () {
+    aviso.classList.add("saindo");
+    setTimeout(function () { aviso.remove(); }, 450);
+  };
+  iframe.addEventListener("load", function () { setTimeout(tirar, 4000); }, { once: true });
+  setTimeout(tirar, 30000);
+};
+</script>
+<div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" data-titulo="Tablero interactivo de rotación de Cestária en Power BI" data-carregando="Cargando el tablero…">
 <a class="painel-pbi-capa" href="https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener"><img src="../../../assets/img/painel-turnover-visao-executiva.png?v=e5ebeb6a" srcset="../../../assets/img/painel-turnover-visao-executiva.png 640w, ../../../assets/img/painel-turnover-visao-executiva.png 1600w" sizes="(max-width: 600px) 100vw, 800px" alt="Vista ejecutiva del tablero de rotación de Cestária: dotación media, tasas de desvinculación y de salida voluntaria al mes, la tasa mes a mes de 2024 y 2025 y la composición de las salidas por tipo" width="1600" height="900" loading="lazy"><span class="btn btn-primary painel-pbi-abrir">Explorar el tablero interactivo</span></a>
-</div>
+</div><script>(function () {
+  var bloco = document.currentScript.previousElementSibling;
+  var src = bloco.getAttribute("data-src"), texto = bloco.getAttribute("data-carregando");
+  bloco.querySelector(".painel-pbi-capa").addEventListener("click", function () {
+    setTimeout(function () {
+      var molduras = document.querySelectorAll(".painel-pbi");
+      for (var i = 0; i < molduras.length; i++) {
+        var iframe = molduras[i].querySelector("iframe");
+        if (iframe && iframe.getAttribute("src") === src) window.orbitaPainelCarregando(iframe, molduras[i], texto);
+      }
+    }, 0);
+  });
+})();</script>
 <p><span class="nota-idioma nota-painel">Tablero en portugués.</span></p>
 </section>
 <section id="lo-que-muestran-los-datos" class="level2">

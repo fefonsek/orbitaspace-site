@@ -210,10 +210,47 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <section id="explore-o-painel" class="level2">
 <h2 data-anchor-id="explore-o-painel">Explore o painel</h2>
 <p>O painel abaixo é interativo: clique nos filtros e navegue pelas páginas. Os dados são fictícios.</p>
-<div class="painel-pbi so-computador">
+<style>
+.painel-pbi-carregando {
+  position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%);
+  z-index: 2; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.55rem 1.1rem; border-radius: 999px;
+  background: rgba(26, 26, 46, 0.88); color: #f6f4f1;
+  font-size: 0.9rem; letter-spacing: 0.01em; white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.painel-pbi-carregando::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: #cacfee; animation: painel-pbi-pulso 1.4s ease-in-out infinite;
+}
+.painel-pbi-carregando.saindo { opacity: 0; }
+@keyframes painel-pbi-pulso { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .painel-pbi-carregando::before { animation: none; } }
+</style>
+<script>
+window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (iframe, caixa, texto) {
+  if (!iframe || !caixa || !texto || caixa.querySelector(".painel-pbi-carregando")) return;
+  var aviso = document.createElement("div");
+  aviso.className = "painel-pbi-carregando";
+  aviso.setAttribute("role", "status");
+  aviso.textContent = texto;
+  caixa.appendChild(aviso);
+  var tirar = function () {
+    aviso.classList.add("saindo");
+    setTimeout(function () { aviso.remove(); }, 450);
+  };
+  iframe.addEventListener("load", function () { setTimeout(tirar, 4000); }, { once: true });
+  setTimeout(tirar, 30000);
+};
+</script>
+<div class="painel-pbi so-computador" data-carregando="Carregando o painel…">
 <iframe src="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" title="Painel interativo do Radar de Absenteísmo no Power BI" loading="lazy" allowfullscreen=""></iframe>
 </div>
-<p class="painel-pbi-botao so-celular"><a class="btn btn-primary" href="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener">Abrir o painel em tela cheia</a></p>
+<p class="painel-pbi-botao so-celular"><a class="btn btn-primary" href="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener">Abrir o painel em tela cheia</a></p><script>(function () {
+  var caixa = document.currentScript.previousElementSibling.previousElementSibling;
+  window.orbitaPainelCarregando(caixa.querySelector("iframe"), caixa, caixa.getAttribute("data-carregando"));
+})();</script>
 </section>
 <section id="o-problema" class="level2">
 <h2 data-anchor-id="o-problema">O problema</h2>
@@ -233,7 +270,7 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <section id="galeria" class="level2">
 <h2 data-anchor-id="galeria">Galeria</h2>
 <p>Clique numa tela para ampliar.</p>
-<p><a href="img/00_capa.jpg?v=70ba480a" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="telas"><img src="img/00_capa.jpg?v=70ba480a" class="capa-projeto img-fluid" alt="Capa do painel Radar de Absenteísmo"></a></p>
+<p><a href="img/00_capa.jpg?v=70ba480a" class="lightbox" data-gallery="telas" data-glightbox="description: .lightbox-desc-1;"><img src="img/00_capa.jpg?v=70ba480a" class="capa-projeto img-fluid" alt="Capa do painel Radar de Absenteísmo"></a></p>
 <div class="galeria">
 <figure class="figure"><a href="img/01_visao_executiva.jpg?v=c4a95dd4" class="lightbox" data-gallery="telas" data-description="1. Visão Executiva: como está o absenteísmo e onde agir primeiro?"><img src="img/01_visao_executiva_mini.jpg?v=f81fd44d" alt="1. Visão Executiva: como está o absenteísmo e onde agir primeiro?" loading="lazy" width="800" height="450" class="figure-img"></a><figcaption>1. Visão Executiva: como está o absenteísmo e onde agir primeiro?</figcaption></figure>
 <figure class="figure"><a href="img/02_evolucao_temporal.jpg?v=e4cdd679" class="lightbox" data-gallery="telas" data-description="2. Evolução Temporal: quando acontece e para onde vai?"><img src="img/02_evolucao_temporal_mini.jpg?v=a6f457ad" alt="2. Evolução Temporal: quando acontece e para onde vai?" loading="lazy" width="800" height="450" class="figure-img"></a><figcaption>2. Evolução Temporal: quando acontece e para onde vai?</figcaption></figure>

@@ -206,18 +206,110 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <h2 data-anchor-id="um-exemplo-quando-a-taxa-estável-esconde-uma-piora">Um exemplo: quando a taxa estável esconde uma piora</h2>
 <p>No Radar de Absenteísmo, um painel que construí com dados fictícios de uma operação logística, a taxa de absenteísmo ficou parada em 3,77% por dois anos. Parecia boa notícia.</p>
 <p>Separando as ausências curtas, que a liderança do dia a dia influencia, das longas, que dependem da saúde ocupacional, apareceu outra história: tirando um surto de doenças que tinha inflado o ano anterior, as ausências curtas subiram 8%. A piora estava justamente na parte que a gestão controla.</p>
-<div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" data-titulo="Painel interativo do Radar de Absenteísmo no Power BI">
+<style>
+.painel-pbi-carregando {
+  position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%);
+  z-index: 2; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.55rem 1.1rem; border-radius: 999px;
+  background: rgba(26, 26, 46, 0.88); color: #f6f4f1;
+  font-size: 0.9rem; letter-spacing: 0.01em; white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.painel-pbi-carregando::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: #cacfee; animation: painel-pbi-pulso 1.4s ease-in-out infinite;
+}
+.painel-pbi-carregando.saindo { opacity: 0; }
+@keyframes painel-pbi-pulso { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .painel-pbi-carregando::before { animation: none; } }
+</style>
+<script>
+window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (iframe, caixa, texto) {
+  if (!iframe || !caixa || !texto || caixa.querySelector(".painel-pbi-carregando")) return;
+  var aviso = document.createElement("div");
+  aviso.className = "painel-pbi-carregando";
+  aviso.setAttribute("role", "status");
+  aviso.textContent = texto;
+  caixa.appendChild(aviso);
+  var tirar = function () {
+    aviso.classList.add("saindo");
+    setTimeout(function () { aviso.remove(); }, 450);
+  };
+  iframe.addEventListener("load", function () { setTimeout(tirar, 4000); }, { once: true });
+  setTimeout(tirar, 30000);
+};
+</script>
+<div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" data-titulo="Painel interativo do Radar de Absenteísmo no Power BI" data-carregando="Carregando o painel…">
 <a class="painel-pbi-capa" href="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener"><img src="projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg?v=f81fd44d" srcset="projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg 640w, projetos/radar-absenteismo/img/01_visao_executiva.jpg 1600w" sizes="(max-width: 600px) 100vw, 800px" alt="Visão executiva do painel Radar de Absenteísmo, com a taxa mensal e a taxa de curta duração" width="1600" height="900" loading="lazy"><span class="btn btn-primary painel-pbi-abrir">Explorar o painel interativo</span></a>
-</div>
+</div><script>(function () {
+  var bloco = document.currentScript.previousElementSibling;
+  var src = bloco.getAttribute("data-src"), texto = bloco.getAttribute("data-carregando");
+  bloco.querySelector(".painel-pbi-capa").addEventListener("click", function () {
+    setTimeout(function () {
+      var molduras = document.querySelectorAll(".painel-pbi");
+      for (var i = 0; i < molduras.length; i++) {
+        var iframe = molduras[i].querySelector("iframe");
+        if (iframe && iframe.getAttribute("src") === src) window.orbitaPainelCarregando(iframe, molduras[i], texto);
+      }
+    }, 0);
+  });
+})();</script>
 <p><a href="./projetos/radar-absenteismo/">Ver o caso completo</a></p>
 </section>
 <section id="outro-exemplo-quando-o-motivo-declarado-esconde-o-motivo-real" class="level2 landing-secao">
 <h2 data-anchor-id="outro-exemplo-quando-o-motivo-declarado-esconde-o-motivo-real">Outro exemplo: quando o motivo declarado esconde o motivo real</h2>
 <p>Na Cestária Supermercados, uma rede fictícia com cerca de 1.800 pessoas, a rotatividade ficou estável por dois anos, e “salário e benefícios” era o motivo de saída mais citado. Cruzando a entrevista de desligamento com a nota que cada pessoa deu ao gestor, o retrato mudou: entre quem deu nota 1 ou 2, liderança e gestor foi o motivo principal em 45% das respostas, contra 21% de salário.</p>
 <p>Os mesmos dados mostraram onde agir primeiro: duas gerências perdendo gente nos primeiros 90 dias e uma gerência que passou a perder mais pessoas depois da troca de gestor.</p>
-<div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" data-titulo="Painel interativo de turnover da Cestária no Power BI">
+<style>
+.painel-pbi-carregando {
+  position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%);
+  z-index: 2; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.55rem 1.1rem; border-radius: 999px;
+  background: rgba(26, 26, 46, 0.88); color: #f6f4f1;
+  font-size: 0.9rem; letter-spacing: 0.01em; white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.painel-pbi-carregando::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: #cacfee; animation: painel-pbi-pulso 1.4s ease-in-out infinite;
+}
+.painel-pbi-carregando.saindo { opacity: 0; }
+@keyframes painel-pbi-pulso { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .painel-pbi-carregando::before { animation: none; } }
+</style>
+<script>
+window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (iframe, caixa, texto) {
+  if (!iframe || !caixa || !texto || caixa.querySelector(".painel-pbi-carregando")) return;
+  var aviso = document.createElement("div");
+  aviso.className = "painel-pbi-carregando";
+  aviso.setAttribute("role", "status");
+  aviso.textContent = texto;
+  caixa.appendChild(aviso);
+  var tirar = function () {
+    aviso.classList.add("saindo");
+    setTimeout(function () { aviso.remove(); }, 450);
+  };
+  iframe.addEventListener("load", function () { setTimeout(tirar, 4000); }, { once: true });
+  setTimeout(tirar, 30000);
+};
+</script>
+<div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" data-titulo="Painel interativo de turnover da Cestária no Power BI" data-carregando="Carregando o painel…">
 <a class="painel-pbi-capa" href="https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener"><img src="assets/img/painel-turnover-visao-executiva.png?v=e5ebeb6a" srcset="assets/img/painel-turnover-visao-executiva.png 640w, assets/img/painel-turnover-visao-executiva.png 1600w" sizes="(max-width: 600px) 100vw, 800px" alt="Visão executiva do painel de turnover da Cestária: headcount médio, taxas de desligamento e de saída voluntária ao mês, a taxa mês a mês de 2024 e 2025 e a composição das saídas por tipo" width="1600" height="900" loading="lazy"><span class="btn btn-primary painel-pbi-abrir">Explorar o painel interativo</span></a>
-</div>
+</div><script>(function () {
+  var bloco = document.currentScript.previousElementSibling;
+  var src = bloco.getAttribute("data-src"), texto = bloco.getAttribute("data-carregando");
+  bloco.querySelector(".painel-pbi-capa").addEventListener("click", function () {
+    setTimeout(function () {
+      var molduras = document.querySelectorAll(".painel-pbi");
+      for (var i = 0; i < molduras.length; i++) {
+        var iframe = molduras[i].querySelector("iframe");
+        if (iframe && iframe.getAttribute("src") === src) window.orbitaPainelCarregando(iframe, molduras[i], texto);
+      }
+    }, 0);
+  });
+})();</script>
 <p><a href="./projetos/motivacao-desligamento/">Ver o caso completo</a></p>
 <p><a href="https://wa.me/5537984129390?text=Ol%C3%A1%2C%20Felipe%21%20Vim%20pela%20p%C3%A1gina%20de%20People%20Analytics%20e%20quero%20conversar%20sobre%20um%20painel%20de%20RH." class="btn btn-primary cta-whatsapp-rh">Conversar no WhatsApp</a></p>
 </section>

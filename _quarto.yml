@@ -135,4 +135,6 @@ painel-pbi: "https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3
 painel-pbi-cestaria: "https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9"
 # Link "Publicar na Web" do Painel de viabilidade de startup (Lumora
 # Tecnologia), usado com {{< painel-pbi chave="painel-pbi-lumora" >}}.
-painel-pbi-lumora: "https://app.powerbi.com/view?r=eyJrIjoiMGQyZmY1YTEtMTliMy00YjhjLTkxNzgtMmQ1ODcyZmVmYTNiIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9"
+# pageName=71b905270baa51c6a470 abre direto na página "Viabilidade e
+# simulador" (veja o README).
+painel-pbi-lumora: "https://app.powerbi.com/view?r=eyJrIjoiMGQyZmY1YTEtMTliMy00YjhjLTkxNzgtMmQ1ODcyZmVmYTNiIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9&pageName=71b905270baa51c6a470"

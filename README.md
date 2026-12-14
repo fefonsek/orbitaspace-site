@@ -544,6 +544,14 @@ Projeto de painel em Power BI, com dados fictícios, em
 - O painel interativo usa `{{< painel-pbi chave="painel-pbi-lumora" >}}`
   com a imagem da página 3 antes do clique. O painel está em português; ES e
   EN têm o aviso de idioma.
+- O link da chave `painel-pbi-lumora` termina em
+  `&pageName=71b905270baa51c6a470`: esse identificador é a página
+  "Viabilidade e simulador" do relatório, e faz o painel abrir direto nela, e
+  não no Histórico. Se a página for recriada no Power BI Desktop (apagada e
+  feita de novo, ou copiada), o identificador muda: abra o relatório
+  publicado nessa página, copie o novo `pageName` da barra de endereço e
+  troque no `_quarto.yml`. O `&` sai como `&amp;` no HTML, pelo
+  `assets/lua/painel_pbi.lua`.
 - O modelo de referência é citado uma vez só, na ficha técnica de cada
   língua: "a Etapa Financeira do Plano de Negócios v3.4, de Thiago Quilice".
   A planilha não é disponibilizada, e o autor não é citado em mais nenhum
@@ -638,6 +646,16 @@ _rascunhos/                                  rascunhos de texto (fora do Git)
     do caso e na landing de People Analytics, sempre com a imagem antes do
     clique. O Painel de viabilidade de startup usa `chave="painel-pbi-lumora"`,
     também com a imagem antes do clique (o print da página 3).
+  - Aviso de carregamento: o Power BI leva de 5 a 10 s para aparecer, e a
+    caixa fica branca nesse tempo. O shortcode mostra "Carregando o
+    painel..." (ES "Cargando el tablero...", EN "Loading the dashboard...")
+    no meio da caixa, logo depois do clique (ou desde o início, no painel
+    direto do Radar), e tira o aviso 4 s depois do evento `load` do iframe.
+    A página não tem como saber quando o Power BI termina de pintar, porque
+    o iframe é de outro domínio; os 4 s vêm da medição (load em cerca de
+    5 s, painel pintado em 9 a 10 s). Sem `load`, o aviso sai em 30 s. O
+    estilo e o script do aviso ficam no próprio shortcode, e não em
+    `orbita.scss` ou `idiomas.html`, para que só as páginas com painel mudem.
   - O shortcode `{{< painel-pbi titulo="..." botao="..." >}}`
     (`assets/lua/painel_pbi.lua`) monta a seção: no computador, um iframe
     16:9 mais 60 px para a barra inferior do Power BI; no celular (até

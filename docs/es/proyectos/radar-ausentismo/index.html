@@ -212,10 +212,47 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <section id="explora-el-tablero" class="level2">
 <h2 data-anchor-id="explora-el-tablero">Explora el tablero</h2>
 <p>El tablero de abajo es interactivo: haz clic en los filtros y navega por las páginas. Los datos son ficticios.</p>
-<div class="painel-pbi so-computador">
+<style>
+.painel-pbi-carregando {
+  position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%);
+  z-index: 2; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.55rem 1.1rem; border-radius: 999px;
+  background: rgba(26, 26, 46, 0.88); color: #f6f4f1;
+  font-size: 0.9rem; letter-spacing: 0.01em; white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.painel-pbi-carregando::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: #cacfee; animation: painel-pbi-pulso 1.4s ease-in-out infinite;
+}
+.painel-pbi-carregando.saindo { opacity: 0; }
+@keyframes painel-pbi-pulso { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .painel-pbi-carregando::before { animation: none; } }
+</style>
+<script>
+window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (iframe, caixa, texto) {
+  if (!iframe || !caixa || !texto || caixa.querySelector(".painel-pbi-carregando")) return;
+  var aviso = document.createElement("div");
+  aviso.className = "painel-pbi-carregando";
+  aviso.setAttribute("role", "status");
+  aviso.textContent = texto;
+  caixa.appendChild(aviso);
+  var tirar = function () {
+    aviso.classList.add("saindo");
+    setTimeout(function () { aviso.remove(); }, 450);
+  };
+  iframe.addEventListener("load", function () { setTimeout(tirar, 4000); }, { once: true });
+  setTimeout(tirar, 30000);
+};
+</script>
+<div class="painel-pbi so-computador" data-carregando="Cargando el tablero…">
 <iframe src="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" title="Tablero interactivo del Radar de Ausentismo en Power BI" loading="lazy" allowfullscreen=""></iframe>
 </div>
-<p class="painel-pbi-botao so-celular"><a class="btn btn-primary" href="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener">Abrir el tablero en pantalla completa</a></p>
+<p class="painel-pbi-botao so-celular"><a class="btn btn-primary" href="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener">Abrir el tablero en pantalla completa</a></p><script>(function () {
+  var caixa = document.currentScript.previousElementSibling.previousElementSibling;
+  window.orbitaPainelCarregando(caixa.querySelector("iframe"), caixa, caixa.getAttribute("data-carregando"));
+})();</script>
 <p><span class="nota-idioma nota-painel">Tablero en portugués.</span></p>
 </section>
 <section id="el-problema" class="level2">
@@ -236,7 +273,7 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <section id="galería" class="level2">
 <h2 data-anchor-id="galería">Galería</h2>
 <p>Haz clic en una pantalla para ampliarla.</p>
-<p><a href="../../../projetos/radar-absenteismo/img/00_capa.jpg?v=70ba480a" class="lightbox" data-gallery="telas" data-glightbox="description: .lightbox-desc-1;"><img src="../../../projetos/radar-absenteismo/img/00_capa.jpg?v=70ba480a" class="capa-projeto img-fluid" alt="Portada del tablero Radar de Ausentismo"></a></p>
+<p><a href="../../../projetos/radar-absenteismo/img/00_capa.jpg?v=70ba480a" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="telas"><img src="../../../projetos/radar-absenteismo/img/00_capa.jpg?v=70ba480a" class="capa-projeto img-fluid" alt="Portada del tablero Radar de Ausentismo"></a></p>
 <div class="galeria">
 <figure class="figure"><a href="../../../projetos/radar-absenteismo/img/01_visao_executiva.jpg?v=c4a95dd4" class="lightbox" data-gallery="telas" data-description="1. Visión ejecutiva: ¿cómo está el ausentismo y dónde actuar primero?"><img src="../../../projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg?v=f81fd44d" alt="1. Visión ejecutiva: ¿cómo está el ausentismo y dónde actuar primero?" loading="lazy" width="800" height="450" class="figure-img"></a><figcaption>1. Visión ejecutiva: ¿cómo está el ausentismo y dónde actuar primero?</figcaption></figure>
 <figure class="figure"><a href="../../../projetos/radar-absenteismo/img/02_evolucao_temporal.jpg?v=e4cdd679" class="lightbox" data-gallery="telas" data-description="2. Evolución en el tiempo: ¿cuándo ocurre y hacia dónde va?"><img src="../../../projetos/radar-absenteismo/img/02_evolucao_temporal_mini.jpg?v=a6f457ad" alt="2. Evolución en el tiempo: ¿cuándo ocurre y hacia dónde va?" loading="lazy" width="800" height="450" class="figure-img"></a><figcaption>2. Evolución en el tiempo: ¿cuándo ocurre y hacia dónde va?</figcaption></figure>

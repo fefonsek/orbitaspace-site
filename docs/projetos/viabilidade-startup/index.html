@@ -222,14 +222,60 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <section id="explore-o-painel" class="level2">
 <h2 data-anchor-id="explore-o-painel">Explore o painel</h2>
 <p>O painel abaixo é interativo: mexa nos seletores da página 3 e veja os indicadores mudarem. Os dados são fictícios.</p>
-<div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiMGQyZmY1YTEtMTliMy00YjhjLTkxNzgtMmQ1ODcyZmVmYTNiIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" data-titulo="Painel interativo de viabilidade da Lumora Tecnologia no Power BI">
-<a class="painel-pbi-capa" href="https://app.powerbi.com/view?r=eyJrIjoiMGQyZmY1YTEtMTliMy00YjhjLTkxNzgtMmQ1ODcyZmVmYTNiIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener"><img src="img/03_viabilidade_simulador_mini.jpg?v=951edbf5" srcset="img/03_viabilidade_simulador_mini.jpg 640w, img/03_viabilidade_simulador.jpg 1600w" sizes="(max-width: 600px) 100vw, 800px" alt="Página Viabilidade e simulador: cinco seletores (vendas, preço, custo variável, pró-labore mensal e TMA), o VPL de R$ 88.957,73 em 3 anos, o lucro e o ponto de equilíbrio do Ano 1, a margem de segurança, a necessidade de caixa, o caixa acumulado mês a mês e o lucro líquido por ano" width="1600" height="900" loading="lazy"><span class="btn btn-primary painel-pbi-abrir">Explorar o painel interativo</span></a>
-</div>
+<style>
+.painel-pbi-carregando {
+  position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%);
+  z-index: 2; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.55rem 1.1rem; border-radius: 999px;
+  background: rgba(26, 26, 46, 0.88); color: #f6f4f1;
+  font-size: 0.9rem; letter-spacing: 0.01em; white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.painel-pbi-carregando::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: #cacfee; animation: painel-pbi-pulso 1.4s ease-in-out infinite;
+}
+.painel-pbi-carregando.saindo { opacity: 0; }
+@keyframes painel-pbi-pulso { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .painel-pbi-carregando::before { animation: none; } }
+</style>
+<script>
+window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (iframe, caixa, texto) {
+  if (!iframe || !caixa || !texto || caixa.querySelector(".painel-pbi-carregando")) return;
+  var aviso = document.createElement("div");
+  aviso.className = "painel-pbi-carregando";
+  aviso.setAttribute("role", "status");
+  aviso.textContent = texto;
+  caixa.appendChild(aviso);
+  var tirar = function () {
+    aviso.classList.add("saindo");
+    setTimeout(function () { aviso.remove(); }, 450);
+  };
+  iframe.addEventListener("load", function () { setTimeout(tirar, 4000); }, { once: true });
+  setTimeout(tirar, 30000);
+};
+</script>
+<div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiMGQyZmY1YTEtMTliMy00YjhjLTkxNzgtMmQ1ODcyZmVmYTNiIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9&amp;pageName=71b905270baa51c6a470" data-titulo="Painel interativo de viabilidade da Lumora Tecnologia no Power BI" data-carregando="Carregando o painel…">
+<a class="painel-pbi-capa" href="https://app.powerbi.com/view?r=eyJrIjoiMGQyZmY1YTEtMTliMy00YjhjLTkxNzgtMmQ1ODcyZmVmYTNiIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9&amp;pageName=71b905270baa51c6a470" target="_blank" rel="noopener"><img src="img/03_viabilidade_simulador_mini.jpg?v=951edbf5" srcset="img/03_viabilidade_simulador_mini.jpg 640w, img/03_viabilidade_simulador.jpg 1600w" sizes="(max-width: 600px) 100vw, 800px" alt="Página Viabilidade e simulador: cinco seletores (vendas, preço, custo variável, pró-labore mensal e TMA), o VPL de R$ 88.957,73 em 3 anos, o lucro e o ponto de equilíbrio do Ano 1, a margem de segurança, a necessidade de caixa, o caixa acumulado mês a mês e o lucro líquido por ano" width="1600" height="900" loading="lazy"><span class="btn btn-primary painel-pbi-abrir">Explorar o painel interativo</span></a>
+</div><script>(function () {
+  var bloco = document.currentScript.previousElementSibling;
+  var src = bloco.getAttribute("data-src"), texto = bloco.getAttribute("data-carregando");
+  bloco.querySelector(".painel-pbi-capa").addEventListener("click", function () {
+    setTimeout(function () {
+      var molduras = document.querySelectorAll(".painel-pbi");
+      for (var i = 0; i < molduras.length; i++) {
+        var iframe = molduras[i].querySelector("iframe");
+        if (iframe && iframe.getAttribute("src") === src) window.orbitaPainelCarregando(iframe, molduras[i], texto);
+      }
+    }, 0);
+  });
+})();</script>
 </section>
 <section id="galeria" class="level2">
 <h2 data-anchor-id="galeria">Galeria</h2>
 <p>Clique numa tela para ampliar.</p>
-<p><a href="img/00_capa.jpg?v=bf012cd5" class="lightbox" data-gallery="telas" data-glightbox="description: .lightbox-desc-1;"><img src="img/00_capa.jpg?v=bf012cd5" class="capa-projeto img-fluid" alt="Capa do Painel de viabilidade da Lumora Tecnologia"></a></p>
+<p><a href="img/00_capa.jpg?v=bf012cd5" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="telas"><img src="img/00_capa.jpg?v=bf012cd5" class="capa-projeto img-fluid" alt="Capa do Painel de viabilidade da Lumora Tecnologia"></a></p>
 <div class="galeria">
 <figure class="figure"><a href="img/01_historico.jpg?v=bb348fe5" class="lightbox" data-gallery="telas" data-description="1. Histórico: como a empresa chegou até aqui?"><img src="img/01_historico_mini.jpg?v=5940a096" alt="1. Histórico: como a empresa chegou até aqui?" loading="lazy" width="800" height="450" class="figure-img"></a><figcaption>1. Histórico: como a empresa chegou até aqui?</figcaption></figure>
 <figure class="figure"><a href="img/02_projecao.jpg?v=acf903e5" class="lightbox" data-gallery="telas" data-description="2. Projeção: o que esperar de 2027 a 2029 no cenário provável?"><img src="img/02_projecao_mini.jpg?v=89d8e723" alt="2. Projeção: o que esperar de 2027 a 2029 no cenário provável?" loading="lazy" width="800" height="450" class="figure-img"></a><figcaption>2. Projeção: o que esperar de 2027 a 2029 no cenário provável?</figcaption></figure>
