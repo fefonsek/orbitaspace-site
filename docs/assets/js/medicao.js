@@ -33,7 +33,8 @@
    com formulário, quando a pessoa abre o formulário, uma única requisição
    por página aberta, igual à da visita, com tipo "etapa".
 
-   Visitas do dono (P-0010): abrir qualquer página com ?eu=felipe marca
+   Visitas do dono (P-0010, P-0011): abrir qualquer página com ?eu=<código>
+   (o código está no LEIA.md do painel, no computador do dono) marca
    aquele navegador no localStorage (chave "orbita-interno", não é cookie e
    não guarda nada da pessoa). Daí em diante, a visita e a etapa daquele
    navegador saem com "interno": 1 e referencia "interno", e o painel conta à
@@ -56,7 +57,7 @@
   (function marcarInterno() {
     try {
       var q = new URLSearchParams(location.search), eu = q.get("eu"), aviso = "";
-      if (eu === "felipe") { localStorage.setItem("orbita-interno", "1"); aviso = "Este navegador agora conta como visita sua, fora da conta do painel."; }
+      if (eu === "os2pb67cirng") { localStorage.setItem("orbita-interno", "1"); aviso = "Este navegador agora conta como visita sua, fora da conta do painel."; }
       else if (eu === "sair") { localStorage.removeItem("orbita-interno"); aviso = "Este navegador voltou a contar como visita normal."; }
       if (eu !== null) {
         q.delete("eu");
