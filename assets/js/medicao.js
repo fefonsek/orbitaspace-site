@@ -33,6 +33,13 @@
    com formulário, quando a pessoa abre o formulário, uma única requisição
    por página aberta, igual à da visita, com tipo "etapa".
 
+   Visitas do dono (P-0010): abrir qualquer página com ?eu=felipe marca
+   aquele navegador no localStorage (chave "orbita-interno", não é cookie e
+   não guarda nada da pessoa). Daí em diante, a visita e a etapa daquele
+   navegador saem com "interno": 1 e referencia "interno", e o painel conta à
+   parte. ?eu=sair desfaz. O parâmetro sai da barra de endereço logo depois
+   de lido e um aviso curto confirma.
+
    Aviso adiado nas landings com formulário (página com
    [data-formulario-painel]): o aviso não aparece ao carregar. Aparece quando
    a pessoa rola mais de 200 px ou clica fora do botão de baixar e do
@@ -41,6 +48,37 @@
    cima do topo, sem empurrar a página. As outras páginas não mudam. */
 (function () {
   "use strict";
+
+  // ------------------------------------------------- visitas do dono
+  // Lido antes do contador. "referencia: interno" é o que o script dos
+  // formulários já grava (coluna Referência), sem precisar mudar o script.
+  var INTERNO = false;
+  (function marcarInterno() {
+    try {
+      var q = new URLSearchParams(location.search), eu = q.get("eu"), aviso = "";
+      if (eu === "felipe") { localStorage.setItem("orbita-interno", "1"); aviso = "Este navegador agora conta como visita sua, fora da conta do painel."; }
+      else if (eu === "sair") { localStorage.removeItem("orbita-interno"); aviso = "Este navegador voltou a contar como visita normal."; }
+      if (eu !== null) {
+        q.delete("eu");
+        var resto = q.toString();
+        history.replaceState(history.state, "", location.pathname + (resto ? "?" + resto : "") + location.hash);
+      }
+      INTERNO = localStorage.getItem("orbita-interno") === "1";
+      if (aviso) {
+        var mostrar = function () {
+          var d = document.createElement("div");
+          d.setAttribute("role", "status");
+          d.textContent = aviso;
+          d.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;max-width:90vw;" +
+            "padding:12px 18px;border-radius:12px;background:#0d0c22;color:#f6f4f1;border:1px solid #ff6fb5;" +
+            "font:500 14px/1.4 Montserrat,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)";
+          document.body.appendChild(d);
+          setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 5000);
+        };
+        if (document.body) mostrar(); else document.addEventListener("DOMContentLoaded", mostrar);
+      }
+    } catch (erro) {}
+  })();
 
   // ------------------------------------------------- contador de visitas
   // Antes de qualquer verificação de consentimento. Nada aqui pode impedir o
@@ -64,7 +102,8 @@
           pagina: location.pathname,
           origem: q.get("utm_source") || "",
           campanha: q.get("utm_campaign") || "",
-          referencia: referencia,
+          referencia: INTERNO ? "interno" : referencia,
+          interno: INTERNO ? 1 : 0,
           quando: new Date().toISOString()
         })
       }).catch(function () {});
@@ -96,7 +135,8 @@
           pagina: location.pathname,
           origem: q.get("utm_source") || "",
           campanha: q.get("utm_campaign") || "",
-          referencia: referencia,
+          referencia: INTERNO ? "interno" : referencia,
+          interno: INTERNO ? 1 : 0,
           quando: new Date().toISOString()
         })
       }).catch(function () {});
