@@ -336,7 +336,7 @@ Saline Astral é um espaço de autoconhecimento que une psicologia junguiana, es
       consentimento: form.elements.consentimento.checked,
       lista_espera: form.elements.lista_espera.checked,
       site: form.elements.site.value,
-      origem: location.origin + location.pathname,
+      origem: location.origin + location.pathname + location.search,
       agente: navigator.userAgent
     };
     botao.disabled = true;
