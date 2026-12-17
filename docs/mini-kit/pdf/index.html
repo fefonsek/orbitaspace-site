@@ -321,9 +321,9 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <p class="minikit-erro" id="minikit-erro-email" hidden="">Escreva um e-mail válido, como nome@exemplo.com.</p>
 </div>
 <div class="minikit-campo">
-<label for="minikit-whatsapp">WhatsApp <span class="minikit-dica">(com DDD)</span></label>
-<input id="minikit-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(37) 99999-0000" required="" aria-describedby="minikit-erro-whatsapp">
-<p class="minikit-erro" id="minikit-erro-whatsapp" hidden="">Escreva o WhatsApp com DDD, como (37) 99999-0000.</p>
+<label for="minikit-whatsapp">WhatsApp <span class="minikit-dica" id="minikit-dica-whatsapp">(opcional, com DDD)</span></label>
+<input id="minikit-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(37) 99999-0000" aria-describedby="minikit-erro-whatsapp">
+<p class="minikit-erro" id="minikit-erro-whatsapp" hidden="">Se quiser deixar o WhatsApp, escreva com DDD, como (37) 99999-0000. Ou deixe em branco.</p>
 </div>
 <div class="minikit-campo">
 <label for="minikit-negocio">Qual é o seu negócio? <span class="minikit-dica">(opcional)</span></label>
@@ -334,8 +334,9 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <input id="minikit-site" name="site" type="text" tabindex="-1" autocomplete="off">
 </div>
 <div class="minikit-caixa-bloco">
-<label class="minikit-caixa"><input id="minikit-consentimento" name="consentimento" type="checkbox" required="" aria-describedby="minikit-erro-consentimento"> <span>Aceito receber conteúdos e a abertura da pré-venda do Kit de Indicadores pelo WhatsApp e por e-mail, e li a <a href="../../privacidade/">Política de Privacidade</a>.</span></label>
-<p class="minikit-erro" id="minikit-erro-consentimento" hidden="">Para baixar, marque esta caixa.</p>
+<label class="minikit-caixa"><input id="minikit-consentimento-email" name="consentimento_email" type="checkbox"> <span id="minikit-texto-email">Quero receber por e-mail conteúdos sobre indicadores, o convite da aula ao vivo e os avisos das vendas do Kit de Indicadores com IA.</span></label>
+<label class="minikit-caixa"><input id="minikit-consentimento-whatsapp" name="consentimento_whatsapp" type="checkbox" aria-controls="minikit-whatsapp"> <span id="minikit-texto-whatsapp">Quero receber pelo WhatsApp, no número que deixei acima, o convite da aula ao vivo e os avisos das vendas do Kit de Indicadores com IA.</span></label>
+<p class="minikit-privacidade">Você pode sair quando quiser. Como eu cuido dos seus dados: <a href="../../privacidade/#formulário-do-mini-kit-de-indicadores">Política de Privacidade</a>.</p>
 </div>
 <button type="submit" class="btn btn-primary minikit-botao" id="minikit-enviar">Enviar e receber o PDF</button>
 </form>
@@ -381,6 +382,15 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
   var sucesso = document.getElementById("minikit-sucesso");
   var botao = document.getElementById("minikit-enviar");
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // Duas caixas de consentimento, nenhuma obrigatória para baixar. Com a
+  // caixa do WhatsApp marcada, o WhatsApp passa a ser obrigatório.
+  var caixaWhats = form.elements.consentimento_whatsapp;
+  var erroWhats = document.getElementById("minikit-erro-whatsapp");
+  var dicaWhats = document.getElementById("minikit-dica-whatsapp");
+  var ERRO_WHATS_OPCIONAL = erroWhats.textContent;
+  var ERRO_WHATS_OBRIGATORIO = "Para receber pelo WhatsApp, deixe o número com DDD, como (37) 99999-0000. Ou desmarque a caixa do WhatsApp.";
+  // Mude a versão sempre que mudar o texto de uma das caixas (fica gravada na planilha).
+  var CONSENTIMENTO_VERSAO = "mini-kit-2026-12-16b";
 
   // WhatsApp com DDD: só os números, 10 ou 11 dígitos (com 12 ou 13
   // começando com 55, o 55 sai). Devolve "(37) 99999-0000" ou null.
@@ -392,6 +402,31 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
     return "(" + d.slice(0, 2) + ") " + d.slice(2, meio) + "-" + d.slice(meio);
   }
 
+  // Vazio vale (a não ser com a caixa do WhatsApp marcada); preenchido, precisa ter DDD.
+  function whatsappOk(valor) {
+    if (caixaWhats.checked) return whatsapp(valor) !== null;
+    return valor.trim() === "" || whatsapp(valor) !== null;
+  }
+
+  function atualizarWhatsapp() {
+    var obrigatorio = caixaWhats.checked;
+    dicaWhats.textContent = obrigatorio ? "(com DDD)" : "(opcional, com DDD)";
+    erroWhats.textContent = obrigatorio ? ERRO_WHATS_OBRIGATORIO : ERRO_WHATS_OPCIONAL;
+    if (obrigatorio) form.elements.whatsapp.setAttribute("aria-required", "true");
+    else form.elements.whatsapp.removeAttribute("aria-required");
+    if (!erroWhats.hidden && whatsappOk(form.elements.whatsapp.value)) marcar(form.elements.whatsapp, "minikit-erro-whatsapp", true);
+  }
+  caixaWhats.addEventListener("change", atualizarWhatsapp);
+
+  // UTMs da visita, para a planilha e o Brevo saberem de onde a pessoa veio.
+  function utms() {
+    var p = new URLSearchParams(location.search), u = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      u[k] = (p.get(k) || "").slice(0, 100);
+    });
+    return u;
+  }
+
   function marcar(campo, erro, ok) {
     document.getElementById(erro).hidden = ok;
     if (ok) campo.removeAttribute("aria-invalid"); else campo.setAttribute("aria-invalid", "true");
@@ -400,12 +435,11 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 
   function conferir() {
     var e = form.elements;
-    var campos = [e.nome, e.email, e.whatsapp, e.consentimento];
+    var campos = [e.nome, e.email, e.whatsapp];
     var ok = [
       marcar(e.nome, "minikit-erro-nome", e.nome.value.trim() !== ""),
       marcar(e.email, "minikit-erro-email", EMAIL.test(e.email.value.trim())),
-      marcar(e.whatsapp, "minikit-erro-whatsapp", whatsapp(e.whatsapp.value) !== null),
-      marcar(e.consentimento, "minikit-erro-consentimento", e.consentimento.checked)
+      marcar(e.whatsapp, "minikit-erro-whatsapp", whatsappOk(e.whatsapp.value))
     ];
     var primeiro = campos[ok.indexOf(false)];
     if (primeiro) primeiro.focus();
@@ -430,9 +464,16 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
       landing: "mini-kit-pdf",
       nome: e.nome.value.trim(),
       email: e.email.value.trim(),
-      whatsapp: whatsapp(e.whatsapp.value),
+      whatsapp: whatsapp(e.whatsapp.value) || "",
       negocio: e.negocio.value.trim(),
-      consentimento: e.consentimento.checked,
+      // "consentimento" continua no envio e significa o aceite do e-mail.
+      consentimento: e.consentimento_email.checked,
+      consentimento_email: e.consentimento_email.checked,
+      consentimento_whatsapp: e.consentimento_whatsapp.checked,
+      texto_consentimento_email: e.consentimento_email.checked ? document.getElementById("minikit-texto-email").textContent.trim() : "",
+      texto_consentimento_whatsapp: e.consentimento_whatsapp.checked ? document.getElementById("minikit-texto-whatsapp").textContent.trim() : "",
+      consentimento_versao: CONSENTIMENTO_VERSAO,
+      utm: utms(),
       site: e.site.value,
       origem: location.origin + location.pathname,
       agente: navigator.userAgent
