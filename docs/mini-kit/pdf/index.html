@@ -349,9 +349,24 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 <li><a href="../arquivos/planilha_padrao_indicadores.xlsx" data-medicao="download" download="">Planilha em branco (.xlsx)</a></li>
 <li><a href="../arquivos/planilha_padrao_indicadores_exemplo.xlsx" data-medicao="download" download="">Planilha com exemplo (.xlsx)</a></li>
 </ul>
+<!-- Convite para o curso depois do download (T-08/T-46). A frase em negrito só
+     aparece para quem marcou a caixa do e-mail: quem não marcou não entra na lista. -->
+<div class="minikit-sucesso-kit">
+<p><strong id="minikit-frase-lista">Você está na lista de interessados do Kit de Indicadores com IA.</strong> As vendas abrem em 1º de janeiro de 2027. Quem comprar até 10 de janeiro, às 23h59, entra na turma fundadora e paga R$ 297; depois, R$ 397.</p>
 </div>
 </div>
 </div>
+</div>
+</section>
+</div>
+<!-- Seção do curso (T-08/T-46), alvo do CTA da última página do PDF (#kit-indicadores).
+     Promessa: COP-Kit-de-Indicadores A3, aprovada pelo dono em 17/12/2026. -->
+<div id="kit-indicadores" class="minikit-secao minikit-kit">
+<section id="depois-do-mini-kit-kit-de-indicadores-com-ia" class="level2">
+<h2 data-anchor-id="depois-do-mini-kit-kit-de-indicadores-com-ia">Depois do mini-kit: Kit de Indicadores com IA</h2>
+<p>O mini-kit ajuda a descobrir quais indicadores a sua empresa precisa olhar. O Kit de Indicadores com IA é o curso que vem depois: ensina a escolher os indicadores da sua empresa, entender o que cada um está dizendo e manter o acompanhamento vivo o ano inteiro.</p>
+<p><span class="minikit-kit-datas">Vendas abertas em 1º de janeiro de 2027. Quem comprar até 10 de janeiro, às 23h59, entra na turma fundadora e paga R$ 297; depois, R$ 397. Aula ao vivo em 7 de janeiro para quem está na lista de interessados.</span></p>
+<p><a href="#baixar" class="btn minikit-botao minikit-abrir" data-medicao="cta-kit" data-abre-formulario="" aria-controls="minikit-painel" aria-expanded="false">Quero entrar na lista de interessados</a></p>
 </section>
 </div>
 <section id="sobre-mim" class="level2 minikit-secao">
@@ -460,6 +475,9 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
     // Campo escondido preenchido: é um robô. Nada é enviado.
     if (form.elements.site.value !== "") { mostrarDownload(); return; }
     var e = form.elements;
+    // Sem a caixa do e-mail, a pessoa não entra na lista: some a frase "Você está na lista".
+    var fraseLista = document.getElementById("minikit-frase-lista");
+    if (fraseLista) fraseLista.hidden = !e.consentimento_email.checked;
     var dados = {
       landing: "mini-kit-pdf",
       nome: e.nome.value.trim(),

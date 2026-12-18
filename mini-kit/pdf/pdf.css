@@ -242,3 +242,7 @@ body.pagina-minikit-pdf main.content li { max-width: 40rem; }
 /* Duas caixas de consentimento, uma embaixo da outra */
 .minikit-caixa-bloco .minikit-caixa { margin-bottom: .5rem; }
 .minikit-privacidade { font-size: .875em; margin: .25rem 0 1rem; }
+/* Seção do curso e convite depois do download (T-08/T-46) */
+.minikit-kit { border-left: 3px solid currentColor; padding-left: 1rem; }
+.minikit-kit-datas { display: block; margin: .5rem 0 1rem; }
+.minikit-sucesso-kit { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(0, 0, 0, .12); }
