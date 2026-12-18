@@ -172,6 +172,8 @@ body.pagina-ebook main.content p { max-width: 40rem; }
 .ebook-erro { color: #ffffff; font-weight: 500; font-size: 16px; margin: 0.4rem 0 0; }
 .ebook-erro::before { content: "✦ "; color: #cacfee; }
 .ebook-form .btn.ebook-botao { width: 100%; margin-top: 0.75rem; }
+.ebook-privacidade { font-size: 15px; color: #cacfee; margin: 0 0 1.25rem; line-height: 1.6; }
+.ebook-privacidade a { color: #ffffff; }
 .ebook-aviso { font-size: 15px; color: #cacfee; margin: 1rem 0 0; line-height: 1.6; }
 
 /* Campo escondido contra robôs: fora da tela para as pessoas, mas presente

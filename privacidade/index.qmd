@@ -12,7 +12,7 @@ image: ../assets/img/compartilhamento-site.jpg
 # fora do texto da política.
 ---
 
-**Última atualização:** 3 de dezembro de 2026
+**Última atualização:** 18 de dezembro de 2026
 
 Esta política explica como Felipe Fonseca coleta, usa e protege os dados pessoais de quem entra em contato pelos formulários, redes sociais e canais de atendimento ligados a este site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).
 
@@ -57,22 +57,23 @@ Informações sobre a sua empresa compartilhadas durante o diagnóstico são tra
 
 Mantemos os dados pelo tempo necessário para o atendimento e o relacionamento com você. Se não houver continuidade, eles são excluídos em até 12 meses após o último contato, ou antes, se você pedir.
 
-## Formulário do ebook da Saline Astral
+## E-book da Saline Astral {#ebook-saline-astral}
 
-Saline Astral é a marca de autoconhecimento de Felipe Fonseca, que também é o responsável pelos dados coletados por esse formulário. Quando você preenche o formulário para baixar o ebook gratuito da Saline Astral, coletamos:
+Saline Astral é a marca de autoconhecimento de Felipe Fonseca, que também é o responsável pelos dados descritos aqui. Você pode pedir o e-book gratuito "Como começar sua jornada de autoconhecimento" de duas formas: pelo formulário da página do e-book neste site ou pelo formulário que aparece nos anúncios da Saline Astral no TikTok.
 
-- nome;
-- e-mail;
-- número de WhatsApp, se você quiser informar;
-- se você pediu para entrar na lista de espera do curso.
+**Que dados guardamos.** No formulário do site guardamos o seu nome, o seu e-mail, o seu WhatsApp, se você quiser informar, e as caixas que você marcou. Junto com isso, registramos a data e a hora do envio, a página de origem e o navegador usado. No formulário do TikTok guardamos o seu nome, o seu e-mail e o seu telefone. O TikTok registra também a data do pedido e o anúncio de onde ele veio.
 
-Junto com esses dados, registramos a data e a hora do envio, a página de origem e o navegador usado.
+**Para que usamos no site.** Para entregar o e-book, que aparece na tela logo depois do envio. Fora isso, só usamos os seus dados para o que você marcou. Com a caixa do e-mail, enviamos por e-mail os textos e os avisos da Saline Astral, inclusive sobre o curso. Com a caixa do WhatsApp, enviamos os avisos do curso pelo WhatsApp. Com a caixa da lista de espera, avisamos quando o curso abrir. Sem nenhuma caixa marcada, você recebe só o e-book.
 
-Usamos esses dados para enviar conteúdos da Saline Astral, por e-mail ou WhatsApp, e, se você marcou essa opção, para avisar sobre o curso. O tratamento se baseia no seu consentimento, dado ao marcar a caixa do formulário.
+**Para que usamos no TikTok.** Para entregar o e-book e o desconto de 50% nos cursos da Saline Astral lançados em 2027, que o formulário promete. Os dois chegam pelo WhatsApp ou por e-mail, nos contatos que você deixou, e respondemos pelo mesmo canal se você escrever de volta. Depois do pedido, mandamos um único e-mail para perguntar se você quer receber também os textos da Saline Astral. Só quem confirma pelo botão desse e-mail entra na lista. Quem não confirma recebe apenas uma mensagem com o desconto na abertura de cada curso lançado em 2027. Quando o formulário de um anúncio tiver uma caixa de aceite, só quem marcar a caixa entra na lista.
 
-Os dados ficam numa planilha do Google, com acesso restrito ao responsável. Por isso, podem ser armazenados em servidores fora do Brasil, de acordo com as regras de proteção de dados do Google.
+**Base legal.** A entrega do e-book e do desconto, e o e-mail único de confirmação, se baseiam no seu pedido. Os e-mails e as mensagens que você escolhe receber, no site ou pelo botão de confirmação, se baseiam no seu consentimento, que você pode retirar a qualquer momento.
 
-Para pedir a exclusão dos seus dados ou revogar o consentimento, escreva para saline.astral@orbitaspace.com.br.
+**Onde os dados ficam.** Os pedidos feitos no TikTok passam primeiro pela plataforma do TikTok, que segue a política de privacidade dela. Os dados dos dois formulários são guardados numa planilha do Google, com acesso restrito ao responsável. Para enviar os e-mails da Saline Astral, inclusive o e-mail único de confirmação, usamos o Brevo, um serviço de envio de e-mails. Google, TikTok e Brevo podem armazenar os dados em servidores fora do Brasil, de acordo com as regras de cada um. Os contatos da Saline Astral ficam separados dos do mini-kit de indicadores e não são usados para outra finalidade.
+
+**Por quanto tempo.** Enquanto você estiver na lista. Se você sair da lista ou se não houver mais contato, os dados são excluídos em até 12 meses, ou antes, se você pedir. Os dados de quem pediu pelo TikTok ficam guardados até o fim de 2027, para honrar o desconto nos cursos lançados nesse ano, a não ser que você peça a exclusão antes.
+
+**Como sair da lista.** Todo e-mail da Saline Astral traz, no rodapé, um link para cancelar a inscrição. Pelo WhatsApp, basta responder pedindo para sair. Você também pode escrever para saline.astral@orbitaspace.com.br para sair da lista, pedir a exclusão dos seus dados ou retirar o consentimento.
 
 ## Formulário do mini-kit de indicadores
 
@@ -88,6 +89,8 @@ Junto com esses dados, registramos a data e a hora do envio, a página de origem
 Usamos esses dados para enviar conteúdos sobre indicadores e para avisar sobre a abertura da pré-venda do Kit de Indicadores, por WhatsApp e por e-mail. O tratamento se baseia no seu consentimento, dado ao marcar a caixa do formulário.
 
 Os dados ficam numa planilha do Google, com acesso restrito ao responsável. Por isso, podem ser armazenados em servidores fora do Brasil, de acordo com as regras de proteção de dados do Google.
+
+Quem marcou a caixa do e-mail entra também numa lista no Brevo, o serviço que envia os e-mails, que pode armazenar os dados em servidores fora do Brasil, de acordo com as regras dele.
 
 Para pedir a exclusão dos seus dados ou revogar o consentimento, escreva para felipe.fonseca@orbitaspace.com.br.
 
