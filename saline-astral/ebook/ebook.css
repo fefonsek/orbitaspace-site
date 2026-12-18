@@ -157,12 +157,14 @@ body.pagina-ebook main.content p { max-width: 40rem; }
 .ebook-campo input:focus { outline: none; border-color: #7a90c4; box-shadow: 0 0 0 3px rgba(122, 144, 196, 0.45); }
 .ebook-campo input[aria-invalid="true"] { border-color: #cacfee; box-shadow: 0 0 0 3px rgba(202, 207, 238, 0.6); }
 .ebook-caixa-bloco { margin-bottom: 1rem; }
-.ebook-caixa { display: flex; gap: 0.75rem; align-items: flex-start; cursor: pointer; line-height: 1.6; }
+/* Texto das caixas um passo abaixo do corpo (16 px contra 18), a pedido do
+   dono (18/12/2026); a caixa continua com 24 px e a linha inteira é clicável. */
+.ebook-caixa { display: flex; gap: 0.75rem; align-items: flex-start; cursor: pointer; font-size: 16px; line-height: 1.55; }
 .ebook-caixa input {
   flex-shrink: 0;
   width: 24px;
   height: 24px;
-  margin-top: 0.2rem;
+  margin-top: 0.05rem;
   accent-color: #7a90c4;
   cursor: pointer;
 }
