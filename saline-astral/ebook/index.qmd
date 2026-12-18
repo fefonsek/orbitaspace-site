@@ -88,9 +88,16 @@ tiktok_pixel_id: "DC8B81RC77UA0LSUTQ5G"
     });
     var desvio = botao.getBoundingClientRect().top - antes;
     if (desvio) window.scrollBy({ top: desvio, behavior: "instant" });
-    campo = primeiro(painel);
-    if (campo) {
-      var falta = campo.getBoundingClientRect().bottom + 16 - window.innerHeight;
+    // P-0020 (18/12/2026): a página sobe até o botão "Enviar" aparecer, para o
+    // formulário inteiro caber na tela, sem passar do começo do painel (o
+    // título e o botão tocado podem sair por cima). Sem o formulário (download
+    // direto), vale o primeiro botão do painel, como antes.
+    var enviar = document.getElementById("ebook-enviar");
+    var alvo = enviar && enviar.offsetParent ? enviar : primeiro(painel);
+    if (alvo) {
+      var falta = alvo.getBoundingClientRect().bottom + 16 - window.innerHeight;
+      var limite = painel.getBoundingClientRect().top - 8;
+      if (falta > limite) falta = limite;
       if (falta > 0) window.scrollBy({ top: falta, behavior: "smooth" });
     }
     var f = document.getElementById("ebook-form");
@@ -209,7 +216,7 @@ tiktok_pixel_id: "DC8B81RC77UA0LSUTQ5G"
 <input id="ebook-site" name="site" type="text" tabindex="-1" autocomplete="off">
 </div>
 <div class="ebook-caixa-bloco">
-<label class="ebook-caixa"><input id="ebook-consentimento" name="consentimento" type="checkbox" required aria-describedby="ebook-erro-consentimento"> <span>Aceito receber conteúdos da Saline Astral e li a <a href="/privacidade/">Política de Privacidade</a>.</span></label>
+<label class="ebook-caixa"><input id="ebook-consentimento" name="consentimento" type="checkbox" required aria-describedby="ebook-erro-consentimento"> <span>Aceito receber conteúdos da Saline Astral e li a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 <p class="ebook-erro" id="ebook-erro-consentimento" hidden>Para baixar, marque esta caixa.</p>
 </div>
 <div class="ebook-caixa-bloco">
