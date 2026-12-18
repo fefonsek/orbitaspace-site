@@ -1,0 +1,26 @@
+/* Página de "confirmado" da Saline Astral (saline-astral/confirmado/).
+   O visual de base vem da página da Saline (body.pagina-saline, em
+   assets/css/orbita.scss). Aqui ficam só as peças desta página, com os
+   mesmos tamanhos e cores da página do ebook. Celular primeiro. */
+/* A página é draft (fora do sitemap e da busca): esconde a faixa "Rascunho"
+   que o Quarto põe no topo, como no mini-kit. */
+#quarto-draft-alert { display: none !important; }
+body.pagina-confirmado main.content { font-size: 18px; line-height: 1.75; }
+body.pagina-confirmado main.content p { max-width: 40rem; }
+.confirmado { padding: 2.5rem 0 4rem; }
+.confirmado h1 { font-size: clamp(2rem, 4.4vw, 2.8rem); line-height: 1.2; margin: 0 0 1.5rem; max-width: 40rem; }
+.confirmado-fecho { font-weight: 500; color: #ffffff; margin-top: 1.75rem; }
+.btn.confirmado-botao {
+  background: #cacfee;
+  border: 1px solid #cacfee;
+  color: #1a1a2e;
+  font-weight: 500;
+  font-size: 18px;
+  min-height: 52px;
+  padding: 0.75rem 1.75rem;
+  margin-top: 0.5rem;
+  white-space: normal;
+}
+.btn.confirmado-botao:hover,
+.btn.confirmado-botao:focus-visible { background: #ffffff; border-color: #ffffff; color: #1a1a2e; }
+.confirmado-aviso { font-size: 15px; color: #cacfee; margin: 1rem 0 0; line-height: 1.6; }

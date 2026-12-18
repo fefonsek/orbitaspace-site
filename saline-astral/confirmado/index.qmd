@@ -1,0 +1,39 @@
+---
+pagetitle: "Confirmado · Saline Astral"
+# Página de "confirmado" da dupla confirmação da Saline Astral (P-0023), em
+# https://orbitaspace.com.br/saline-astral/confirmado/. É para onde o Brevo
+# leva quem clica em "Sim, quero continuar recebendo" no e-mail único aos
+# contatos do TikTok. Texto da Dani (P-0023, 18/12/2026).
+# draft: true com draft-mode: unlinked (em _quarto.yml): a página é gerada em
+# docs/ e abre pelo link, mas fica fora do sitemap, da busca e das listagens.
+# O filtro confirmado.lua acrescenta <meta name="robots" content="noindex, nofollow">.
+# Sem formulário e sem nada lido da URL: a contagem de visitas do site
+# (medicao.js) só conta a página aberta, sem gravar quem clicou.
+# Só em português, sem entrada no _traducoes.yml.
+draft: true
+image: ../../assets/img/compartilhamento-site.jpg
+title-block-banner: false
+body-classes: pagina-saline pagina-confirmado
+css: confirmado.css
+filters:
+  - confirmado.lua
+---
+
+::: {.confirmado}
+# Pronto. Você está na lista.
+
+A partir de agora, os textos da Saline Astral chegam no seu e-mail. São reflexões sobre sombra, padrões e os sinais que a gente costuma deixar passar.
+
+O seu desconto de 50% nos cursos da Saline Astral lançados em 2027 continua guardado. Quando um curso abrir, eu te aviso.
+
+Se um dia quiser parar, é só usar o link no rodapé de qualquer e-mail.
+
+[Decifre os sinais que vivem em você.]{.confirmado-fecho}
+
+<!-- Link com o endereço inteiro: no Windows, o Quarto reescrevia o caminho /saline-astral/... com barra invertida. -->
+```{=html}
+<p><a href="https://orbitaspace.com.br/saline-astral/ebook/como-comecar-sua-jornada-de-autoconhecimento.pdf?utm_source=email&amp;utm_medium=email&amp;utm_campaign=saline-lista-espera-202701&amp;utm_content=pagina-confirmado" class="btn confirmado-botao">Baixar o e-book</a></p>
+```
+
+[Este material é um convite à reflexão e não substitui acompanhamento psicológico.]{.confirmado-aviso}
+:::
