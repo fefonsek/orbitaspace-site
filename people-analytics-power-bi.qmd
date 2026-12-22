@@ -44,7 +44,7 @@ No Radar de Absenteísmo, um painel que construí com dados fictícios de uma op
 
 Separando as ausências curtas, que a liderança do dia a dia influencia, das longas, que dependem da saúde ocupacional, apareceu outra história: tirando um surto de doenças que tinha inflado o ano anterior, as ausências curtas subiram 8%. A piora estava justamente na parte que a gestão controla.
 
-{{< painel-pbi titulo="Painel interativo do Radar de Absenteísmo no Power BI" botao="Explorar o painel interativo" imagem="projetos/radar-absenteismo/img/01_visao_executiva.jpg" imagem-mini="projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg" alt="Visão executiva do painel Radar de Absenteísmo, com a taxa mensal e a taxa de curta duração" >}}
+{{< painel-pbi titulo="Painel interativo do Radar de Absenteísmo no Power BI" botao="Explorar o painel interativo" imagem="projetos/radar-absenteismo/img/01_visao_executiva.jpg" imagem-mini="projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg" alt="Visão executiva do painel Radar de Absenteísmo, com a taxa mensal e a taxa de curta duração" nota="Ao tocar, o painel do Power BI, da Microsoft, é carregado e pode gravar cookies." >}}
 
 [Ver o caso completo](projetos/radar-absenteismo/index.qmd)
 :::
@@ -56,7 +56,7 @@ Na Cestária Supermercados, uma rede fictícia com cerca de 1.800 pessoas, a rot
 
 Os mesmos dados mostraram onde agir primeiro: duas gerências perdendo gente nos primeiros 90 dias e uma gerência que passou a perder mais pessoas depois da troca de gestor.
 
-{{< painel-pbi chave="painel-pbi-cestaria" titulo="Painel interativo de turnover da Cestária no Power BI" botao="Explorar o painel interativo" imagem="assets/img/painel-turnover-visao-executiva.png" alt="Visão executiva do painel de turnover da Cestária: headcount médio, taxas de desligamento e de saída voluntária ao mês, a taxa mês a mês de 2024 e 2025 e a composição das saídas por tipo" >}}
+{{< painel-pbi chave="painel-pbi-cestaria" titulo="Painel interativo de turnover da Cestária no Power BI" botao="Explorar o painel interativo" imagem="assets/img/painel-turnover-visao-executiva.png" alt="Visão executiva do painel de turnover da Cestária: headcount médio, taxas de desligamento e de saída voluntária ao mês, a taxa mês a mês de 2024 e 2025 e a composição das saídas por tipo" nota="Ao tocar, o painel do Power BI, da Microsoft, é carregado e pode gravar cookies." >}}
 
 [Ver o caso completo](projetos/motivacao-desligamento/index.qmd)
 

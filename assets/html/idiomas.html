@@ -18,6 +18,10 @@
 // 6. Painel do Power BI que só carrega no clique ({{< painel-pbi imagem=... >}}):
 //    no computador, o clique troca a imagem pelo iframe; no celular (até
 //    600 px), o link abre o painel numa nova aba, como na página do Radar.
+// 7. Players do Spotify e do YouTube que só carregam no clique (.incorporado):
+//    antes do clique, nada desses sites carrega; o cartão é um link para a
+//    página do álbum ou do vídeo (funciona sem JavaScript). No clique, o
+//    iframe guardado no <template> entra no lugar do cartão.
 document.addEventListener("DOMContentLoaded", function () {
   // 4. Fecho
   var fecho = document.querySelector(".fecho-site");
@@ -36,6 +40,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // 7. Spotify e YouTube no clique
+  document.querySelectorAll(".incorporado").forEach(function (bloco) {
+    var capa = bloco.querySelector(".incorporado-capa");
+    var modelo = bloco.querySelector("template");
+    if (!capa || !modelo) return;
+    capa.addEventListener("click", function (evento) {
+      var original = modelo.content.querySelector("iframe");
+      if (!original) return;
+      evento.preventDefault();
+      var iframe = original.cloneNode(true);
+      iframe.removeAttribute("loading");
+      bloco.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
   // 6. Painel no clique
   document.querySelectorAll(".painel-pbi-clique").forEach(function (bloco) {
     var capa = bloco.querySelector(".painel-pbi-capa");

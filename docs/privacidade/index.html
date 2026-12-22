@@ -42,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-9a7dff649313491d3cb860140645fda8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f797ae9a360696f7c0978ebff4d1f687.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2c5584a33cf09b7d986a2ae2679374c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -180,7 +180,7 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 </header>
 
 
-<p><strong>Última atualização:</strong> 21 de dezembro de 2026</p>
+<p><strong>Última atualização:</strong> 22 de dezembro de 2026</p>
 <p>Esta política explica como Felipe Fonseca coleta, usa e protege os dados pessoais de quem entra em contato pelos formulários, redes sociais e canais de atendimento ligados a este site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
 <section id="quem-é-o-responsável-pelos-dados" class="level2">
 <h2 data-anchor-id="quem-é-o-responsável-pelos-dados">Quem é o responsável pelos dados</h2>
@@ -281,6 +281,7 @@ Contato para assuntos de privacidade: felipe.fonseca@orbitaspace.com.br</p>
 <p>A sua escolha fica guardada no seu navegador, e o aviso não volta a aparecer. Para mudar de ideia, use o link “Preferências de cookies” no rodapé de qualquer página. Se você recusar depois de ter aceitado, as ferramentas deixam de ser carregadas e os cookies delas são apagados. Você também pode apagar os cookies nas configurações do navegador.</p>
 <p>Cada ferramenta guarda esses dados pelo prazo definido nas próprias configurações e políticas. No Google Analytics, esse prazo está configurado em 14 meses.</p>
 <p>Além disso, o site conta, de forma agregada, quantas vezes cada página é aberta e de qual campanha veio a visita. Essa contagem não usa cookies e não registra nenhum dado que identifique a pessoa: só a página, a campanha, o site de onde a visita veio e a data e a hora. Ela acontece independentemente da sua escolha sobre cookies. Os registros ficam numa planilha do Google, com acesso restrito ao responsável; o envio passa pelos servidores do Google, que podem ficar fora do Brasil.</p>
+<p><strong>Conteúdo de outros sites.</strong> Algumas páginas trazem músicas do Spotify, vídeos do YouTube e painéis do Power BI, da Microsoft. Esse conteúdo só carrega quando você toca no botão de ouvir, de assistir ou de explorar o painel, qualquer que tenha sido a sua escolha no aviso de cookies. A partir daí, o Spotify, o YouTube ou a Microsoft recebe dados do seu navegador, como o endereço IP, e pode gravar cookies, de acordo com a própria política de privacidade. Os vídeos do YouTube usam o modo de privacidade avançada do próprio YouTube.</p>
 </section>
 <section id="seus-direitos" class="level2">
 <h2 data-anchor-id="seus-direitos">Seus direitos</h2>
@@ -325,6 +326,10 @@ Contato para assuntos de privacidade: felipe.fonseca@orbitaspace.com.br</p>
 // 6. Painel do Power BI que só carrega no clique ():
 //    no computador, o clique troca a imagem pelo iframe; no celular (até
 //    600 px), o link abre o painel numa nova aba, como na página do Radar.
+// 7. Players do Spotify e do YouTube que só carregam no clique (.incorporado):
+//    antes do clique, nada desses sites carrega; o cartão é um link para a
+//    página do álbum ou do vídeo (funciona sem JavaScript). No clique, o
+//    iframe guardado no <template> entra no lugar do cartão.
 document.addEventListener("DOMContentLoaded", function () {
   // 4. Fecho
   var fecho = document.querySelector(".fecho-site");
@@ -343,6 +348,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // 7. Spotify e YouTube no clique
+  document.querySelectorAll(".incorporado").forEach(function (bloco) {
+    var capa = bloco.querySelector(".incorporado-capa");
+    var modelo = bloco.querySelector("template");
+    if (!capa || !modelo) return;
+    capa.addEventListener("click", function (evento) {
+      var original = modelo.content.querySelector("iframe");
+      if (!original) return;
+      evento.preventDefault();
+      var iframe = original.cloneNode(true);
+      iframe.removeAttribute("loading");
+      bloco.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
   // 6. Painel no clique
   document.querySelectorAll(".painel-pbi-clique").forEach(function (bloco) {
     var capa = bloco.querySelector(".painel-pbi-capa");

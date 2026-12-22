@@ -87,7 +87,7 @@ Com o total estável, a rotatividade não parecia ser assunto. A diretoria fez o
 
 O relatório abaixo virou um painel interativo: filtre por ano, unidade e gerência, troque o recorte das respostas e veja a troca de gestor da L5 Vendas mês a mês. Taxas ao mês, com o equivalente no ano. Os dados são fictícios.
 
-{{< painel-pbi chave="painel-pbi-cestaria" titulo="Painel interativo de turnover da Cestária no Power BI" botao="Explorar o painel interativo" imagem="../../assets/img/painel-turnover-visao-executiva.png" alt="Visão executiva do painel de turnover da Cestária: headcount médio, taxas de desligamento e de saída voluntária ao mês, a taxa mês a mês de 2024 e 2025 e a composição das saídas por tipo" >}}
+{{< painel-pbi chave="painel-pbi-cestaria" titulo="Painel interativo de turnover da Cestária no Power BI" botao="Explorar o painel interativo" imagem="../../assets/img/painel-turnover-visao-executiva.png" alt="Visão executiva do painel de turnover da Cestária: headcount médio, taxas de desligamento e de saída voluntária ao mês, a taxa mês a mês de 2024 e 2025 e a composição das saídas por tipo" nota="Ao tocar, o painel do Power BI, da Microsoft, é carregado e pode gravar cookies." >}}
 
 ## O que os dados mostram
 

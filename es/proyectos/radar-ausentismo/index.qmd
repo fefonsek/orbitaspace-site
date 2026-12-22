@@ -41,7 +41,10 @@ galeria:
 ::: {.content-visible when-meta="mostrar-video"}
 ```{=html}
 <div class="video">
-<iframe src="https://www.youtube-nocookie.com/embed/LmRny3-oi3o" title="Video: resumen del Radar de Ausentismo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="incorporado">
+<a class="incorporado-capa" href="https://www.youtube.com/watch?v=LmRny3-oi3o" target="_blank" rel="noopener" aria-label="Ver en YouTube: Resumen del Radar de Ausentismo"><span class="incorporado-nome">Resumen del Radar de Ausentismo</span><span class="incorporado-acao">Ver en YouTube</span><span class="incorporado-nota">Al tocar, el reproductor de YouTube se carga aquí y puede guardar cookies.</span></a>
+<template><iframe src="https://www.youtube-nocookie.com/embed/LmRny3-oi3o" title="Video: resumen del Radar de Ausentismo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+</div>
 </div>
 ```
 
@@ -53,7 +56,7 @@ galeria:
 
 El tablero de abajo es interactivo: haz clic en los filtros y navega por las páginas. Los datos son ficticios.
 
-{{< painel-pbi titulo="Tablero interactivo del Radar de Ausentismo en Power BI" botao="Abrir el tablero en pantalla completa" >}}
+{{< painel-pbi titulo="Tablero interactivo del Radar de Ausentismo en Power BI" botao="Explorar el tablero interactivo" imagem="../../../projetos/radar-absenteismo/img/01_visao_executiva.jpg" imagem-mini="../../../projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg" alt="Visión ejecutiva del tablero Radar de Ausentismo, con la tasa mensual y la tasa de corta duración" nota="Al tocar, se carga el tablero de Power BI, de Microsoft, que puede guardar cookies." >}}
 
 [Tablero en portugués.]{.nota-idioma .nota-painel}
 :::

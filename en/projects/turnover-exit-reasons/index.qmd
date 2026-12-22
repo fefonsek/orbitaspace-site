@@ -88,7 +88,7 @@ With a stable total, turnover did not look like an issue. Leadership asked two o
 
 The report below became an interactive dashboard: filter by year, unit and department, switch the slice of answers and follow the L5 Sales manager change month by month. Monthly rates, with the yearly equivalent. The data is fictional.
 
-{{< painel-pbi chave="painel-pbi-cestaria" titulo="Interactive Cestária turnover dashboard in Power BI" botao="Explore the interactive dashboard" imagem="../../../assets/img/painel-turnover-visao-executiva.png" alt="Executive view of the Cestária turnover dashboard: average headcount, monthly separation and voluntary exit rates, the month-by-month rate for 2024 and 2025 and the mix of exits by type" >}}
+{{< painel-pbi chave="painel-pbi-cestaria" titulo="Interactive Cestária turnover dashboard in Power BI" botao="Explore the interactive dashboard" imagem="../../../assets/img/painel-turnover-visao-executiva.png" alt="Executive view of the Cestária turnover dashboard: average headcount, monthly separation and voluntary exit rates, the month-by-month rate for 2024 and 2025 and the mix of exits by type" nota="When you tap, the Power BI dashboard, by Microsoft, loads and may set cookies." >}}
 
 [Dashboard in Portuguese.]{.nota-idioma .nota-painel}
 

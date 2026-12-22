@@ -78,7 +78,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-9a7dff649313491d3cb860140645fda8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f797ae9a360696f7c0978ebff4d1f687.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-2c5584a33cf09b7d986a2ae2679374c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -319,6 +319,7 @@ window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (ifram
 </script>
 <div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" data-titulo="Painel interativo de turnover da Cestária no Power BI" data-carregando="Carregando o painel…">
 <a class="painel-pbi-capa" href="https://app.powerbi.com/view?r=eyJrIjoiODFmZWE1N2QtZmY1NC00ZjE5LWIyNWItMDZhYTAwNWQzNDIwIiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener"><img src="../../assets/img/painel-turnover-visao-executiva.png?v=e5ebeb6a" srcset="../../assets/img/painel-turnover-visao-executiva.png 640w, ../../assets/img/painel-turnover-visao-executiva.png 1600w" sizes="(max-width: 600px) 100vw, 800px" alt="Visão executiva do painel de turnover da Cestária: headcount médio, taxas de desligamento e de saída voluntária ao mês, a taxa mês a mês de 2024 e 2025 e a composição das saídas por tipo" width="1600" height="900" loading="lazy"><span class="btn btn-primary painel-pbi-abrir">Explorar o painel interativo</span></a>
+<p class="painel-pbi-nota">Ao tocar, o painel do Power BI, da Microsoft, é carregado e pode gravar cookies.</p>
 </div><script>(function () {
   var bloco = document.currentScript.previousElementSibling;
   var src = bloco.getAttribute("data-src"), texto = bloco.getAttribute("data-carregando");
@@ -1481,6 +1482,10 @@ window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (ifram
 // 6. Painel do Power BI que só carrega no clique ():
 //    no computador, o clique troca a imagem pelo iframe; no celular (até
 //    600 px), o link abre o painel numa nova aba, como na página do Radar.
+// 7. Players do Spotify e do YouTube que só carregam no clique (.incorporado):
+//    antes do clique, nada desses sites carrega; o cartão é um link para a
+//    página do álbum ou do vídeo (funciona sem JavaScript). No clique, o
+//    iframe guardado no <template> entra no lugar do cartão.
 document.addEventListener("DOMContentLoaded", function () {
   // 4. Fecho
   var fecho = document.querySelector(".fecho-site");
@@ -1499,6 +1504,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // 7. Spotify e YouTube no clique
+  document.querySelectorAll(".incorporado").forEach(function (bloco) {
+    var capa = bloco.querySelector(".incorporado-capa");
+    var modelo = bloco.querySelector("template");
+    if (!capa || !modelo) return;
+    capa.addEventListener("click", function (evento) {
+      var original = modelo.content.querySelector("iframe");
+      if (!original) return;
+      evento.preventDefault();
+      var iframe = original.cloneNode(true);
+      iframe.removeAttribute("loading");
+      bloco.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
   // 6. Painel no clique
   document.querySelectorAll(".painel-pbi-clique").forEach(function (bloco) {
     var capa = bloco.querySelector(".painel-pbi-capa");

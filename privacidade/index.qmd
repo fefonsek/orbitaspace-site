@@ -13,7 +13,7 @@ image: ../assets/img/compartilhamento-site.jpg
 # fora do texto da política.
 ---
 
-**Última atualização:** 21 de dezembro de 2026
+**Última atualização:** 22 de dezembro de 2026
 
 Esta política explica como Felipe Fonseca coleta, usa e protege os dados pessoais de quem entra em contato pelos formulários, redes sociais e canais de atendimento ligados a este site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).
 
@@ -137,6 +137,8 @@ A sua escolha fica guardada no seu navegador, e o aviso não volta a aparecer. P
 Cada ferramenta guarda esses dados pelo prazo definido nas próprias configurações e políticas. No Google Analytics, esse prazo está configurado em 14 meses.
 
 Além disso, o site conta, de forma agregada, quantas vezes cada página é aberta e de qual campanha veio a visita. Essa contagem não usa cookies e não registra nenhum dado que identifique a pessoa: só a página, a campanha, o site de onde a visita veio e a data e a hora. Ela acontece independentemente da sua escolha sobre cookies. Os registros ficam numa planilha do Google, com acesso restrito ao responsável; o envio passa pelos servidores do Google, que podem ficar fora do Brasil.
+
+**Conteúdo de outros sites.** Algumas páginas trazem músicas do Spotify, vídeos do YouTube e painéis do Power BI, da Microsoft. Esse conteúdo só carrega quando você toca no botão de ouvir, de assistir ou de explorar o painel, qualquer que tenha sido a sua escolha no aviso de cookies. A partir daí, o Spotify, o YouTube ou a Microsoft recebe dados do seu navegador, como o endereço IP, e pode gravar cookies, de acordo com a própria política de privacidade. Os vídeos do YouTube usam o modo de privacidade avançada do próprio YouTube.
 
 ## Seus direitos
 

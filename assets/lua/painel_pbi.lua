@@ -16,6 +16,8 @@
 --   imagem:      imagem do painel (1600 x 900), relativa à página
 --   imagem-mini: versão leve da imagem (640 x 360), usada no celular
 --   alt:         texto alternativo da imagem
+--   nota:        linha curta embaixo da imagem (o aviso de que o Power BI
+--                carrega no clique); some junto com a imagem quando o painel entra
 --
 -- Aviso de carregamento: o Power BI leva de 5 a 10 s para aparecer, e nesse
 -- tempo a caixa fica branca. O shortcode põe na página, junto de cada
@@ -135,14 +137,18 @@ return {
       if mini == "" then
         mini = imagem
       end
+      local nota = texto(kwargs, "nota")
+      if nota ~= "" then
+        nota = '<p class="painel-pbi-nota">' .. nota .. "</p>\n"
+      end
       return pandoc.RawBlock("html", inicio .. string.format(
         '<div class="painel-pbi-clique" data-src="%s" data-titulo="%s" data-carregando="%s">\n'
           .. '<a class="painel-pbi-capa" href="%s" target="_blank" rel="noopener">'
           .. '<img src="%s" srcset="%s 640w, %s 1600w" sizes="(max-width: 600px) 100vw, 800px"'
           .. ' alt="%s" width="1600" height="900" loading="lazy">'
           .. '<span class="btn btn-primary painel-pbi-abrir">%s</span></a>\n'
-          .. "</div>",
-        url, titulo, carregando, url, mini, mini, imagem, texto(kwargs, "alt"), botao) .. LIGAR_CLIQUE)
+          .. "%s</div>",
+        url, titulo, carregando, url, mini, mini, imagem, texto(kwargs, "alt"), botao, nota) .. LIGAR_CLIQUE)
     end
     return pandoc.RawBlock("html", inicio .. string.format(
       '<div class="painel-pbi so-computador" data-carregando="%s">\n'

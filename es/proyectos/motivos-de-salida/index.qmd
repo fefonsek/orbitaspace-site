@@ -88,7 +88,7 @@ Con el total estable, la rotación no parecía un tema. La dirección hizo otras
 
 El informe de abajo se convirtió en un tablero interactivo: filtra por año, unidad y gerencia, cambia el recorte de las respuestas y sigue el cambio de líder de la L5 Ventas mes a mes. Tasas al mes, con el equivalente anual. Los datos son ficticios.
 
-{{< painel-pbi chave="painel-pbi-cestaria" titulo="Tablero interactivo de rotación de Cestária en Power BI" botao="Explorar el tablero interactivo" imagem="../../../assets/img/painel-turnover-visao-executiva.png" alt="Vista ejecutiva del tablero de rotación de Cestária: dotación media, tasas de desvinculación y de salida voluntaria al mes, la tasa mes a mes de 2024 y 2025 y la composición de las salidas por tipo" >}}
+{{< painel-pbi chave="painel-pbi-cestaria" titulo="Tablero interactivo de rotación de Cestária en Power BI" botao="Explorar el tablero interactivo" imagem="../../../assets/img/painel-turnover-visao-executiva.png" alt="Vista ejecutiva del tablero de rotación de Cestária: dotación media, tasas de desvinculación y de salida voluntaria al mes, la tasa mes a mes de 2024 y 2025 y la composición de las salidas por tipo" nota="Al tocar, se carga el tablero de Power BI, de Microsoft, que puede guardar cookies." >}}
 
 [Tablero en portugués.]{.nota-idioma .nota-painel}
 

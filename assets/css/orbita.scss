@@ -485,6 +485,34 @@ $cinza-escuro-texto: #4a4a63;
   background: $azul-profundo;
   iframe { display: block; width: 100%; height: 100%; border: 0; }
 }
+// Player do Spotify ou do YouTube que só carrega no clique (assets/html/idiomas.html, item 7).
+// Sem altura própria, ocupa a moldura (.video, 16:9); no Spotify, a altura vem de --altura.
+.incorporado { height: var(--altura, 100%); }
+// No Spotify, a altura do player é o mínimo: se o texto não couber (cartão
+// estreito no celular), o cartão cresce em vez de apertar o texto.
+.incorporado[style] { height: auto; min-height: var(--altura); display: flex; }
+.incorporado[style] .incorporado-capa { flex: 1; height: auto; }
+.incorporado-capa {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid $azul-suave;
+  border-radius: 12px;
+  background: $azul-profundo;
+  color: $branco;
+  text-decoration: none;
+  &:hover, &:focus-visible { color: $branco; }
+  &:hover .incorporado-acao, &:focus-visible .incorporado-acao { color: $azul-profundo; background: $lavanda; border-color: $lavanda; }
+}
+.incorporado-nome { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.incorporado-acao { display: inline-block; padding: 0.45rem 1.1rem; border: 1px solid $azul-suave; border-radius: 999px; font-size: 0.95rem; }
+.incorporado-nota { font-size: 0.8rem; opacity: 0.8; line-height: 1.4; }
+@media (max-width: 600px) { .incorporado-capa { padding: 1.1rem 1.25rem; } }
+
 .video + p:has(> .nota-video) { margin-top: -1.5rem; margin-bottom: 2rem; }
 
 // Painel do Power BI ("Publicar na Web"): página 16:9 mais 60 px para a linha
@@ -1124,6 +1152,7 @@ p:has(> .landing-info) { max-width: none; text-wrap: balance; }
   &:focus-visible { outline: 2px solid $azul-medio; outline-offset: 2px; }
 }
 .painel-pbi-clique + p { margin-top: 0.25rem; }
+.painel-pbi-nota { margin: 0.4rem 0 0; font-size: 0.85rem; opacity: 0.8; }
 
 // Segundo exemplo da landing de People Analytics: o Pareto do caso Motivação
 // de desligamento como imagem fixa (uma versão empilhada para o celular).

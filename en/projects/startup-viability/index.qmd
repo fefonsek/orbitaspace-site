@@ -49,7 +49,7 @@ At Lumora, for example, the dashboard shows that the business creates value in a
 
 The dashboard below is interactive: move the sliders on page 3 and watch the indicators change. The data is fictional.
 
-{{< painel-pbi chave="painel-pbi-lumora" titulo="Interactive Lumora Tecnologia viability dashboard in Power BI" botao="Explore the interactive dashboard" imagem="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador.jpg" imagem-mini="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador_mini.jpg" alt="Viability and simulator page: five sliders (sales, price, variable cost, monthly owners' salary and MARR), the 3-year NPV of R$ 88,957.73, Year 1 profit and break-even point, the margin of safety, the cash requirement, month-by-month cumulative cash and net profit by year" >}}
+{{< painel-pbi chave="painel-pbi-lumora" titulo="Interactive Lumora Tecnologia viability dashboard in Power BI" botao="Explore the interactive dashboard" imagem="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador.jpg" imagem-mini="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador_mini.jpg" alt="Viability and simulator page: five sliders (sales, price, variable cost, monthly owners' salary and MARR), the 3-year NPV of R$ 88,957.73, Year 1 profit and break-even point, the margin of safety, the cash requirement, month-by-month cumulative cash and net profit by year" nota="When you tap, the Power BI dashboard, by Microsoft, loads and may set cookies." >}}
 
 [Dashboard in Portuguese.]{.nota-idioma .nota-painel}
 

@@ -49,7 +49,7 @@ En Lumora, por ejemplo, el tablero muestra que el negocio crea valor en los tres
 
 El tablero de abajo es interactivo: mueve los selectores de la página 3 y mira cómo cambian los indicadores. Los datos son ficticios.
 
-{{< painel-pbi chave="painel-pbi-lumora" titulo="Tablero interactivo de viabilidad de Lumora Tecnologia en Power BI" botao="Explorar el tablero interactivo" imagem="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador.jpg" imagem-mini="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador_mini.jpg" alt="Página Viabilidad y simulador: cinco selectores (ventas, precio, costo variable, remuneración mensual de los socios y TMAR), el VAN de R$ 88.957,73 a 3 años, la utilidad y el punto de equilibrio del Año 1, el margen de seguridad, la necesidad de caja, la caja acumulada mes a mes y la utilidad neta por año" >}}
+{{< painel-pbi chave="painel-pbi-lumora" titulo="Tablero interactivo de viabilidad de Lumora Tecnologia en Power BI" botao="Explorar el tablero interactivo" imagem="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador.jpg" imagem-mini="../../../projetos/viabilidade-startup/img/03_viabilidade_simulador_mini.jpg" alt="Página Viabilidad y simulador: cinco selectores (ventas, precio, costo variable, remuneración mensual de los socios y TMAR), el VAN de R$ 88.957,73 a 3 años, la utilidad y el punto de equilibrio del Año 1, el margen de seguridad, la necesidad de caja, la caja acumulada mes a mes y la utilidad neta por año" nota="Al tocar, se carga el tablero de Power BI, de Microsoft, que puede guardar cookies." >}}
 
 [Tablero en portugués.]{.nota-idioma .nota-painel}
 

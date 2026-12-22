@@ -48,7 +48,10 @@ As canções de Saline Astral existem em português, espanhol, inglês, francês
 
 ```{=html}
 <div class="saline-player">
-<iframe src="https://open.spotify.com/embed/album/24hwZoENiGJJS8g1PepN1L" title="Player do Spotify: álbum BRASA, de Saline Astral" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<div class="incorporado" style="--altura: 352px">
+<a class="incorporado-capa" href="https://open.spotify.com/album/24hwZoENiGJJS8g1PepN1L" target="_blank" rel="noopener" aria-label="Ouvir no Spotify: Álbum BRASA, de Saline Astral"><span class="incorporado-nome">Álbum BRASA, de Saline Astral</span><span class="incorporado-acao">Ouvir no Spotify</span><span class="incorporado-nota">Ao tocar, o player do Spotify carrega aqui e pode gravar cookies.</span></a>
+<template><iframe src="https://open.spotify.com/embed/album/24hwZoENiGJJS8g1PepN1L" title="Player do Spotify: álbum BRASA, de Saline Astral" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></template>
+</div>
 </div>
 ```
 
@@ -58,7 +61,10 @@ As canções de Saline Astral existem em português, espanhol, inglês, francês
 
 ```{=html}
 <div class="saline-player">
-<iframe src="https://open.spotify.com/embed/album/62Yawt9mDFj7qPiIemdoqL" title="Player do Spotify: álbum SAL, de Saline Astral" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<div class="incorporado" style="--altura: 352px">
+<a class="incorporado-capa" href="https://open.spotify.com/album/62Yawt9mDFj7qPiIemdoqL" target="_blank" rel="noopener" aria-label="Ouvir no Spotify: Álbum SAL, de Saline Astral"><span class="incorporado-nome">Álbum SAL, de Saline Astral</span><span class="incorporado-acao">Ouvir no Spotify</span><span class="incorporado-nota">Ao tocar, o player do Spotify carrega aqui e pode gravar cookies.</span></a>
+<template><iframe src="https://open.spotify.com/embed/album/62Yawt9mDFj7qPiIemdoqL" title="Player do Spotify: álbum SAL, de Saline Astral" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></template>
+</div>
 </div>
 ```
 
@@ -70,7 +76,10 @@ Single "Sexto Sentido"
 
 ```{=html}
 <div class="saline-player">
-<iframe src="https://open.spotify.com/embed/track/66umlk8BZ7qBAROG21CnJj" title="Player do Spotify: single Sexto Sentido, de Saline Astral" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<div class="incorporado" style="--altura: 152px">
+<a class="incorporado-capa" href="https://open.spotify.com/track/66umlk8BZ7qBAROG21CnJj" target="_blank" rel="noopener" aria-label="Ouvir no Spotify: Single Sexto Sentido, de Saline Astral"><span class="incorporado-nome">Single Sexto Sentido, de Saline Astral</span><span class="incorporado-acao">Ouvir no Spotify</span><span class="incorporado-nota">Ao tocar, o player do Spotify carrega aqui e pode gravar cookies.</span></a>
+<template><iframe src="https://open.spotify.com/embed/track/66umlk8BZ7qBAROG21CnJj" title="Player do Spotify: single Sexto Sentido, de Saline Astral" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></template>
+</div>
 </div>
 ```
 :::
@@ -80,7 +89,10 @@ Lançamento "1026"
 
 ```{=html}
 <div class="saline-player">
-<iframe src="https://open.spotify.com/embed/album/248ouOmwvbeLEVeV2DX4pw" title="Player do Spotify: 1026, de Saline Astral" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<div class="incorporado" style="--altura: 152px">
+<a class="incorporado-capa" href="https://open.spotify.com/album/248ouOmwvbeLEVeV2DX4pw" target="_blank" rel="noopener" aria-label="Ouvir no Spotify: 1026, de Saline Astral"><span class="incorporado-nome">1026, de Saline Astral</span><span class="incorporado-acao">Ouvir no Spotify</span><span class="incorporado-nota">Ao tocar, o player do Spotify carrega aqui e pode gravar cookies.</span></a>
+<template><iframe src="https://open.spotify.com/embed/album/248ouOmwvbeLEVeV2DX4pw" title="Player do Spotify: 1026, de Saline Astral" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></template>
+</div>
 </div>
 ```
 :::
@@ -133,7 +145,10 @@ Integrar a sombra não é virar uma pessoa melhor. É tornar-se mais inteiro do 
 
 ```{=html}
 <div class="video saline-playlist">
-<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLcpxt7S-mEbA" title="Curso Integração com as Sombras, playlist no YouTube" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="incorporado">
+<a class="incorporado-capa" href="https://www.youtube.com/playlist?list=PLcpxt7S-mEbA" target="_blank" rel="noopener" aria-label="Assistir no YouTube: Curso Integração com as Sombras, playlist no YouTube"><span class="incorporado-nome">Curso Integração com as Sombras, playlist no YouTube</span><span class="incorporado-acao">Assistir no YouTube</span><span class="incorporado-nota">Ao tocar, o player do YouTube carrega aqui e pode gravar cookies.</span></a>
+<template><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLcpxt7S-mEbA" title="Curso Integração com as Sombras, playlist no YouTube" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+</div>
 </div>
 ```
 :::

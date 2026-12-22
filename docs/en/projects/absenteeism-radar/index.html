@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-9a7dff649313491d3cb860140645fda8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-f797ae9a360696f7c0978ebff4d1f687.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-2c5584a33cf09b7d986a2ae2679374c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -206,7 +206,10 @@ window.orbitaVisitasEndpoint = "https://script.google.com/macros/s/AKfycbzVahb6H
 </div>
 <p><span class="nota-idioma">The dashboard screenshots are in Portuguese, the project’s original language.</span></p>
 <div class="video">
-<iframe src="https://www.youtube-nocookie.com/embed/LmRny3-oi3o" title="Video: Absenteeism Radar overview" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+<div class="incorporado">
+<a class="incorporado-capa" href="https://www.youtube.com/watch?v=LmRny3-oi3o" target="_blank" rel="noopener" aria-label="Watch on YouTube: Absenteeism Radar overview"><span class="incorporado-nome">Absenteeism Radar overview</span><span class="incorporado-acao">Watch on YouTube</span><span class="incorporado-nota">When you tap, the YouTube player loads here and may set cookies.</span></a>
+<template><iframe src="https://www.youtube-nocookie.com/embed/LmRny3-oi3o" title="Video: Absenteeism Radar overview" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe></template>
+</div>
 </div>
 <p><span class="nota-idioma nota-video">Video in Portuguese.</span></p>
 <section id="explore-the-dashboard" class="level2">
@@ -246,12 +249,21 @@ window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (ifram
   setTimeout(tirar, 30000);
 };
 </script>
-<div class="painel-pbi so-computador" data-carregando="Loading the dashboard…">
-<iframe src="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" title="Interactive Absenteeism Radar dashboard in Power BI" loading="lazy" allowfullscreen=""></iframe>
-</div>
-<p class="painel-pbi-botao so-celular"><a class="btn btn-primary" href="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener">Open the dashboard full screen</a></p><script>(function () {
-  var caixa = document.currentScript.previousElementSibling.previousElementSibling;
-  window.orbitaPainelCarregando(caixa.querySelector("iframe"), caixa, caixa.getAttribute("data-carregando"));
+<div class="painel-pbi-clique" data-src="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" data-titulo="Interactive Absenteeism Radar dashboard in Power BI" data-carregando="Loading the dashboard…">
+<a class="painel-pbi-capa" href="https://app.powerbi.com/view?r=eyJrIjoiZjViNTBjOWEtNmQ3OC00ODc5LWI3MzItYTA3NWUxNDc1YzU4IiwidCI6IjQ3NGQxNmE5LTM1OGUtNDg3Ny04MTE1LWYwZTZlZGIxOWVhYyJ9" target="_blank" rel="noopener"><img src="../../../projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg?v=f81fd44d" srcset="../../../projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg 640w, ../../../projetos/radar-absenteismo/img/01_visao_executiva.jpg 1600w" sizes="(max-width: 600px) 100vw, 800px" alt="Executive overview of the Absenteeism Radar dashboard, with the monthly rate and the short-term rate" width="1600" height="900" loading="lazy"><span class="btn btn-primary painel-pbi-abrir">Explore the interactive dashboard</span></a>
+<p class="painel-pbi-nota">When you tap, the Power BI dashboard, by Microsoft, loads and may set cookies.</p>
+</div><script>(function () {
+  var bloco = document.currentScript.previousElementSibling;
+  var src = bloco.getAttribute("data-src"), texto = bloco.getAttribute("data-carregando");
+  bloco.querySelector(".painel-pbi-capa").addEventListener("click", function () {
+    setTimeout(function () {
+      var molduras = document.querySelectorAll(".painel-pbi");
+      for (var i = 0; i < molduras.length; i++) {
+        var iframe = molduras[i].querySelector("iframe");
+        if (iframe && iframe.getAttribute("src") === src) window.orbitaPainelCarregando(iframe, molduras[i], texto);
+      }
+    }, 0);
+  });
 })();</script>
 <p><span class="nota-idioma nota-painel">Dashboard in Portuguese.</span></p>
 </section>
@@ -273,7 +285,7 @@ window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (ifram
 <section id="gallery" class="level2">
 <h2 data-anchor-id="gallery">Gallery</h2>
 <p>Click a screen to enlarge it.</p>
-<p><a href="../../../projetos/radar-absenteismo/img/00_capa.jpg?v=70ba480a" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="telas"><img src="../../../projetos/radar-absenteismo/img/00_capa.jpg?v=70ba480a" class="capa-projeto img-fluid" alt="Cover of the Absenteeism Radar dashboard"></a></p>
+<p><a href="../../../projetos/radar-absenteismo/img/00_capa.jpg?v=70ba480a" class="lightbox" data-gallery="telas" data-glightbox="description: .lightbox-desc-1;"><img src="../../../projetos/radar-absenteismo/img/00_capa.jpg?v=70ba480a" class="capa-projeto img-fluid" alt="Cover of the Absenteeism Radar dashboard"></a></p>
 <div class="galeria">
 <figure class="figure"><a href="../../../projetos/radar-absenteismo/img/01_visao_executiva.jpg?v=c4a95dd4" class="lightbox" data-gallery="telas" data-description="1. Executive overview: where does absenteeism stand, and where should we act first?"><img src="../../../projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg?v=f81fd44d" alt="1. Executive overview: where does absenteeism stand, and where should we act first?" loading="lazy" width="800" height="450" class="figure-img"></a><figcaption>1. Executive overview: where does absenteeism stand, and where should we act first?</figcaption></figure>
 <figure class="figure"><a href="../../../projetos/radar-absenteismo/img/02_evolucao_temporal.jpg?v=e4cdd679" class="lightbox" data-gallery="telas" data-description="2. Trends over time: when does it happen, and where is it heading?"><img src="../../../projetos/radar-absenteismo/img/02_evolucao_temporal_mini.jpg?v=a6f457ad" alt="2. Trends over time: when does it happen, and where is it heading?" loading="lazy" width="800" height="450" class="figure-img"></a><figcaption>2. Trends over time: when does it happen, and where is it heading?</figcaption></figure>
@@ -343,6 +355,10 @@ window.orbitaPainelCarregando = window.orbitaPainelCarregando || function (ifram
 // 6. Painel do Power BI que só carrega no clique ():
 //    no computador, o clique troca a imagem pelo iframe; no celular (até
 //    600 px), o link abre o painel numa nova aba, como na página do Radar.
+// 7. Players do Spotify e do YouTube que só carregam no clique (.incorporado):
+//    antes do clique, nada desses sites carrega; o cartão é um link para a
+//    página do álbum ou do vídeo (funciona sem JavaScript). No clique, o
+//    iframe guardado no <template> entra no lugar do cartão.
 document.addEventListener("DOMContentLoaded", function () {
   // 4. Fecho
   var fecho = document.querySelector(".fecho-site");
@@ -361,6 +377,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // 7. Spotify e YouTube no clique
+  document.querySelectorAll(".incorporado").forEach(function (bloco) {
+    var capa = bloco.querySelector(".incorporado-capa");
+    var modelo = bloco.querySelector("template");
+    if (!capa || !modelo) return;
+    capa.addEventListener("click", function (evento) {
+      var original = modelo.content.querySelector("iframe");
+      if (!original) return;
+      evento.preventDefault();
+      var iframe = original.cloneNode(true);
+      iframe.removeAttribute("loading");
+      bloco.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
   // 6. Painel no clique
   document.querySelectorAll(".painel-pbi-clique").forEach(function (bloco) {
     var capa = bloco.querySelector(".painel-pbi-capa");
