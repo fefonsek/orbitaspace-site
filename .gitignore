@@ -39,3 +39,15 @@ desktop.ini
 # Configurações locais de editor
 .vscode/
 .idea/
+
+# Arquivos de chave e de senha: nunca entram no repositório (que é público),
+# nem dentro de docs/. Ficam depois do "!docs/**" para valerem também lá.
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+credentials*.json
+client_secret*.json
+token*.json
