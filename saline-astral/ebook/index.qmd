@@ -196,7 +196,7 @@ tiktok_pixel_id: "DC8B81RC77UA0LSUTQ5G"
 ::: {#com-formulario}
 ```{=html}
 <form id="ebook-form" class="ebook-form" action="javascript:void(0)" novalidate data-endpoint="__ENDPOINT__" data-medicao-landing="ebook-saline">
-<p class="ebook-intro">Deixe o seu nome e o seu e-mail para baixar.</p>
+<p class="ebook-intro" id="ebook-intro">Deixe o seu nome e o seu e-mail para baixar.</p>
 <div class="ebook-campo">
 <label for="ebook-nome">Nome</label>
 <input id="ebook-nome" name="nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="ebook-erro-nome">
@@ -232,7 +232,10 @@ tiktok_pixel_id: "DC8B81RC77UA0LSUTQ5G"
 <p class="ebook-aviso">Este material é um convite à reflexão e não substitui acompanhamento psicológico.</p>
 </form>
 <div id="ebook-sucesso" class="ebook-sucesso" hidden tabindex="-1">
-<p class="ebook-sucesso-titulo">Pronto! Seu ebook está aqui.</p>
+<!-- P-0026 (20/12/2026): com a caixa da lista marcada no envio, o título e o texto mudam
+     para confirmar a lista de espera. Texto do Kai, aprovado pelo Val. -->
+<p class="ebook-sucesso-titulo" id="ebook-sucesso-titulo">Pronto! Seu ebook está aqui.</p>
+<p class="ebook-sucesso-lista" id="ebook-sucesso-lista" hidden>A venda do curso Quando o padrão volta abre em 26 de janeiro, e você recebe o aviso por e-mail antes de todo mundo. Quem estiver na lista e comprar até 5 de fevereiro ganha um encontro ao vivo comigo na quinta-feira, 11 de fevereiro, às 21h.</p>
 <a class="btn ebook-botao" href="como-comecar-sua-jornada-de-autoconhecimento.pdf" data-medicao="download">Baixar o ebook</a>
 <p class="ebook-ajuda">Se o ebook não abrir, toque em ⋯ e escolha Abrir no navegador.</p>
 <p class="ebook-aviso">Este material é um convite à reflexão e não substitui acompanhamento psicológico.</p>
@@ -322,6 +325,29 @@ Saline Astral é um espaço de autoconhecimento que une psicologia junguiana, es
     return (d.length === 10 || d.length === 11) && d.charAt(0) !== "0";
   }
 
+  // P-0026/T-11 (20/12/2026): convite de um clique para a lista de espera do curso.
+  // O botão do e-mail leva a .../ebook/?utm_source=brevo&utm_campaign=lista-l1#lista&nome=...&email=...
+  // Nome e e-mail vão no "#", que o navegador não manda para o servidor nem para a
+  // medição (a Origem grava só o "?"). Aqui eles preenchem o formulário, a caixa
+  // "lista de espera" vem marcada, o "#" sai da barra e o painel abre: a pessoa só confere e envia.
+  if (/^#lista(&|$)/.test(location.hash)) {
+    var pre = new URLSearchParams(location.hash.slice(6));
+    var preNome = (pre.get("nome") || "").trim().slice(0, 120);
+    var preEmail = (pre.get("email") || "").trim().replace(/ /g, "+").slice(0, 160);
+    if (preNome && preNome.indexOf("{{") < 0) form.elements.nome.value = preNome;
+    if (EMAIL.test(preEmail)) form.elements.email.value = preEmail;
+    form.elements.lista_espera.checked = true;
+    // Texto do Kai para quem vem da lista (aprovado pelo Val, 20/12/2026).
+    document.getElementById("ebook-intro").textContent = "Confira o seu nome e o seu e-mail para entrar na lista de espera do curso.";
+    document.getElementById("ebook-enviar").textContent = "Entrar na lista de espera";
+    // Nota do Val: o botão do topo também fala da lista para quem veio do e-mail.
+    var botoesTopo = document.querySelectorAll("[data-abre-formulario]");
+    for (var b = 0; b < botoesTopo.length; b++) botoesTopo[b].textContent = "Entrar na lista de espera";
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    var abre = document.querySelector("[data-abre-formulario]");
+    if (abre) abre.click();
+  }
+
   caixaWhats.addEventListener("change", function () {
     var obrigatorio = caixaWhats.checked;
     dicaWhats.textContent = obrigatorio ? "(com DDD)" : "(opcional, com DDD)";
@@ -363,6 +389,10 @@ Saline Astral é um espaço de autoconhecimento que une psicologia junguiana, es
   }
 
   function mostrarDownload() {
+    if (form.elements.lista_espera.checked) {
+      document.getElementById("ebook-sucesso-titulo").textContent = "Pronto. Você está na lista de espera.";
+      document.getElementById("ebook-sucesso-lista").hidden = false;
+    }
     form.hidden = true;
     sucesso.hidden = false;
     document.dispatchEvent(new CustomEvent("orbita:formulario-fechado"));
