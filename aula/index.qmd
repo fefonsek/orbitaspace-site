@@ -1,0 +1,260 @@
+---
+pagetitle: "Aula ao vivo em 7 de janeiro · Felipe Fonseca"
+description: "Aula ao vivo e gratuita em 7 de janeiro, às 21h, pelo Microsoft Teams: os indicadores que a sua empresa precisa olhar em 2027."
+# Página de inscrição na aula ao vivo do Kit de Indicadores com IA (P-0026),
+# em /aula/ (pasta com index, canônica com barra no final). Textos da Dani
+# (19/12/2026, 2026-12-19-dani-pagina-aula-kit-textos.txt). Montada pela Pat.
+# Oculta como a /mini-kit/pdf/: draft: true com o draft-mode: unlinked do
+# _quarto.yml (fora do sitemap, da busca e das listagens) e noindex,
+# nofollow pelo filtro aula.lua. Só em português. O título da aba já traz
+# "Felipe Fonseca", então o pos_render.py não acrescenta "· Orbita Space".
+draft: true
+image: ../assets/img/compartilhamento-site.jpg
+title-block-banner: false
+body-classes: pagina-aula
+css: aula.css
+filters:
+  - aula.lua
+
+# ---------------------------------------------------------------------------
+# URL do aplicativo da web do Google Apps Script (o mesmo do e-book e do
+# mini-kit). Os envios desta página vão com landing "aula-kit" e caem na aba
+# "Aula Kit", que a Lex acrescenta ao script formularios-landings. Vazio: a
+# página não mostra o formulário.
+# O envio só sai de orbitaspace.com.br: aberta em outro endereço (a prévia
+# local, por exemplo), a página confere tudo e mostra a tela de "inscrição
+# feita", mas não envia nada.
+# ---------------------------------------------------------------------------
+endpoint_formulario: "https://script.google.com/macros/s/AKfycbzVahb6Hj0__Kz6__ZMQm8PgYdObuDrj6VI4lU7KsptasQqfaNWvd2uKniRdpZNCPso/exec"
+---
+
+::: aula-entrada
+[Aula ao vivo e gratuita]{.aula-chamada}
+
+# Os indicadores que a sua empresa precisa olhar em 2027
+
+[Quinta-feira, 7 de janeiro, às 21h, ao vivo pelo Microsoft Teams. Aberta a qualquer interessado. O link da sala chega no seu e-mail alguns minutos depois da inscrição.]{.aula-linha}
+
+[Quero me inscrever](#inscricao){.btn .aula-botao .aula-ir data-medicao="cta-topo"}
+:::
+
+::: aula-secao
+## O que vou mostrar
+
+[Com a Pedra Lisa (empresa fictícia):]{.aula-intro-lista}
+
+::: aula-lista
+- Como escolher poucos números que importam para o seu negócio.
+- Como ler cada um sem cair na média que acalma.
+- Por que o acompanhamento costuma parar antes de março, e o que fazer para o seu continuar.
+:::
+
+[Nos minutos finais eu apresento o Kit de Indicadores com IA, com o preço da turma fundadora. Aviso antes para ninguém ser pego de surpresa.]{.aula-aviso-kit}
+:::
+
+::: {.aula-secao #inscricao}
+## Inscreva-se
+
+::: {#com-formulario}
+```{=html}
+<form id="aula-form" class="aula-form" action="javascript:void(0)" novalidate data-endpoint="__ENDPOINT__" data-medicao-landing="aula-kit">
+<div class="aula-campo">
+<label for="aula-nome">Nome</label>
+<input id="aula-nome" name="nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="aula-erro-nome">
+<p class="aula-erro" id="aula-erro-nome" hidden>Escreva o seu nome.</p>
+</div>
+<div class="aula-campo">
+<label for="aula-email">E-mail</label>
+<input id="aula-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="aula-erro-email">
+<p class="aula-erro" id="aula-erro-email" hidden>Confira o e-mail. Os lembretes vão para ele.</p>
+</div>
+<div class="aula-campo">
+<label for="aula-whatsapp">WhatsApp <span class="aula-dica" id="aula-dica-whatsapp">(opcional, com DDD)</span></label>
+<input id="aula-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(37) 99999-0000" aria-describedby="aula-erro-whatsapp">
+<p class="aula-erro" id="aula-erro-whatsapp" hidden>Se quiser deixar o WhatsApp, escreva com DDD, como (37) 99999-0000. Ou deixe em branco.</p>
+</div>
+<div class="aula-hp" aria-hidden="true">
+<label for="aula-site">Deixe este campo em branco</label>
+<input id="aula-site" name="site" type="text" tabindex="-1" autocomplete="off">
+</div>
+<p class="aula-finalidade">Ao se inscrever, você recebe por e-mail só a confirmação da inscrição, logo depois dela, e os lembretes da aula, na manhã do dia 7 de janeiro e às 20h do mesmo dia, todos com o link da sala, e o aviso da gravação, no dia 8, com o link dela, que fica no ar até 10 de janeiro.</p>
+<div class="aula-caixa-bloco">
+<label class="aula-caixa"><input id="aula-consentimento-email" name="consentimento_email" type="checkbox"> <span id="aula-texto-email">Quero receber também os e-mails do @fefonsek sobre indicadores e os avisos das vendas do Kit de Indicadores com IA.</span></label>
+<label class="aula-caixa"><input id="aula-consentimento-whatsapp" name="consentimento_whatsapp" type="checkbox" aria-controls="aula-whatsapp"> <span id="aula-texto-whatsapp">Quero receber pelo WhatsApp, no número que deixei acima, os lembretes da aula e os avisos das vendas do Kit de Indicadores com IA.</span></label>
+<p class="aula-privacidade">Você pode sair quando quiser. Como eu cuido dos seus dados: <a href="https://orbitaspace.com.br/privacidade/#aula-kit-indicadores" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+</div>
+<button type="submit" class="btn aula-botao" id="aula-enviar">Quero me inscrever</button>
+<p class="aula-erro" id="aula-erro-envio" role="alert" hidden>Não deu certo agora. Tente de novo em alguns segundos.</p>
+</form>
+<div id="aula-sucesso" class="aula-sucesso" hidden tabindex="-1">
+<p class="aula-sucesso-titulo">Inscrição feita.</p>
+<p>O link da sala chega no seu e-mail em alguns minutos, e eu mando de novo na manhã do dia 7 e às 20h. No dia 8 vai o link da gravação, que fica no ar até 10 de janeiro.</p>
+<p>Se o e-mail não chegar, dê uma olhada na caixa de promoções ou no spam.</p>
+<p>Até quinta, às 21h.</p>
+</div>
+```
+:::
+
+::: {#sem-formulario}
+[As inscrições abrem em breve.]{.aula-linha}
+:::
+:::
+
+::: aula-secao
+## Quem dá a aula
+
+Felipe Fonseca, estatístico, especialista em gestão de indicadores. Ajudo donos de pequenas e médias empresas a decidir com dados, sem complicação.
+
+\@fefonsek no [Instagram](https://www.instagram.com/fefonsek), [TikTok](https://www.tiktok.com/@fefonsek) e [YouTube](https://www.youtube.com/@fefonsek) · [felipe.fonseca@orbitaspace.com.br](mailto:felipe.fonseca@orbitaspace.com.br)
+
+[Os dados da empresa Pedra Lisa usados na aula são fictícios.]{.aula-nota}
+:::
+
+```{=html}
+<script>
+(function () {
+  // Formulário (o mesmo modelo do mini-kit em PDF): confere os campos, envia
+  // para o Google Apps Script com landing "aula-kit" e mostra a tela de
+  // "inscrição feita". Com mode "no-cors" e Content-Type text/plain não há
+  // preflight, mas a página não lê a resposta. Aos 5 segundos a tela de
+  // "inscrição feita" aparece, sem cancelar o envio; com keepalive, ele
+  // termina mesmo se a pessoa fechar a aba. Se o envio falhar de vez (sem
+  // internet, por exemplo), aparece a mensagem de erro e o botão volta.
+  var form = document.getElementById("aula-form");
+  if (!form) return;
+  var sucesso = document.getElementById("aula-sucesso");
+  var botao = document.getElementById("aula-enviar");
+  var erroEnvio = document.getElementById("aula-erro-envio");
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // O envio só sai do site no ar. Em qualquer outro endereço (prévia local),
+  // nada é enviado: a página só mostra a tela de "inscrição feita".
+  var NO_AR = location.hostname === "orbitaspace.com.br";
+  var caixaWhats = form.elements.consentimento_whatsapp;
+  var erroWhats = document.getElementById("aula-erro-whatsapp");
+  var dicaWhats = document.getElementById("aula-dica-whatsapp");
+  var ERRO_WHATS_OPCIONAL = erroWhats.textContent;
+  var ERRO_WHATS_OBRIGATORIO = "Para receber pelo WhatsApp, deixe o número com DDD, como (37) 99999-0000. Ou desmarque a caixa do WhatsApp.";
+  // Mude a versão sempre que mudar o texto de uma das caixas (fica gravada na planilha).
+  var CONSENTIMENTO_VERSAO = "aula-kit-2026-12-21";
+
+  // Medição (assets/js/medicao.js): o primeiro toque num campo vale como
+  // "abriu-formulario", como nas outras landings.
+  form.addEventListener("focusin", function avisar() {
+    form.removeEventListener("focusin", avisar);
+    window.orbitaFormularioAberto = true;
+    document.dispatchEvent(new CustomEvent("orbita:formulario-aberto"));
+  });
+
+  // WhatsApp com DDD: só os números, 10 ou 11 dígitos (com 12 ou 13
+  // começando com 55, o 55 sai). Devolve "(37) 99999-0000" ou null.
+  function whatsapp(valor) {
+    var d = valor.replace(/\D/g, "");
+    if ((d.length === 12 || d.length === 13) && d.indexOf("55") === 0) d = d.slice(2);
+    if ((d.length !== 10 && d.length !== 11) || d.charAt(0) === "0") return null;
+    var meio = d.length === 11 ? 7 : 6;
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, meio) + "-" + d.slice(meio);
+  }
+  // Vazio vale (a não ser com a caixa do WhatsApp marcada); preenchido, precisa ter DDD.
+  function whatsappOk(valor) {
+    if (caixaWhats.checked) return whatsapp(valor) !== null;
+    return valor.trim() === "" || whatsapp(valor) !== null;
+  }
+  function atualizarWhatsapp() {
+    var obrigatorio = caixaWhats.checked;
+    dicaWhats.textContent = obrigatorio ? "(com DDD)" : "(opcional, com DDD)";
+    erroWhats.textContent = obrigatorio ? ERRO_WHATS_OBRIGATORIO : ERRO_WHATS_OPCIONAL;
+    if (obrigatorio) form.elements.whatsapp.setAttribute("aria-required", "true");
+    else form.elements.whatsapp.removeAttribute("aria-required");
+    if (!erroWhats.hidden && whatsappOk(form.elements.whatsapp.value)) marcar(form.elements.whatsapp, "aula-erro-whatsapp", true);
+  }
+  caixaWhats.addEventListener("change", atualizarWhatsapp);
+
+  function utms() {
+    var p = new URLSearchParams(location.search), u = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      u[k] = (p.get(k) || "").slice(0, 100);
+    });
+    return u;
+  }
+  function marcar(campo, erro, ok) {
+    document.getElementById(erro).hidden = ok;
+    if (ok) campo.removeAttribute("aria-invalid"); else campo.setAttribute("aria-invalid", "true");
+    return ok;
+  }
+  function conferir() {
+    var e = form.elements;
+    var campos = [e.nome, e.email, e.whatsapp];
+    var ok = [
+      marcar(e.nome, "aula-erro-nome", e.nome.value.trim() !== ""),
+      marcar(e.email, "aula-erro-email", EMAIL.test(e.email.value.trim())),
+      marcar(e.whatsapp, "aula-erro-whatsapp", whatsappOk(e.whatsapp.value))
+    ];
+    var primeiro = campos[ok.indexOf(false)];
+    if (primeiro) primeiro.focus();
+    return ok.indexOf(false) === -1;
+  }
+  function mostrarSucesso() {
+    form.hidden = true;
+    sucesso.hidden = false;
+    document.dispatchEvent(new CustomEvent("orbita:formulario-fechado"));
+    sucesso.focus({ preventScroll: true });
+    sucesso.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  form.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    erroEnvio.hidden = true;
+    if (!conferir()) return;
+    // Campo escondido preenchido: é um robô. Nada é enviado.
+    if (form.elements.site.value !== "") { mostrarSucesso(); return; }
+    var e = form.elements;
+    var dados = {
+      landing: "aula-kit",
+      nome: e.nome.value.trim(),
+      email: e.email.value.trim(),
+      whatsapp: whatsapp(e.whatsapp.value) || "",
+      // "consentimento" significa o aceite do e-mail, como no mini-kit.
+      consentimento: e.consentimento_email.checked,
+      consentimento_email: e.consentimento_email.checked,
+      consentimento_whatsapp: e.consentimento_whatsapp.checked,
+      texto_consentimento_email: e.consentimento_email.checked ? document.getElementById("aula-texto-email").textContent.trim() : "",
+      texto_consentimento_whatsapp: e.consentimento_whatsapp.checked ? document.getElementById("aula-texto-whatsapp").textContent.trim() : "",
+      consentimento_versao: CONSENTIMENTO_VERSAO,
+      utm: utms(),
+      site: e.site.value,
+      origem: location.origin + location.pathname,
+      agente: navigator.userAgent
+    };
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+    if (!NO_AR) {
+      // Prévia: nada sai daqui.
+      if (window.console) console.info("Prévia: o envio não sai fora de orbitaspace.com.br.", dados);
+      setTimeout(mostrarSucesso, 400);
+      return;
+    }
+    var falhou = false;
+    var prazo = new Promise(function (resolve) { setTimeout(resolve, 5000); });
+    var envio = fetch(form.getAttribute("data-endpoint"), {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(dados)
+    }).catch(function () { falhou = true; });
+    Promise.race([envio, prazo]).then(function () {
+      if (falhou) {
+        botao.disabled = false;
+        botao.textContent = "Quero me inscrever";
+        erroEnvio.hidden = false;
+        return;
+      }
+      mostrarSucesso();
+      // Medição (assets/js/medicao.js): evento formulario_enviado no GA4,
+      // só se a pessoa aceitou os cookies.
+      document.dispatchEvent(new CustomEvent("orbita:formulario-enviado"));
+    });
+  });
+})();
+</script>
+```

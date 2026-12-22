@@ -5,14 +5,15 @@ image: ../assets/img/compartilhamento-site.jpg
 # Só em português por enquanto. Endereço: /privacidade/ (pasta com index),
 # com a canônica com barra no final. O texto é o enviado por Felipe, sem
 # mudanças, mais as seções dos formulários do ebook da Saline Astral e do
-# mini-kit em PDF e de cookies e medição (aprovadas em dezembro de 2026);
+# mini-kit em PDF, da inscrição na aula de 7 de janeiro e de cookies e
+# medição (aprovadas em dezembro de 2026);
 # ao atualizar, troque
 # também a data de "Última atualização".
 # Sem description: o subtítulo que o Quarto mostra abaixo do título ficaria
 # fora do texto da política.
 ---
 
-**Última atualização:** 18 de dezembro de 2026
+**Última atualização:** 21 de dezembro de 2026
 
 Esta política explica como Felipe Fonseca coleta, usa e protege os dados pessoais de quem entra em contato pelos formulários, redes sociais e canais de atendimento ligados a este site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).
 
@@ -95,6 +96,26 @@ Quem marcou a caixa do e-mail entra também numa lista no Brevo, o serviço que 
 Para pedir a exclusão dos seus dados ou revogar o consentimento, escreva para felipe.fonseca@orbitaspace.com.br.
 
 Os contatos deste formulário e os do formulário do ebook da Saline Astral ficam separados, e cada um é usado só para a finalidade informada no próprio formulário.
+
+## Inscrição na aula ao vivo de 7 de janeiro {#aula-kit-indicadores}
+
+Quando você se inscreve na aula ao vivo "Os indicadores que a sua empresa precisa olhar em 2027", coletamos:
+
+- nome;
+- e-mail;
+- número de WhatsApp, se você quiser informar.
+
+Junto com esses dados, registramos a data e a hora da inscrição, a página de origem, o navegador usado e, se você marcar alguma caixa, o texto exato do que aceitou.
+
+**Para que usamos.** A inscrição serve só para enviar, por e-mail, a confirmação da inscrição, logo depois dela, e os lembretes da aula, na manhã do dia 7 de janeiro e às 20h do mesmo dia, todos com o link da sala, e o aviso da gravação (no dia 8, com o link dela, que fica no ar até 10 de janeiro). Para isso, a base legal é o seu pedido de inscrição.
+
+**O que depende de aceite.** Receber os e-mails do @fefonsek sobre indicadores e os avisos das vendas do Kit de Indicadores com IA depende de você marcar a caixa do e-mail. Receber os lembretes e os avisos pelo WhatsApp depende de você marcar a caixa do WhatsApp. As duas caixas são opcionais, vêm desmarcadas e não mudam nada na sua inscrição. Nesses casos, a base legal é o seu consentimento, que você pode retirar quando quiser.
+
+**Onde os dados ficam.** Numa planilha do Google, com acesso restrito ao responsável. Os e-mails saem pelo Brevo, o serviço de envio de e-mails. A aula acontece no Microsoft Teams, que segue a política de privacidade da Microsoft. Para entrar na sala, o Teams pode pedir um nome, que aparece para os outros participantes. A aula é gravada: se você falar ou escrever no chat, isso pode aparecer na gravação. A gravação fica no YouTube como vídeo não listado e aparece também na página da gravação no site, aberta a qualquer pessoa, até 10 de janeiro às 23h59. Depois, sai do ar. Se não quiser aparecer, assista com a câmera e o microfone desligados e sem escrever no chat. Google, Brevo e Microsoft podem armazenar os dados em servidores fora do Brasil, de acordo com as regras de proteção de dados de cada um.
+
+**Por quanto tempo.** Se você não marcou nenhuma caixa, os dados são excluídos em 10 de fevereiro de 2027. Se marcou, ficam enquanto você estiver na lista e são excluídos em até 12 meses depois que você sair ou deixar de ter contato, ou antes, se você pedir.
+
+**Como sair.** Todo e-mail traz, no rodapé, um link para cancelar a inscrição. Pelo WhatsApp, basta responder pedindo para sair. Você também pode escrever para felipe.fonseca@orbitaspace.com.br para sair, pedir a exclusão dos seus dados ou retirar o consentimento.
 
 ## Cookies e medição {#cookies}
 

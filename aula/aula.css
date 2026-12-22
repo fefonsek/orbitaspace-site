@@ -1,0 +1,159 @@
+/* Página de inscrição na aula ao vivo de 7 de janeiro (aula/index.qmd).
+   Mesmo visual do mini-kit em PDF (mini-kit/pdf/pdf.css): fundo creme, texto
+   azul profundo, Montserrat. Paleta: #1a1a2e (azul profundo), #3473C0 (azul
+   médio), #7a90c4 (azul suave), #cacfee (lavanda), #f6f4f1 (creme).
+   Celular primeiro: corpo do texto com 18 px. */
+
+/* Com draft: true o Quarto mostra a faixa "Rascunho" no topo. A página é
+   oculta, mas publicada de propósito: a faixa não aparece. */
+#quarto-draft-alert { display: none !important; }
+
+body.pagina-aula main.content { font-size: 18px; line-height: 1.75; }
+body.pagina-aula main.content p,
+body.pagina-aula main.content li { max-width: 40rem; }
+
+/* Primeira tela: chamada, título, data e o botão que leva ao formulário. */
+.aula-entrada { padding: 0 0 3rem; }
+.aula-chamada {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3473C0;
+  margin-bottom: 0.75rem;
+}
+.aula-entrada h1 {
+  font-size: clamp(2rem, 4.2vw, 2.8rem);
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  border-bottom: 0;
+  max-width: 40rem;
+}
+.aula-linha { display: block; font-size: 1.15rem; line-height: 1.6; font-weight: 500; }
+
+/* Botões grandes, azul profundo com letra branca (contraste alto). */
+.btn.aula-botao {
+  background: #1a1a2e;
+  border: 2px solid #1a1a2e;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  min-height: 60px;
+  padding: 0.85rem 2.25rem;
+  margin-top: 1.5rem;
+  white-space: normal;
+  box-shadow: 0 8px 20px rgba(26, 26, 46, 0.18);
+  touch-action: manipulation;
+  transition: background-color 0.12s, transform 0.08s;
+}
+.btn.aula-botao:hover,
+.btn.aula-botao:focus-visible { background: #3473C0; border-color: #3473C0; color: #ffffff; }
+.btn.btn.aula-botao:active { background: #3473C0; border-color: #3473C0; color: #ffffff; transform: scale(0.97); }
+.btn.aula-botao:disabled { opacity: 0.7; }
+
+/* Seções separadas por uma linha lavanda. */
+.aula-secao { padding: 2.75rem 0; border-top: 1px solid #cacfee; }
+.aula-secao > h2:first-child { margin-top: 0; }
+.aula-secao h2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 1.25rem; }
+/* Ao ir para #inscricao, o título não fica embaixo da barra do site. */
+#inscricao { scroll-margin-top: 72px; }
+
+/* O que vou mostrar: um ícone de "feito" em azul no lugar do marcador. */
+.aula-intro-lista { display: block; margin-bottom: 0.9rem; }
+.aula-lista ul { list-style: none; padding-left: 0; margin: 0; }
+.aula-lista li { position: relative; padding-left: 2.25rem; margin-bottom: 0.9rem; }
+.aula-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: #3473C0;
+}
+.aula-lista li::after {
+  content: "";
+  position: absolute;
+  left: 0.48rem;
+  top: 0.52em;
+  width: 0.4rem;
+  height: 0.7rem;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* O aviso do Kit nos minutos finais, destacado com uma barra à esquerda. */
+.aula-aviso-kit {
+  display: block;
+  margin-top: 1.5rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid #3473C0;
+  max-width: 40rem;
+}
+
+/* Formulário: campos brancos com borda lavanda, letra grande. */
+.aula-form, .aula-sucesso { max-width: 32rem; }
+.aula-campo { margin-bottom: 1.25rem; }
+.aula-campo label { display: block; font-weight: 500; margin-bottom: 0.35rem; }
+.aula-dica { font-weight: 300; }
+.aula-campo input {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 18px;
+  color: #1a1a2e;
+  background: #ffffff;
+  border: 2px solid #cacfee;
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+}
+.aula-campo input::placeholder { color: #7a90c4; }
+.aula-campo input:focus { outline: none; border-color: #3473C0; box-shadow: 0 0 0 3px rgba(52, 115, 192, 0.25); }
+.aula-campo input[aria-invalid="true"] { border-color: #1a1a2e; }
+.aula-finalidade { font-size: 16px; line-height: 1.6; margin: 0.25rem 0 1rem; }
+.aula-caixa-bloco { margin-bottom: 1rem; }
+.aula-caixa {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1.55;
+  margin-bottom: 0.6rem;
+}
+.aula-caixa input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 0.05rem;
+  accent-color: #3473C0;
+  cursor: pointer;
+}
+.aula-privacidade { font-size: 15px; margin: 0.25rem 0 1rem; }
+/* Mensagem de erro: azul profundo, em negrito, com um sinal na frente (sem
+   vermelho, que fica fora da paleta). */
+.aula-erro { color: #1a1a2e; font-weight: 600; font-size: 16px; margin: 0.4rem 0 0; }
+.aula-erro::before { content: "! "; color: #3473C0; }
+.aula-form .btn.aula-botao { width: 100%; margin-top: 0.5rem; }
+
+/* Campo escondido contra robôs: fora da tela, mas presente no formulário. */
+.aula-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Inscrição feita. */
+.aula-sucesso { outline: none; }
+.aula-sucesso-titulo { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+.aula-nota { display: block; font-size: 15px; margin-top: 1rem; opacity: 0.8; }
+
+@media (max-width: 767.98px) {
+  /* Sem o menu do site e sem a faixa de idioma em cima do título (a página
+     é só em português), como no mini-kit em PDF. */
+  body.pagina-aula #quarto-header,
+  body.pagina-aula .faixa-idioma { display: none !important; }
+  body.pagina-aula { padding-top: 0 !important; }
+  #inscricao { scroll-margin-top: 16px; }
+  .aula-entrada { padding: 3rem 0 2.5rem; }
+  .aula-entrada h1 { font-size: 2rem; }
+  .aula-entrada .btn.aula-botao { width: 100%; }
+}
