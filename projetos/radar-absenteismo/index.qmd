@@ -50,7 +50,7 @@ galeria:
 ::: {.content-visible when-meta="mostrar-painel"}
 ## Explore o painel
 
-O painel abaixo é interativo: clique nos filtros e navegue pelas páginas. Os dados são fictícios.
+O painel é interativo: abra pelo botão abaixo, clique nos filtros e navegue pelas páginas. Os dados são fictícios.
 
 {{< painel-pbi titulo="Painel interativo do Radar de Absenteísmo no Power BI" botao="Explorar o painel interativo" imagem="img/01_visao_executiva.jpg" imagem-mini="img/01_visao_executiva_mini.jpg" alt="Visão executiva do painel Radar de Absenteísmo, com a taxa mensal e a taxa de curta duração" nota="Ao tocar, o painel do Power BI, da Microsoft, é carregado e pode gravar cookies." >}}
 :::

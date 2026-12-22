@@ -45,7 +45,7 @@ Na Lumora, por exemplo, o painel mostra que o negócio cria valor nos três cen�
 
 ## Explore o painel
 
-O painel abaixo é interativo: mexa nos seletores da página 3 e veja os indicadores mudarem. Os dados são fictícios.
+O painel é interativo: abra pelo botão abaixo, mexa nos seletores da página 3 e veja os indicadores mudarem. Os dados são fictícios.
 
 {{< painel-pbi chave="painel-pbi-lumora" titulo="Painel interativo de viabilidade da Lumora Tecnologia no Power BI" botao="Explorar o painel interativo" imagem="img/03_viabilidade_simulador.jpg" imagem-mini="img/03_viabilidade_simulador_mini.jpg" alt="Página Viabilidade e simulador: cinco seletores (vendas, preço, custo variável, pró-labore mensal e TMA), o VPL de R$ 88.957,73 em 3 anos, o lucro e o ponto de equilíbrio do Ano 1, a margem de segurança, a necessidade de caixa, o caixa acumulado mês a mês e o lucro líquido por ano" nota="Ao tocar, o painel do Power BI, da Microsoft, é carregado e pode gravar cookies." >}}
 

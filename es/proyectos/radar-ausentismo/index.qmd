@@ -54,7 +54,7 @@ galeria:
 ::: {.content-visible when-meta="mostrar-painel"}
 ## Explora el tablero
 
-El tablero de abajo es interactivo: haz clic en los filtros y navega por las páginas. Los datos son ficticios.
+El tablero es interactivo: ábrelo con el botón de abajo, haz clic en los filtros y navega por las páginas. Los datos son ficticios.
 
 {{< painel-pbi titulo="Tablero interactivo del Radar de Ausentismo en Power BI" botao="Explorar el tablero interactivo" imagem="../../../projetos/radar-absenteismo/img/01_visao_executiva.jpg" imagem-mini="../../../projetos/radar-absenteismo/img/01_visao_executiva_mini.jpg" alt="Visión ejecutiva del tablero Radar de Ausentismo, con la tasa mensual y la tasa de corta duración" nota="Al tocar, se carga el tablero de Power BI, de Microsoft, que puede guardar cookies." >}}
 
