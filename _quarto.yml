@@ -12,6 +12,8 @@ project:
     # Faz o GitHub Pages servir docs/ como está, sem processar com Jekyll.
     - .nojekyll
     - assets/img/
+    # Montserrat servida pelo próprio site (assets/html/head.html).
+    - assets/fonts/
     # Medição e aviso de cookies (assets/lua/medicao.lua).
     - assets/js/
     # A foto original fica só na pasta de origem; o site usa os recortes.

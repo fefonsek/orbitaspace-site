@@ -9,9 +9,19 @@
 <meta property="og:description" content="243 artigos · Web of Science Core Collection · 1993 a 2026">
 <meta property="og:image" content="https://orbitaspace.com.br/projetos/pay-for-luck-bibliometria/img/capa.png">
 <link rel="icon" href="/assets/img/favicon-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Montserrat servida pelo próprio site (assets/fonts/, licença SIL OFL em
+   OFL-Montserrat.txt): um arquivo variável com todos os pesos e os
+   caracteres de pt, es e en. Nada é pedido ao Google Fonts. */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-latin.woff2") format("woff2");
+}
+</style>
 <script src="/assets/js/d3-7.8.5.min.js"></script>
 <script>/* Embutida numa página do site (iframe): sem o título e o rodapé, que a página já mostra. */ if (window.self !== window.top) document.documentElement.classList.add('embutida');</script>
 <style>
