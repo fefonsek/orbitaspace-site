@@ -42,7 +42,7 @@ galeria:
 ```{=html}
 <div class="video">
 <div class="incorporado">
-<a class="incorporado-capa" href="https://www.youtube.com/watch?v=LmRny3-oi3o" target="_blank" rel="noopener" aria-label="Ver en YouTube: Resumen del Radar de Ausentismo"><span class="incorporado-nome">Resumen del Radar de Ausentismo</span><span class="incorporado-acao">Ver en YouTube</span><span class="incorporado-nota">Al tocar, el reproductor de YouTube se carga aquí y puede guardar cookies.</span></a>
+<a class="incorporado-capa" style="--capa: url('/assets/img/previas/radar-borrada.webp?v=59ac01c9')" href="https://www.youtube.com/watch?v=LmRny3-oi3o" target="_blank" rel="noopener" aria-label="Ver en YouTube: Resumen del Radar de Ausentismo"><span class="incorporado-nome">Resumen del Radar de Ausentismo</span><span class="incorporado-acao">Ver en YouTube</span><span class="incorporado-nota">Al tocar, el reproductor de YouTube se carga aquí y puede guardar cookies.</span></a>
 <template><iframe src="https://www.youtube-nocookie.com/embed/LmRny3-oi3o" title="Video: resumen del Radar de Ausentismo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
 </div>
 </div>

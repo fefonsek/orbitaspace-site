@@ -40,7 +40,7 @@ galeria:
 ```{=html}
 <div class="video">
 <div class="incorporado">
-<a class="incorporado-capa" href="https://www.youtube.com/watch?v=LmRny3-oi3o" target="_blank" rel="noopener" aria-label="Assistir no YouTube: Resumo do Radar de Absenteísmo"><span class="incorporado-nome">Resumo do Radar de Absenteísmo</span><span class="incorporado-acao">Assistir no YouTube</span><span class="incorporado-nota">Ao tocar, o player do YouTube carrega aqui e pode gravar cookies.</span></a>
+<a class="incorporado-capa" style="--capa: url('/assets/img/previas/radar-borrada.webp?v=59ac01c9')" href="https://www.youtube.com/watch?v=LmRny3-oi3o" target="_blank" rel="noopener" aria-label="Assistir no YouTube: Resumo do Radar de Absenteísmo"><span class="incorporado-nome">Resumo do Radar de Absenteísmo</span><span class="incorporado-acao">Assistir no YouTube</span><span class="incorporado-nota">Ao tocar, o player do YouTube carrega aqui e pode gravar cookies.</span></a>
 <template><iframe src="https://www.youtube-nocookie.com/embed/LmRny3-oi3o" title="Vídeo: resumo do Radar de Absenteísmo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
 </div>
 </div>

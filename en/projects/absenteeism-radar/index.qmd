@@ -42,7 +42,7 @@ galeria:
 ```{=html}
 <div class="video">
 <div class="incorporado">
-<a class="incorporado-capa" href="https://www.youtube.com/watch?v=LmRny3-oi3o" target="_blank" rel="noopener" aria-label="Watch on YouTube: Absenteeism Radar overview"><span class="incorporado-nome">Absenteeism Radar overview</span><span class="incorporado-acao">Watch on YouTube</span><span class="incorporado-nota">When you tap, the YouTube player loads here and may set cookies.</span></a>
+<a class="incorporado-capa" style="--capa: url('/assets/img/previas/radar-borrada.webp?v=59ac01c9')" href="https://www.youtube.com/watch?v=LmRny3-oi3o" target="_blank" rel="noopener" aria-label="Watch on YouTube: Absenteeism Radar overview"><span class="incorporado-nome">Absenteeism Radar overview</span><span class="incorporado-acao">Watch on YouTube</span><span class="incorporado-nota">When you tap, the YouTube player loads here and may set cookies.</span></a>
 <template><iframe src="https://www.youtube-nocookie.com/embed/LmRny3-oi3o" title="Video: Absenteeism Radar overview" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
 </div>
 </div>

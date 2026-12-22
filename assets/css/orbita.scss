@@ -508,6 +508,20 @@ $cinza-escuro-texto: #4a4a63;
   &:hover, &:focus-visible { color: $branco; }
   &:hover .incorporado-acao, &:focus-visible .incorporado-acao { color: $azul-profundo; background: $lavanda; border-color: $lavanda; }
 }
+// Prévia borrada (versão B, aprovada em 22/12): a imagem vem de --capa, posto
+// no próprio <a> (style="--capa: url('/assets/img/previas/...')"), caminho a partir da
+// raiz: relativo, o navegador leria a partir da pasta do CSS. Sempre um arquivo em
+// assets/img/previas/. A camada escura garante a leitura do texto (4,5:1 no
+// ponto mais claro); numa imagem mais clara, escureça só ela com --veu-topo e
+// --veu-base no mesmo style (a playlist das Sombras usa 0.65 e 0.8; as capas
+// do Spotify, 0.72 e 0.85). Sem --capa,
+// a declaração não vale e fica só o fundo liso.
+.incorporado-capa[style] {
+  background-image: linear-gradient(rgba(26, 26, 46, var(--veu-topo, 0.5)), rgba(26, 26, 46, var(--veu-base, 0.72))), var(--capa);
+  background-size: cover;
+  background-position: center;
+  text-shadow: 0 1px 3px rgba(13, 12, 34, 0.8);
+}
 .incorporado-nome { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
 .incorporado-acao { display: inline-block; padding: 0.45rem 1.1rem; border: 1px solid $azul-suave; border-radius: 999px; font-size: 0.95rem; }
 .incorporado-nota { font-size: 0.8rem; opacity: 0.8; line-height: 1.4; }
