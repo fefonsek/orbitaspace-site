@@ -42,7 +42,17 @@ Las canciones de Saline Astral existen en portugués, español, inglés, francé
 
 [Destacado]{.saline-rotulo}
 
-Álbum **SAL**, el primero de la trilogía SAL, BRASA y NÉVOA.
+Álbum **BRASA**, el segundo de la trilogía SAL, BRASA y NÉVOA, lanzado el 22 de diciembre de 2026.
+
+```{=html}
+<div class="saline-player">
+<iframe src="https://open.spotify.com/embed/album/24hwZoENiGJJS8g1PepN1L" title="Reproductor de Spotify: álbum BRASA, de Saline Astral" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</div>
+```
+
+[Álbum anterior]{.saline-rotulo}
+
+Álbum **SAL**, el primero de la trilogía, de julio de 2026.
 
 ```{=html}
 <div class="saline-player">
@@ -64,7 +74,7 @@ Single "Sexto Sentido"
 :::
 
 ::: {}
-Último lanzamiento, "1026"
+Lanzamiento "1026"
 
 ```{=html}
 <div class="saline-player">
@@ -115,7 +125,7 @@ Trece clases sobre la sombra, el concepto central de la psicología analítica d
 
 Integrar la sombra no es volverte una mejor persona. Es volverte más entero de lo que ya eres.
 
-[Ver en YouTube](https://youtube.com/playlist?list=PLcpxt7S-mEbA&si=k8LiBhqYD8lvdJVk){.btn .saline-botao}
+[Ver en YouTube](https://youtube.com/playlist?list=PLcpxt7S-mEbA){.btn .saline-botao}
 :::
 :::
 

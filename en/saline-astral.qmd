@@ -42,7 +42,17 @@ Saline Astral's songs exist in Portuguese, Spanish, English, French and German, 
 
 [Featured]{.saline-rotulo}
 
-The album **SAL**, the first of the SAL, BRASA and NÉVOA trilogy.
+The album **BRASA**, the second of the SAL, BRASA and NÉVOA trilogy, released on December 22, 2026.
+
+```{=html}
+<div class="saline-player">
+<iframe src="https://open.spotify.com/embed/album/24hwZoENiGJJS8g1PepN1L" title="Spotify player: BRASA, an album by Saline Astral" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</div>
+```
+
+[Previous album]{.saline-rotulo}
+
+The album **SAL**, the first of the trilogy, from July 2026.
 
 ```{=html}
 <div class="saline-player">
@@ -64,7 +74,7 @@ Single "Sexto Sentido"
 :::
 
 ::: {}
-Latest release, "1026"
+Release "1026"
 
 ```{=html}
 <div class="saline-player">
@@ -115,7 +125,7 @@ Thirteen lessons on the shadow, the central concept of Carl Jung's analytical ps
 
 Integrating the shadow is not about becoming a better person. It is about becoming more whole than you already are.
 
-[Watch on YouTube](https://youtube.com/playlist?list=PLcpxt7S-mEbA&si=k8LiBhqYD8lvdJVk){.btn .saline-botao}
+[Watch on YouTube](https://youtube.com/playlist?list=PLcpxt7S-mEbA){.btn .saline-botao}
 :::
 :::
 
